@@ -3,62 +3,114 @@
 Q-sharp Syntax and Program Structure.
 
 2
-00:00:03,362 --> 00:00:07,712
-Q-sharp is designed to express quantum operations clearly.
+00:00:03,362 --> 00:00:05,287
+Beginner bridge.
 
 3
-00:00:07,712 --> 00:00:12,100
-The syntax looks new, but core circuit ideas are familiar.
+00:00:05,287 --> 00:00:09,262
+Q-sharp is a language for writing quantum operations.
 
 4
-00:00:12,100 --> 00:00:20,037
-If Python notebooks are sketchpads, Q-sharp is a dedicated workshop with strong structure for reusable quantum logic.
+00:00:09,262 --> 00:00:15,337
+Think of it as a way to describe reusable quantum behavior with clear input and output types.
 
 5
-00:00:20,037 --> 00:00:22,150
-Core Explanation.
+00:00:15,337 --> 00:00:17,425
+Assume only this.
 
 6
-00:00:22,150 --> 00:00:29,337
-Cover namespace, operation declarations, use q = Qubit(), measurement, and reset discipline.
+00:00:17,425 --> 00:00:20,487
+A function or operation has a name.
 
 7
-00:00:29,337 --> 00:00:34,637
-Always return qubits to ket-zero before release to avoid runtime issues.
+00:00:20,487 --> 00:00:23,737
+A qubit must be allocated and reset.
 
 8
-00:00:34,637 --> 00:00:38,875
-Here's a code example: First Q# Operation.
+00:00:23,737 --> 00:00:26,775
+Measurement returns a classical result.
 
 9
-00:00:38,875 --> 00:00:40,800
-Let's practice.
+00:00:26,775 --> 00:00:28,725
+Concept ladder.
 
 10
-00:00:40,800 --> 00:00:47,750
-Step 1: Quick check: Mark which lines allocate, transform, measure, and reset qubits.
+00:00:28,725 --> 00:00:31,550
+1. Define an operation.
 
 11
-00:00:47,750 --> 00:00:53,975
-Step 2: Guided practice: Run code and log 10 results from repeated executions.
+00:00:31,550 --> 00:00:34,512
+2. Allocate qubits safely.
 
 12
-00:00:53,975 --> 00:01:00,162
-Step 3: Variation: Measure after X without H and explain expected output.
+00:00:34,512 --> 00:00:38,250
+3. Apply gates, measure, then reset.
 
 13
-00:01:00,162 --> 00:01:02,962
-Let's recap the key takeaways.
+00:00:38,250 --> 00:00:45,362
+Math translation: Q-sharp emphasizes resource-safe quantum programs more than raw matrix notation.
 
 14
-00:01:02,962 --> 00:01:07,225
-1. Q-sharp uses operation-first structure 2.
+00:00:45,362 --> 00:00:52,162
+Check your intuition: Every allocated qubit should be returned to a safe state before the operation ends.
 
 15
-00:01:07,225 --> 00:01:10,612
-Qubit lifecycle discipline is essential 3.
+00:00:52,162 --> 00:00:56,512
+Q-sharp is designed to express quantum operations clearly.
 
 16
-00:01:10,612 --> 00:01:15,387
+00:00:56,512 --> 00:01:00,900
+The syntax looks new, but core circuit ideas are familiar.
+
+17
+00:01:00,900 --> 00:01:08,837
+If Python notebooks are sketchpads, Q-sharp is a dedicated workshop with strong structure for reusable quantum logic.
+
+18
+00:01:08,837 --> 00:01:10,950
+Core Explanation.
+
+19
+00:01:10,950 --> 00:01:18,137
+Cover namespace, operation declarations, use q = Qubit(), measurement, and reset discipline.
+
+20
+00:01:18,137 --> 00:01:23,437
+Always return qubits to ket-zero before release to avoid runtime issues.
+
+21
+00:01:23,437 --> 00:01:27,675
+Here's a code example: First Q# Operation.
+
+22
+00:01:27,675 --> 00:01:29,600
+Let's practice.
+
+23
+00:01:29,600 --> 00:01:36,550
+Step 1: Quick check: Mark which lines allocate, transform, measure, and reset qubits.
+
+24
+00:01:36,550 --> 00:01:42,775
+Step 2: Guided practice: Run code and log 10 results from repeated executions.
+
+25
+00:01:42,775 --> 00:01:48,962
+Step 3: Variation: Measure after X without H and explain expected output.
+
+26
+00:01:48,962 --> 00:01:51,762
+Let's recap the key takeaways.
+
+27
+00:01:51,762 --> 00:01:56,025
+1. Q-sharp uses operation-first structure 2.
+
+28
+00:01:56,025 --> 00:01:59,412
+Qubit lifecycle discipline is essential 3.
+
+29
+00:01:59,412 --> 00:02:04,187
 The same quantum concepts transfer directly from earlier modules
 

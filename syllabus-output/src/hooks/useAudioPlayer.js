@@ -16,6 +16,14 @@ function findTrack(manifest, lessonId) {
   return (manifest.tracks || []).find((track) => track.lessonId === lessonId) || null;
 }
 
+function resolveTrackSrc(src) {
+  if (!src) return src;
+  if (/^https?:\/\//i.test(src)) return src;
+  const base = import.meta.env.BASE_URL || '/';
+  if (!src.startsWith('/')) return src;
+  return `${base.replace(/\/$/, '')}/${src.replace(/^\//, '')}`;
+}
+
 function findManifestScript(manifest, lessonId) {
   return (manifest.lessons || []).find((item) => item.lessonId === lessonId)?.script || null;
 }
@@ -100,7 +108,7 @@ export function useAudioPlayer() {
     const track = findTrack(manifest, lessonId);
     if (track?.src) {
       window.speechSynthesis?.cancel();
-      audio.src = track.src;
+      audio.src = resolveTrackSrc(track.src);
       audio.load();
       setState((prev) => ({
         ...prev,

@@ -29,6 +29,7 @@ LESSONS_DIR   = HERE / "src" / "data" / "lessons"
 SCRIPTS_DIR   = HERE / "src" / "data" / "audio-scripts"
 AUDIO_DIR     = HERE / "public" / "audio"
 MANIFEST_PATH = HERE / "src" / "data" / "audio-manifest.json"
+SCAFFOLD_PATH = HERE / "src" / "data" / "beginner-scaffolds.json"
 
 VOICE          = "en-US-AriaNeural"
 WORDS_PER_SEC  = 2.3   # ~138 wpm professional narration pace
@@ -140,13 +141,49 @@ def section_to_speech(section: dict) -> str:
     return " ".join(p for p in parts if p)
 
 
-def lesson_to_script(lesson: dict) -> str:
+def scaffold_to_speech(scaffold: dict | None) -> str:
+    if not scaffold:
+        return ""
+
+    parts = [
+        "Beginner bridge.",
+        strip_markdown(scaffold.get("plainLanguage", "")),
+    ]
+
+    assumptions = scaffold.get("beforeYouStart", [])
+    if assumptions:
+        parts.append("Assume only this.")
+        for item in assumptions:
+            parts.append(strip_markdown(item))
+
+    ladder = scaffold.get("conceptLadder", [])
+    if ladder:
+        parts.append("Concept ladder.")
+        for index, item in enumerate(ladder, 1):
+            parts.append(f"{index}. {strip_markdown(item)}")
+
+    math_translation = strip_markdown(scaffold.get("mathTranslation", ""))
+    learner_check = strip_markdown(scaffold.get("learnerCheck", ""))
+    if math_translation:
+        parts.append(f"Math translation: {math_translation}")
+    if learner_check:
+        parts.append(f"Check your intuition: {learner_check}")
+
+    return " ".join(part for part in parts if part)
+
+
+def lesson_to_script(lesson: dict, scaffold: dict | None = None) -> str:
     """Convert a lesson dict to a full spoken script string."""
     parts: list[str] = []
 
     title = strip_markdown(lesson.get("title", ""))
     parts.append(f"{title}.")
     parts.append("...")
+
+    scaffold_speech = scaffold_to_speech(scaffold)
+    if scaffold_speech:
+        parts.append(scaffold_speech)
+        parts.append("...")
 
     # Content sections
     for section in lesson.get("contentSections", []):
@@ -220,6 +257,12 @@ def load_all_lessons() -> list[dict]:
     return lessons
 
 
+def load_scaffolds() -> dict:
+    if not SCAFFOLD_PATH.exists():
+        return {}
+    return json.loads(SCAFFOLD_PATH.read_text(encoding="utf-8"))
+
+
 # ---------------------------------------------------------------------------
 # Edge TTS (async)
 # ---------------------------------------------------------------------------
@@ -278,6 +321,7 @@ def main() -> None:
         print("  To enable MP3 generation: pip install edge-tts\n")
 
     lessons = load_all_lessons()
+    scaffolds = load_scaffolds()
     print(f"Loaded {len(lessons)} lessons from {LESSONS_DIR}\n")
 
     manifest_entries: list[dict] = []
@@ -290,7 +334,7 @@ def main() -> None:
         title     = lesson.get("title", lesson_id)
         print(f"  {lesson_id}  {title}")
 
-        script   = lesson_to_script(lesson)
+        script   = lesson_to_script(lesson, scaffolds.get(lesson_id))
         duration = estimate_duration(script)
         total_duration += duration
 

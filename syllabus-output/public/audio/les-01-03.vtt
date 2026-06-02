@@ -3,70 +3,126 @@
 Measurement as Information Extraction.
 
 2
-00:00:03,150 --> 00:00:06,975
-Measurement is where quantum theory meets observed data.
+00:00:03,150 --> 00:00:05,075
+Beginner bridge.
 
 3
-00:00:06,975 --> 00:00:10,725
-It is also where many beginner misconceptions happen.
+00:00:05,075 --> 00:00:08,912
+Measurement turns a quantum state into observed data.
 
 4
-00:00:10,725 --> 00:00:14,737
-Imagine asking a blurry question to a dynamic system.
+00:00:08,912 --> 00:00:15,900
+One measurement is not enough to understand the probabilities, so simulators repeat the circuit many times.
 
 5
-00:00:14,737 --> 00:00:19,837
-The answer is crisp, but repeated asks reveal a probability pattern.
+00:00:15,900 --> 00:00:17,987
+Assume only this.
 
 6
-00:00:19,837 --> 00:00:21,950
-Core Explanation.
+00:00:17,987 --> 00:00:21,100
+A single random sample can mislead.
 
 7
-00:00:21,950 --> 00:00:28,762
-Show repeated shots, histogram interpretation, and why single-shot intuition is unreliable.
+00:00:21,100 --> 00:00:24,062
+Repeated samples reveal a pattern.
 
 8
-00:00:28,762 --> 00:00:33,087
-Emphasize that collapse reflects post-measurement state update.
+00:00:24,062 --> 00:00:27,850
+A histogram counts how often each result appears.
 
 9
-00:00:33,087 --> 00:00:38,275
-Focus on frequency trends across many runs rather than one-off outcomes.
+00:00:27,850 --> 00:00:29,800
+Concept ladder.
 
 10
-00:00:38,275 --> 00:00:42,612
-Here's a code example: Single-Qubit Measurement Frequencies.
+00:00:29,800 --> 00:00:33,287
+1. Prepare the same state many times.
 
 11
-00:00:42,612 --> 00:00:44,537
-Let's practice.
+00:00:33,287 --> 00:00:36,150
+2. Measure each copy once.
 
 12
-00:00:44,537 --> 00:00:50,875
-Step 1: Quick check: Predict output distribution for ket-zero and for Hket-zero.
+00:00:36,150 --> 00:00:40,887
+3. Read the counts as an estimate of the underlying probabilities.
 
 13
-00:00:50,875 --> 00:00:59,600
-Step 2: Guided practice: Run 128 and 1024 shots, compare deviations from expected probabilities.
+00:00:40,887 --> 00:00:44,625
+Math translation: Shots are repeated trials.
 
 14
-00:00:59,600 --> 00:01:05,525
-Step 3: Variation: Add an X gate before measurement and update your prediction.
+00:00:44,625 --> 00:00:50,262
+More shots usually make the observed frequencies closer to the expected probabilities.
 
 15
-00:01:05,525 --> 00:01:08,325
-Let's recap the key takeaways.
+00:00:50,262 --> 00:00:58,437
+Check your intuition: If 1024 shots produce roughly half 0 and half 1, that is evidence for a balanced state.
 
 16
-00:01:08,325 --> 00:01:13,587
-1. Measurement produces probabilistic outputs based on amplitudes 2.
+00:00:58,437 --> 00:01:02,262
+Measurement is where quantum theory meets observed data.
 
 17
-00:01:13,587 --> 00:01:17,075
-Shot count affects estimate stability 3.
+00:01:02,262 --> 00:01:06,012
+It is also where many beginner misconceptions happen.
 
 18
-00:01:17,075 --> 00:01:21,087
+00:01:06,012 --> 00:01:10,025
+Imagine asking a blurry question to a dynamic system.
+
+19
+00:01:10,025 --> 00:01:15,125
+The answer is crisp, but repeated asks reveal a probability pattern.
+
+20
+00:01:15,125 --> 00:01:17,237
+Core Explanation.
+
+21
+00:01:17,237 --> 00:01:24,050
+Show repeated shots, histogram interpretation, and why single-shot intuition is unreliable.
+
+22
+00:01:24,050 --> 00:01:28,375
+Emphasize that collapse reflects post-measurement state update.
+
+23
+00:01:28,375 --> 00:01:33,562
+Focus on frequency trends across many runs rather than one-off outcomes.
+
+24
+00:01:33,562 --> 00:01:37,900
+Here's a code example: Single-Qubit Measurement Frequencies.
+
+25
+00:01:37,900 --> 00:01:39,825
+Let's practice.
+
+26
+00:01:39,825 --> 00:01:46,162
+Step 1: Quick check: Predict output distribution for ket-zero and for Hket-zero.
+
+27
+00:01:46,162 --> 00:01:54,887
+Step 2: Guided practice: Run 128 and 1024 shots, compare deviations from expected probabilities.
+
+28
+00:01:54,887 --> 00:02:00,812
+Step 3: Variation: Add an X gate before measurement and update your prediction.
+
+29
+00:02:00,812 --> 00:02:03,612
+Let's recap the key takeaways.
+
+30
+00:02:03,612 --> 00:02:08,875
+1. Measurement produces probabilistic outputs based on amplitudes 2.
+
+31
+00:02:08,875 --> 00:02:12,362
+Shot count affects estimate stability 3.
+
+32
+00:02:12,362 --> 00:02:16,375
 Collapse is a state update after information extraction
 

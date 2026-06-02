@@ -3,66 +3,122 @@
 Why Quantum Computing Exists.
 
 2
-00:00:02,850 --> 00:00:08,912
-Classical computing is amazing, but some search and simulation problems scale too quickly.
+00:00:02,850 --> 00:00:04,775
+Beginner bridge.
 
 3
-00:00:08,912 --> 00:00:13,900
-Quantum computing is a different strategy, not a replacement for everything.
+00:00:04,775 --> 00:00:09,050
+Quantum computing is useful only for certain problem shapes.
 
 4
-00:00:13,900 --> 00:00:17,737
-Classical computing is like checking doors one by one.
+00:00:09,050 --> 00:00:15,525
+The goal is not speed everywhere, but better ways to represent and manipulate some kinds of structure.
 
 5
-00:00:17,737 --> 00:00:24,675
-Quantum algorithm design is like shaping a wave that suppresses wrong doors and amplifies likely right ones.
+00:00:15,525 --> 00:00:17,612
+Assume only this.
 
 6
-00:00:24,675 --> 00:00:26,787
-Core Explanation.
+00:00:17,612 --> 00:00:21,125
+Classical computers use bits and algorithms.
 
 7
-00:00:26,787 --> 00:00:39,450
-Introduce computational bottlenecks, explain problem structure, and discuss where quantum methods might help: chemistry simulation, optimization heuristics, and cryptography research contexts.
+00:00:21,125 --> 00:00:25,350
+Some problems grow too fast as input size increases.
 
 8
-00:00:39,450 --> 00:00:42,437
-Current devices are noisy and small.
+00:00:25,350 --> 00:00:29,637
+A specialized tool can be powerful without being universal.
 
 9
-00:00:42,437 --> 00:00:48,200
-Near-term wins are narrow, experimental, and often hybrid with classical methods.
+00:00:29,637 --> 00:00:31,587
+Concept ladder.
 
 10
-00:00:48,200 --> 00:00:50,125
-Let's practice.
+00:00:31,587 --> 00:00:34,537
+1. Start with the problem shape.
 
 11
-00:00:50,125 --> 00:00:58,537
-Step 1: Quick check: Tag each of 10 tasks as likely classical, quantum-inspired, or potentially quantum-advantaged.
+00:00:34,537 --> 00:00:38,587
+2. Ask whether quantum behavior matches that shape.
 
 12
-00:00:58,537 --> 00:01:03,987
-Step 2: Guided practice: Explain one tagged decision in two sentences.
+00:00:38,587 --> 00:00:42,712
+3. Separate realistic near-term practice from hype.
 
 13
-00:01:03,987 --> 00:01:11,000
-Step 3: Variation: Find a task from your domain and justify whether quantum is relevant today.
+00:00:42,712 --> 00:00:46,137
+Math translation: No formulas yet.
 
 14
-00:01:11,000 --> 00:01:13,800
-Let's recap the key takeaways.
+00:00:46,137 --> 00:00:51,787
+Think in terms of scaling: does the work grow gently or explode as the problem gets bigger?
 
 15
-00:01:13,800 --> 00:01:18,175
-1. Quantum is best seen as a specialized tool 2.
+00:00:51,787 --> 00:00:59,750
+Check your intuition: If you cannot describe why a problem has quantum-friendly structure, assume classical tools are the default.
 
 16
-00:01:18,175 --> 00:01:21,400
-Problem structure matters more than hype 3.
+00:00:59,750 --> 00:01:05,812
+Classical computing is amazing, but some search and simulation problems scale too quickly.
 
 17
-00:01:21,400 --> 00:01:26,075
+00:01:05,812 --> 00:01:10,800
+Quantum computing is a different strategy, not a replacement for everything.
+
+18
+00:01:10,800 --> 00:01:14,637
+Classical computing is like checking doors one by one.
+
+19
+00:01:14,637 --> 00:01:21,575
+Quantum algorithm design is like shaping a wave that suppresses wrong doors and amplifies likely right ones.
+
+20
+00:01:21,575 --> 00:01:23,687
+Core Explanation.
+
+21
+00:01:23,687 --> 00:01:36,350
+Introduce computational bottlenecks, explain problem structure, and discuss where quantum methods might help: chemistry simulation, optimization heuristics, and cryptography research contexts.
+
+22
+00:01:36,350 --> 00:01:39,337
+Current devices are noisy and small.
+
+23
+00:01:39,337 --> 00:01:45,100
+Near-term wins are narrow, experimental, and often hybrid with classical methods.
+
+24
+00:01:45,100 --> 00:01:47,025
+Let's practice.
+
+25
+00:01:47,025 --> 00:01:55,437
+Step 1: Quick check: Tag each of 10 tasks as likely classical, quantum-inspired, or potentially quantum-advantaged.
+
+26
+00:01:55,437 --> 00:02:00,887
+Step 2: Guided practice: Explain one tagged decision in two sentences.
+
+27
+00:02:00,887 --> 00:02:07,900
+Step 3: Variation: Find a task from your domain and justify whether quantum is relevant today.
+
+28
+00:02:07,900 --> 00:02:10,700
+Let's recap the key takeaways.
+
+29
+00:02:10,700 --> 00:02:15,075
+1. Quantum is best seen as a specialized tool 2.
+
+30
+00:02:15,075 --> 00:02:18,300
+Problem structure matters more than hype 3.
+
+31
+00:02:18,300 --> 00:02:22,975
 Near-term practice focuses on realistic, narrow workflows
 

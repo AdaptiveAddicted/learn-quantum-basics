@@ -3,66 +3,118 @@
 Differentiable Circuits and Training Loop.
 
 2
-00:00:03,150 --> 00:00:09,462
-This is where PennyLane shines: parameter updates can flow naturally through quantum circuits.
+00:00:03,150 --> 00:00:05,075
+Beginner bridge.
 
 3
-00:00:09,462 --> 00:00:12,362
-Training is like tuning a thermostat.
+00:00:05,075 --> 00:00:13,112
+Differentiable circuits let an optimizer adjust quantum circuit parameters using feedback, much like training a small model.
 
 4
-00:00:12,362 --> 00:00:18,062
-You read error, adjust settings, and repeat until the room reaches target temperature.
+00:00:13,112 --> 00:00:15,200
+Assume only this.
 
 5
-00:00:18,062 --> 00:00:20,175
-Core Explanation.
+00:00:15,200 --> 00:00:18,000
+A parameter can change output.
 
 6
-00:00:20,175 --> 00:00:27,337
-Set a target expectation value, define loss, then run an optimizer loop that updates parameters.
+00:00:18,000 --> 00:00:21,512
+A loss value measures how far you are from a goal.
 
 7
-00:00:27,337 --> 00:00:29,825
-Loss curves can be noisy.
+00:00:21,512 --> 00:00:24,287
+Training means repeated updates.
 
 8
-00:00:29,825 --> 00:00:34,900
-Look for trend direction, not perfect monotonic decrease every step.
+00:00:24,287 --> 00:00:26,237
+Concept ladder.
 
 9
-00:00:34,900 --> 00:00:38,962
-Here's a code example: Minimal PennyLane Training Loop.
+00:00:26,237 --> 00:00:29,700
+1. Create a parameterized Q-node.
 
 10
-00:00:38,962 --> 00:00:40,887
-Let's practice.
+00:00:29,700 --> 00:00:32,862
+2. Compute a cost from its output.
 
 11
-00:00:40,887 --> 00:00:46,287
-Step 1: Quick check: Explain what the loss function is trying to minimize.
+00:00:32,862 --> 00:00:36,162
+3. Update the parameter and repeat.
 
 12
-00:00:46,287 --> 00:00:52,125
-Step 2: Guided practice: Run training for 15 steps and record loss trend.
+00:00:36,162 --> 00:00:41,175
+Math translation: A gradient tells which direction changes the cost.
 
 13
-00:00:52,125 --> 00:00:57,900
-Step 3: Variation: Change target value and compare convergence behavior.
+00:00:41,175 --> 00:00:45,000
+PennyLane can compute this for many quantum circuits.
 
 14
-00:00:57,900 --> 00:01:00,700
-Let's recap the key takeaways.
+00:00:45,000 --> 00:00:52,137
+Check your intuition: If the cost changes when the parameter changes, the training loop has a signal to learn from.
 
 15
-00:01:00,700 --> 00:01:05,650
-1. Differentiable quantum programming supports hybrid training 2.
+00:00:52,137 --> 00:00:58,450
+This is where PennyLane shines: parameter updates can flow naturally through quantum circuits.
 
 16
-00:01:05,650 --> 00:01:09,662
-Optimizer settings influence convergence quality 3.
+00:00:58,450 --> 00:01:01,350
+Training is like tuning a thermostat.
 
 17
-00:01:09,662 --> 00:01:13,275
+00:01:01,350 --> 00:01:07,050
+You read error, adjust settings, and repeat until the room reaches target temperature.
+
+18
+00:01:07,050 --> 00:01:09,162
+Core Explanation.
+
+19
+00:01:09,162 --> 00:01:16,325
+Set a target expectation value, define loss, then run an optimizer loop that updates parameters.
+
+20
+00:01:16,325 --> 00:01:18,812
+Loss curves can be noisy.
+
+21
+00:01:18,812 --> 00:01:23,887
+Look for trend direction, not perfect monotonic decrease every step.
+
+22
+00:01:23,887 --> 00:01:27,950
+Here's a code example: Minimal PennyLane Training Loop.
+
+23
+00:01:27,950 --> 00:01:29,875
+Let's practice.
+
+24
+00:01:29,875 --> 00:01:35,275
+Step 1: Quick check: Explain what the loss function is trying to minimize.
+
+25
+00:01:35,275 --> 00:01:41,112
+Step 2: Guided practice: Run training for 15 steps and record loss trend.
+
+26
+00:01:41,112 --> 00:01:46,887
+Step 3: Variation: Change target value and compare convergence behavior.
+
+27
+00:01:46,887 --> 00:01:49,687
+Let's recap the key takeaways.
+
+28
+00:01:49,687 --> 00:01:54,637
+1. Differentiable quantum programming supports hybrid training 2.
+
+29
+00:01:54,637 --> 00:01:58,650
+Optimizer settings influence convergence quality 3.
+
+30
+00:01:58,650 --> 00:02:02,262
 Loss trend analysis is a core practical skill
 

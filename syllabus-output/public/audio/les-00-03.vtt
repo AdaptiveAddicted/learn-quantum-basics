@@ -3,86 +3,142 @@
 Environment Setup for Qiskit, Q-sharp, and PennyLane.
 
 2
-00:00:04,362 --> 00:00:08,100
-A smooth setup prevents most beginner frustration.
+00:00:04,362 --> 00:00:06,287
+Beginner bridge.
 
 3
-00:00:08,100 --> 00:00:13,300
-We use a checklist approach so every learner ends this lesson with working tools.
+00:00:06,287 --> 00:00:09,625
+The setup lesson is not about quantum theory.
 
 4
-00:00:13,300 --> 00:00:17,675
-Think of setup like preparing three kitchens that cook the same dish.
+00:00:09,625 --> 00:00:14,862
+It is about proving that your tools can run the smallest possible quantum examples.
 
 5
-00:00:17,675 --> 00:00:22,087
-The ingredients differ slightly, but the cooking goal is identical.
+00:00:14,862 --> 00:00:16,950
+Assume only this.
 
 6
-00:00:22,087 --> 00:00:24,200
-Core Explanation.
+00:00:16,950 --> 00:00:19,737
+You can run commands in a terminal.
 
 7
-00:00:24,200 --> 00:00:29,237
-Install Python and create a virtual environment for Qiskit and PennyLane.
+00:00:19,737 --> 00:00:23,050
+You know which Python environment you are using.
 
 8
-00:00:29,237 --> 00:00:32,650
-Install .NET SDK for Q-sharp.
+00:00:23,050 --> 00:00:27,025
+You can install packages or SDKs when prompted.
 
 9
-00:00:32,650 --> 00:00:37,600
-Verify each toolchain with a minimal run command and record outputs.
+00:00:27,025 --> 00:00:28,975
+Concept ladder.
 
 10
-00:00:37,600 --> 00:00:39,525
-Verification.
+00:00:28,975 --> 00:00:31,962
+1. Install each toolchain.
 
 11
-00:00:39,525 --> 00:00:45,912
-Use one known-good command per framework and compare observed output with expected success markers.
+00:00:31,962 --> 00:00:35,087
+2. Run one known-good example.
 
 12
-00:00:45,912 --> 00:00:49,500
-Here's a code example: Qiskit Hello Circuit.
+00:00:35,087 --> 00:00:39,575
+3. Record versions so later errors are easier to debug.
 
 13
-00:00:49,500 --> 00:00:53,500
-Here's a code example: Q# Hello Program.
+00:00:39,575 --> 00:00:43,862
+Math translation: No quantum math is required here.
 
 14
-00:00:53,500 --> 00:00:57,087
-Here's a code example: PennyLane Hello Node.
+00:00:43,862 --> 00:00:47,137
+Treat each hello program as a smoke test.
 
 15
-00:00:57,087 --> 00:00:59,012
-Let's practice.
+00:00:47,137 --> 00:00:54,137
+Check your intuition: You are ready when Qiskit, Q-sharp, and PennyLane each print a result without errors.
 
 16
-00:00:59,012 --> 00:01:05,587
-Step 1: Quick check: Confirm version commands for python, pip, and dotnet succeed.
+00:00:54,137 --> 00:00:57,875
+A smooth setup prevents most beginner frustration.
 
 17
-00:01:05,587 --> 00:01:12,712
-Step 2: Guided practice: Run each hello example and capture one screenshot or terminal log line.
+00:00:57,875 --> 00:01:03,075
+We use a checklist approach so every learner ends this lesson with working tools.
 
 18
-00:01:12,712 --> 00:01:19,687
-Step 3: Variation: Change shot count to 1024 and note how distributions stabilize.
+00:01:03,075 --> 00:01:07,450
+Think of setup like preparing three kitchens that cook the same dish.
 
 19
-00:01:19,687 --> 00:01:22,487
-Let's recap the key takeaways.
+00:01:07,450 --> 00:01:11,862
+The ingredients differ slightly, but the cooking goal is identical.
 
 20
-00:01:22,487 --> 00:01:27,325
-1. All three frameworks can run on a beginner laptop setup 2.
+00:01:11,862 --> 00:01:13,975
+Core Explanation.
 
 21
-00:01:27,325 --> 00:01:31,762
-A simple verification checklist removes setup uncertainty 3.
+00:01:13,975 --> 00:01:19,012
+Install Python and create a virtual environment for Qiskit and PennyLane.
 
 22
-00:01:31,762 --> 00:01:35,425
+00:01:19,012 --> 00:01:22,425
+Install .NET SDK for Q-sharp.
+
+23
+00:01:22,425 --> 00:01:27,375
+Verify each toolchain with a minimal run command and record outputs.
+
+24
+00:01:27,375 --> 00:01:29,300
+Verification.
+
+25
+00:01:29,300 --> 00:01:35,687
+Use one known-good command per framework and compare observed output with expected success markers.
+
+26
+00:01:35,687 --> 00:01:39,275
+Here's a code example: Qiskit Hello Circuit.
+
+27
+00:01:39,275 --> 00:01:43,275
+Here's a code example: Q# Hello Program.
+
+28
+00:01:43,275 --> 00:01:46,862
+Here's a code example: PennyLane Hello Node.
+
+29
+00:01:46,862 --> 00:01:48,787
+Let's practice.
+
+30
+00:01:48,787 --> 00:01:55,362
+Step 1: Quick check: Confirm version commands for python, pip, and dotnet succeed.
+
+31
+00:01:55,362 --> 00:02:02,487
+Step 2: Guided practice: Run each hello example and capture one screenshot or terminal log line.
+
+32
+00:02:02,487 --> 00:02:09,462
+Step 3: Variation: Change shot count to 1024 and note how distributions stabilize.
+
+33
+00:02:09,462 --> 00:02:12,262
+Let's recap the key takeaways.
+
+34
+00:02:12,262 --> 00:02:17,100
+1. All three frameworks can run on a beginner laptop setup 2.
+
+35
+00:02:17,100 --> 00:02:21,537
+A simple verification checklist removes setup uncertainty 3.
+
+36
+00:02:21,537 --> 00:02:25,200
 You are now tool-ready for concept-to-code lessons
 

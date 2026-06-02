@@ -1,7 +1,11 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
-function Sidebar({ syllabus, moduleProgress, progress, pathname, isOpen, onClose }) {
+function getModuleNextLesson(module, completedLessons) {
+  return module.lessons.find((lesson) => !completedLessons[lesson.id]) || module.lessons[module.lessons.length - 1] || null;
+}
+
+function Sidebar({ syllabus, moduleProgress, progress, pathname, nextLesson, isOpen, onClose }) {
   return (
     <aside
       className={`glass sidebar-drawer${isOpen ? ' sidebar-open' : ''}`}
@@ -26,14 +30,20 @@ function Sidebar({ syllabus, moduleProgress, progress, pathname, isOpen, onClose
       </button>
       <h2 style={{ marginTop: 0, marginBottom: 8, fontFamily: 'Space Grotesk, Segoe UI, sans-serif' }}>Modules</h2>
       <p style={{ marginTop: 0, color: 'var(--text-muted)', fontSize: 14 }}>{syllabus.title}</p>
+      {nextLesson && (
+        <Link to={`/lesson/${nextLesson.moduleId}/${nextLesson.lessonId}`} className="primary-btn" style={{ display: 'block', textAlign: 'center', textDecoration: 'none', marginBottom: 10 }}>
+          Resume: {nextLesson.lessonTitle}
+        </Link>
+      )}
 
       <nav aria-label="Course modules">
         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>
           {syllabus.modules.map((module) => {
-            const firstLesson = module.lessons[0]?.id;
-            const lessonHref = firstLesson ? `/lesson/${module.id}/${firstLesson}` : '/';
+            const nextModuleLesson = getModuleNextLesson(module, progress.completedLessons);
+            const lessonHref = nextModuleLesson ? `/lesson/${module.id}/${nextModuleLesson.id}` : '/';
             const mod = moduleProgress[module.id] || { done: 0, total: module.lessons.length, percent: 0 };
             const active = pathname.includes(`/lesson/${module.id}`) || pathname.includes(`/quiz/${module.id}`);
+            const done = mod.percent === 100;
             return (
               <li key={module.id}>
                 <motion.div whileHover={{ x: 4 }}>
@@ -53,6 +63,11 @@ function Sidebar({ syllabus, moduleProgress, progress, pathname, isOpen, onClose
                     <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                       {mod.done}/{mod.total} lessons complete
                     </div>
+                      <div style={{ marginTop: 6 }}>
+                        <span className="status-chip" style={{ background: done ? 'rgba(21,128,61,0.14)' : 'rgba(29,78,216,0.12)', color: done ? 'var(--success)' : 'var(--primary)' }}>
+                          {done ? 'Quiz Ready' : 'In Progress'}
+                        </span>
+                      </div>
                     <div style={{ height: 5, borderRadius: 999, background: 'rgba(31,41,55,0.15)', marginTop: 8 }}>
                       <div
                         style={{

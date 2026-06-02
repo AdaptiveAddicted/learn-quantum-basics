@@ -3,78 +3,138 @@
 Quantum Notation Without the Overwhelm.
 
 2
-00:00:03,037 --> 00:00:10,162
-Quantum notation looks intimidating at first glance, but it is a compact language for ideas you already know.
+00:00:03,037 --> 00:00:04,962
+Beginner bridge.
 
 3
-00:00:10,162 --> 00:00:13,150
-Treat kets like labeled Lego bricks.
+00:00:04,962 --> 00:00:08,287
+Ket notation is a compact label system.
 
 4
-00:00:13,150 --> 00:00:15,962
-One brick is one qubit state.
+00:00:08,287 --> 00:00:14,712
+It looks strange, but ket-zero and ket-one are just names for the two basic states of one qubit.
 
 5
-00:00:15,962 --> 00:00:21,087
-Snapping bricks together is a tensor product that builds multi-qubit states.
+00:00:14,712 --> 00:00:16,800
+Assume only this.
 
 6
-00:00:21,087 --> 00:00:23,200
-Core Explanation.
+00:00:16,800 --> 00:00:19,525
+A label can stand for a vector.
 
 7
-00:00:23,200 --> 00:00:27,087
-Interpret ket-zero and ket-one as basis vectors.
+00:00:19,525 --> 00:00:24,075
+One qubit has two basic labels: ket-zero and ket-one.
 
 8
-00:00:27,087 --> 00:00:33,725
-Read ket-zero-zero, ket-zero-one, ket-one-zero, ket-one-one as combined basis labels.
+00:00:24,075 --> 00:00:29,062
+Two qubits need combined labels like ket-zero-zero and ket-zero-one.
 
 9
-00:00:33,725 --> 00:00:38,912
-Practice translating between plain language, ket form, and vector form.
+00:00:29,062 --> 00:00:31,012
+Concept ladder.
 
 10
-00:00:38,912 --> 00:00:42,812
-Do not confuse adding states with combining systems.
+00:00:31,012 --> 00:00:34,250
+1. Read each ket as a state label.
 
 11
-00:00:42,812 --> 00:00:45,450
-Superposition uses +.
+00:00:34,250 --> 00:00:38,362
+2. Use two labels together for two-qubit states.
 
 12
-00:00:45,450 --> 00:00:49,725
-Multi-qubit composition uses tensor product notation.
+00:00:38,362 --> 00:00:42,712
+3. Keep superposition separate from combining systems.
 
 13
-00:00:49,725 --> 00:00:51,650
-Let's practice.
+00:00:42,712 --> 00:00:47,962
+Math translation: The symbol ket-zero means the vector [1, 0].
 
 14
-00:00:51,650 --> 00:00:58,862
-Step 1: Quick check: Convert phrases like first qubit 1 second qubit 0 into ket notation.
+00:00:47,962 --> 00:00:51,375
+The symbol ket-one means [0, 1].
 
 15
-00:00:58,862 --> 00:01:05,637
-Step 2: Guided practice: Write vector forms for ket-zero, ket-one, and ket-zero-one.
+00:00:51,375 --> 00:00:55,575
+You can use the labels first and learn the vector details later.
 
 16
-00:01:05,637 --> 00:01:12,800
-Step 3: Variation: Explain to a partner why ket-zero + ket-one is different from ket-zero-one.
+00:00:55,575 --> 00:01:03,012
+Check your intuition: Say out loud what ket-one-zero means: first qubit is 1, second qubit is 0.
 
 17
-00:01:12,800 --> 00:01:15,600
-Let's recap the key takeaways.
+00:01:03,012 --> 00:01:10,137
+Quantum notation looks intimidating at first glance, but it is a compact language for ideas you already know.
 
 18
-00:01:15,600 --> 00:01:19,862
-1. Ket notation is a compact label system 2.
+00:01:10,137 --> 00:01:13,125
+Treat kets like labeled Lego bricks.
 
 19
-00:01:19,862 --> 00:01:23,262
-Tensor products build larger systems 3.
+00:01:13,125 --> 00:01:15,937
+One brick is one qubit state.
 
 20
-00:01:23,262 --> 00:01:27,275
+00:01:15,937 --> 00:01:21,062
+Snapping bricks together is a tensor product that builds multi-qubit states.
+
+21
+00:01:21,062 --> 00:01:23,175
+Core Explanation.
+
+22
+00:01:23,175 --> 00:01:27,062
+Interpret ket-zero and ket-one as basis vectors.
+
+23
+00:01:27,062 --> 00:01:33,700
+Read ket-zero-zero, ket-zero-one, ket-one-zero, ket-one-one as combined basis labels.
+
+24
+00:01:33,700 --> 00:01:38,887
+Practice translating between plain language, ket form, and vector form.
+
+25
+00:01:38,887 --> 00:01:42,787
+Do not confuse adding states with combining systems.
+
+26
+00:01:42,787 --> 00:01:45,425
+Superposition uses +.
+
+27
+00:01:45,425 --> 00:01:49,700
+Multi-qubit composition uses tensor product notation.
+
+28
+00:01:49,700 --> 00:01:51,625
+Let's practice.
+
+29
+00:01:51,625 --> 00:01:58,837
+Step 1: Quick check: Convert phrases like first qubit 1 second qubit 0 into ket notation.
+
+30
+00:01:58,837 --> 00:02:05,612
+Step 2: Guided practice: Write vector forms for ket-zero, ket-one, and ket-zero-one.
+
+31
+00:02:05,612 --> 00:02:12,775
+Step 3: Variation: Explain to a partner why ket-zero + ket-one is different from ket-zero-one.
+
+32
+00:02:12,775 --> 00:02:15,575
+Let's recap the key takeaways.
+
+33
+00:02:15,575 --> 00:02:19,837
+1. Ket notation is a compact label system 2.
+
+34
+00:02:19,837 --> 00:02:23,237
+Tensor products build larger systems 3.
+
+35
+00:02:23,237 --> 00:02:27,250
 Superposition and composition are different operations
 

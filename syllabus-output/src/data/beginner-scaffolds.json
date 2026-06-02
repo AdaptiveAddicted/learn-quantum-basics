@@ -1,0 +1,191 @@
+{
+  "les-00-01": {
+    "plainLanguage": "Quantum math starts with a list of numbers that describes possible outcomes. The main new habit is squaring those numbers, or their magnitudes, to get probabilities.",
+    "beforeYouStart": ["A vector is an ordered list of numbers.", "A probability is a number between 0 and 1.", "All outcome probabilities must add up to 1."],
+    "conceptLadder": ["Read the vector as a state description.", "Square each amplitude magnitude to get a probability.", "Normalize the vector when the probabilities do not add to 1."],
+    "mathTranslation": "Do not worry about complex numbers yet. Treat them as arrows with size and direction; only the size is used when turning amplitudes into probabilities.",
+    "learnerCheck": "If a vector produces probabilities that add to 1, it can describe a quantum state. If not, it needs normalization."
+  },
+  "les-00-02": {
+    "plainLanguage": "Ket notation is a compact label system. It looks strange, but |0> and |1> are just names for the two basic states of one qubit.",
+    "beforeYouStart": ["A label can stand for a vector.", "One qubit has two basic labels: |0> and |1>.", "Two qubits need combined labels like |00> and |01>."],
+    "conceptLadder": ["Read each ket as a state label.", "Use two labels together for two-qubit states.", "Keep superposition separate from combining systems."],
+    "mathTranslation": "The symbol |0> means the vector [1, 0]. The symbol |1> means [0, 1]. You can use the labels first and learn the vector details later.",
+    "learnerCheck": "Say out loud what |10> means: first qubit is 1, second qubit is 0."
+  },
+  "les-00-03": {
+    "plainLanguage": "The setup lesson is not about quantum theory. It is about proving that your tools can run the smallest possible quantum examples.",
+    "beforeYouStart": ["You can run commands in a terminal.", "You know which Python environment you are using.", "You can install packages or SDKs when prompted."],
+    "conceptLadder": ["Install each toolchain.", "Run one known-good example.", "Record versions so later errors are easier to debug."],
+    "mathTranslation": "No quantum math is required here. Treat each hello program as a smoke test.",
+    "learnerCheck": "You are ready when Qiskit, Q#, and PennyLane each print a result without errors."
+  },
+  "les-01-01": {
+    "plainLanguage": "Quantum computing is useful only for certain problem shapes. The goal is not speed everywhere, but better ways to represent and manipulate some kinds of structure.",
+    "beforeYouStart": ["Classical computers use bits and algorithms.", "Some problems grow too fast as input size increases.", "A specialized tool can be powerful without being universal."],
+    "conceptLadder": ["Start with the problem shape.", "Ask whether quantum behavior matches that shape.", "Separate realistic near-term practice from hype."],
+    "mathTranslation": "No formulas yet. Think in terms of scaling: does the work grow gently or explode as the problem gets bigger?",
+    "learnerCheck": "If you cannot describe why a problem has quantum-friendly structure, assume classical tools are the default."
+  },
+  "les-01-02": {
+    "plainLanguage": "A bit is one of two values. A qubit has two measurement outcomes too, but before measurement it has a state that can lean toward either outcome.",
+    "beforeYouStart": ["A bit can be 0 or 1.", "A probability can describe uncertainty.", "A model can describe something before you observe it."],
+    "conceptLadder": ["Name the two outcomes: 0 and 1.", "Describe the pre-measurement state as a balance between them.", "Use the Bloch sphere as a picture, not as required math."],
+    "mathTranslation": "When you see alpha|0> + beta|1>, read it as: some amount of |0> plus some amount of |1>.",
+    "learnerCheck": "A qubit does not reveal both answers. It gives one classical result when measured."
+  },
+  "les-01-03": {
+    "plainLanguage": "Measurement turns a quantum state into observed data. One measurement is not enough to understand the probabilities, so simulators repeat the circuit many times.",
+    "beforeYouStart": ["A single random sample can mislead.", "Repeated samples reveal a pattern.", "A histogram counts how often each result appears."],
+    "conceptLadder": ["Prepare the same state many times.", "Measure each copy once.", "Read the counts as an estimate of the underlying probabilities."],
+    "mathTranslation": "Shots are repeated trials. More shots usually make the observed frequencies closer to the expected probabilities.",
+    "learnerCheck": "If 1024 shots produce roughly half 0 and half 1, that is evidence for a balanced state."
+  },
+  "les-02-01": {
+    "plainLanguage": "Superposition means the state has multiple possible measurement outcomes with assigned amplitudes. It does not mean you can read every outcome at once.",
+    "beforeYouStart": ["A probability distribution can assign chances to outcomes.", "Measurement returns one observed outcome.", "Amplitudes are converted to probabilities."],
+    "conceptLadder": ["Write the possible outcomes.", "Attach amplitudes to them.", "Measure many times to estimate the probabilities."],
+    "mathTranslation": "Read alpha|0> + beta|1> as a two-outcome probability recipe. Probability of 0 comes from alpha, probability of 1 comes from beta.",
+    "learnerCheck": "If a state is balanced, many shots should show about half 0 and half 1."
+  },
+  "les-02-02": {
+    "plainLanguage": "Quantum gates are operations that change a qubit state. Start by learning what a few common gates do before memorizing matrices.",
+    "beforeYouStart": ["A function takes an input and returns an output.", "Order matters when applying operations.", "A circuit is a sequence of operations."],
+    "conceptLadder": ["X flips |0> and |1>.", "H creates or removes a balanced superposition.", "CNOT connects two qubits so one controls another."],
+    "mathTranslation": "You can think of a gate matrix as a rule table for changing state vectors. You do not need to multiply matrices by hand yet.",
+    "learnerCheck": "If you apply H to |0> and measure many times, expect a near 50/50 split."
+  },
+  "les-02-03": {
+    "plainLanguage": "A quantum circuit is a timeline. It starts with prepared qubits, applies gates in order, then measures results.",
+    "beforeYouStart": ["Programs run steps in order.", "Some independent steps can happen in parallel.", "Longer workflows create more opportunities for errors."],
+    "conceptLadder": ["Identify initialization.", "Trace each gate layer.", "End with measurement and interpret counts."],
+    "mathTranslation": "Circuit depth is a rough count of sequential layers. Lower depth often means less time for hardware noise to interfere.",
+    "learnerCheck": "Before running a circuit, narrate it line by line in plain English."
+  },
+  "les-03-01": {
+    "plainLanguage": "Entanglement means two qubits share one combined state. Measuring them separately can reveal stronger correlations than ordinary independent coins.",
+    "beforeYouStart": ["Two random variables can be correlated.", "Correlation is not the same as communication.", "A two-qubit state has combined outcomes like 00 and 11."],
+    "conceptLadder": ["Create a balanced first qubit.", "Use CNOT to connect the second qubit.", "Measure both and compare pairs of results."],
+    "mathTranslation": "A Bell state is not two separate one-qubit states. It is one shared two-qubit description.",
+    "learnerCheck": "If a Bell pair mostly gives 00 and 11, the qubits are strongly correlated."
+  },
+  "les-03-02": {
+    "plainLanguage": "Interference is how quantum circuits change which outcomes become likely. Phase can hide at first, then become visible after later gates.",
+    "beforeYouStart": ["Waves can add or cancel.", "A hidden change can affect a later measurement.", "Not every important state property is directly measured."],
+    "conceptLadder": ["Create paths with superposition.", "Change relative phase.", "Recombine paths so some outcomes grow and others shrink."],
+    "mathTranslation": "Phase is like a sign or angle attached to an amplitude. It matters when amplitudes combine.",
+    "learnerCheck": "If adding a Z gate changes a later result after another H gate, you are seeing phase through interference."
+  },
+  "les-03-03": {
+    "plainLanguage": "A small quantum algorithm is a story with stages: prepare possibilities, encode information, interfere paths, then measure.",
+    "beforeYouStart": ["Algorithms can be broken into named stages.", "A circuit can encode a question.", "Measurement reads the final biased distribution."],
+    "conceptLadder": ["Prepare a useful starting state.", "Use an oracle or marker to encode the problem.", "Use interference to make the answer easier to sample."],
+    "mathTranslation": "An oracle is just a subroutine that marks information in a reversible quantum-friendly way.",
+    "learnerCheck": "For every algorithm stage, ask: what probability pattern is this step trying to create?"
+  },
+  "les-04-01": {
+    "plainLanguage": "Noise means the real device does not execute the ideal circuit perfectly. Practical quantum work always compares ideal intent against noisy behavior.",
+    "beforeYouStart": ["Physical systems can drift.", "Measurements can be wrong.", "More operations usually create more chances for error."],
+    "conceptLadder": ["Name the ideal circuit behavior.", "Identify likely noise sources.", "Prefer shorter circuits when they preserve the goal."],
+    "mathTranslation": "You do not need a noise model yet. Start by tracking depth, qubit count, and shot-to-shot variation.",
+    "learnerCheck": "If two equivalent circuits exist, the shorter one is often the better hardware candidate."
+  },
+  "les-04-02": {
+    "plainLanguage": "Quantum results are sampled. Shot count controls how much data you collect, not what the circuit is supposed to mean.",
+    "beforeYouStart": ["Small samples vary more than large samples.", "A count table is an estimate.", "Runtime can increase when shots increase."],
+    "conceptLadder": ["Run with a small shot count.", "Run again with a larger shot count.", "Compare how stable the proportions become."],
+    "mathTranslation": "A 50/50 state will not always produce exactly 50 percent zeros. Sampling noise shrinks as shots increase.",
+    "learnerCheck": "When a result surprises you, rerun with more shots before changing the circuit."
+  },
+  "les-04-03": {
+    "plainLanguage": "Error mitigation tries to make noisy results more useful after measurement. It is not the same as fully fixing the quantum state while it runs.",
+    "beforeYouStart": ["Calibration measures a known bias.", "A correction can improve estimates.", "A correction depends on assumptions."],
+    "conceptLadder": ["Measure known states to estimate device bias.", "Use that bias to adjust later counts.", "Report uncertainty and limits."],
+    "mathTranslation": "A confusion table says how often 0 is reported as 1, and 1 is reported as 0. That table can guide simple adjustments.",
+    "learnerCheck": "Mitigation can improve readout estimates, but it cannot recover information lost to every kind of noise."
+  },
+  "les-05-01": {
+    "plainLanguage": "Variational algorithms use a loop: a quantum circuit produces a score, then a classical optimizer changes the circuit settings.",
+    "beforeYouStart": ["A parameter is a knob you can tune.", "A score can tell whether a guess improved.", "Loops repeat until a stopping rule is met."],
+    "conceptLadder": ["Choose a parameterized circuit.", "Measure a cost or score.", "Update parameters and repeat."],
+    "mathTranslation": "Think of the cost function as one number that summarizes how good the current circuit settings are.",
+    "learnerCheck": "If you can label which parts are quantum and which are classical, you understand the hybrid pattern."
+  },
+  "les-05-02": {
+    "plainLanguage": "A parameterized circuit is a template with knobs. The cost function tells the optimizer whether the current knob settings are better or worse.",
+    "beforeYouStart": ["Variables can control function behavior.", "Optimization means searching for a better value.", "A measurement can be converted into a score."],
+    "conceptLadder": ["Define the circuit template.", "Choose what to measure.", "Turn measurement results into a scalar cost."],
+    "mathTranslation": "An expectation value is an average measurement score. At first, treat it as the circuit's report card.",
+    "learnerCheck": "Before using an optimizer, manually try a few parameter values and watch the cost change."
+  },
+  "les-05-03": {
+    "plainLanguage": "Toy VQE and QAOA workflows show the full hybrid loop in miniature. The point is to see the feedback cycle, not to solve a large problem yet.",
+    "beforeYouStart": ["An optimizer can get stuck or move slowly.", "Initial guesses matter.", "Step size affects learning behavior."],
+    "conceptLadder": ["Pick an initial parameter.", "Evaluate nearby choices.", "Move toward the lower-cost option and repeat."],
+    "mathTranslation": "A gradient-free loop compares scores directly. That lets you learn the pattern before studying calculus-based gradients.",
+    "learnerCheck": "If a loop stalls, inspect initialization, step size, and circuit template before assuming quantum mechanics is the problem."
+  },
+  "les-06-01": {
+    "plainLanguage": "Qiskit is a Python toolkit for building circuits, choosing simulators or backends, and reading results as counts.",
+    "beforeYouStart": ["You can read basic Python.", "You know a circuit has gates and measurements.", "You know shots produce count tables."],
+    "conceptLadder": ["Create a QuantumCircuit.", "Add gates and measurements.", "Run on a simulator and inspect counts."],
+    "mathTranslation": "Qiskit hides most matrix math at first. Your job is to express the circuit clearly.",
+    "learnerCheck": "If you can predict the counts before running, you are using Qiskit as a learning tool, not just copying code."
+  },
+  "les-06-02": {
+    "plainLanguage": "This lesson maps a concept to Qiskit code. Every line should answer one question: what state, what gate, what measurement, what result?",
+    "beforeYouStart": ["You know the role of X, H, and CNOT.", "You can identify measurement lines.", "You can read a dictionary of counts."],
+    "conceptLadder": ["Describe the target behavior in words.", "Translate each behavior into a gate call.", "Run and compare counts to your prediction."],
+    "mathTranslation": "The code is the circuit diagram in text form. Do not worry about backend internals yet.",
+    "learnerCheck": "For each Qiskit line, say what would change if you removed it."
+  },
+  "les-06-03": {
+    "plainLanguage": "The noisy versus ideal lab shows why simulator results and hardware-like results can differ even when the circuit is the same.",
+    "beforeYouStart": ["Ideal simulation assumes perfect gates.", "Noise can change observed counts.", "Comparing two runs can reveal error patterns."],
+    "conceptLadder": ["Run the ideal circuit.", "Run a noisy version or inspect hardware-like output.", "Compare distributions and explain the difference."],
+    "mathTranslation": "You are comparing two probability estimates. Focus on which outcomes gained or lost counts.",
+    "learnerCheck": "If noise spreads counts into unexpected bitstrings, name which part of the circuit might be vulnerable."
+  },
+  "les-07-01": {
+    "plainLanguage": "Q# is a language for writing quantum operations. Think of it as a way to describe reusable quantum behavior with clear input and output types.",
+    "beforeYouStart": ["A function or operation has a name.", "A qubit must be allocated and reset.", "Measurement returns a classical result."],
+    "conceptLadder": ["Define an operation.", "Allocate qubits safely.", "Apply gates, measure, then reset."],
+    "mathTranslation": "Q# emphasizes resource-safe quantum programs more than raw matrix notation.",
+    "learnerCheck": "Every allocated qubit should be returned to a safe state before the operation ends."
+  },
+  "les-07-02": {
+    "plainLanguage": "Q# functors describe safe transformations of operations, such as reversing them or controlling them with another qubit.",
+    "beforeYouStart": ["Some operations can be undone.", "A controlled operation runs only when a control condition is met.", "Reusability matters in larger programs."],
+    "conceptLadder": ["Write a small operation.", "Ask whether it can be reversed or controlled.", "Use functors to express those variants cleanly."],
+    "mathTranslation": "Adjoint means inverse operation. Controlled means apply this operation only when control qubits are active.",
+    "learnerCheck": "If you can explain adjoint as undo and controlled as conditional, the beginner mental model is working."
+  },
+  "les-07-03": {
+    "plainLanguage": "Q# simulators let you test quantum programs before using real hardware. Diagnostics help you inspect behavior without pretending every result is deterministic.",
+    "beforeYouStart": ["Simulation can run many trials.", "Diagnostics are for learning and debugging.", "Measurement results still need probabilistic interpretation."],
+    "conceptLadder": ["Run the operation locally.", "Collect or inspect results.", "Use diagnostics to confirm your mental model."],
+    "mathTranslation": "Diagnostics can expose state information that real measurement would not directly reveal. Treat them as learning tools.",
+    "learnerCheck": "If simulator diagnostics and measurement counts seem different, ask what each one is allowed to show."
+  },
+  "les-08-01": {
+    "plainLanguage": "PennyLane treats a quantum circuit as part of a machine-learning-style computation. Devices run circuits, and QNodes connect circuits to Python functions.",
+    "beforeYouStart": ["A Python function can return a value.", "A device is where a circuit runs.", "A measurement can become a numeric output."],
+    "conceptLadder": ["Choose a device.", "Define a QNode circuit.", "Return samples or expectation values."],
+    "mathTranslation": "A QNode is a bridge: Python calls it like a function, but inside it builds and runs a quantum circuit.",
+    "learnerCheck": "If you can point to the device, circuit, and returned measurement, you can read a basic PennyLane example."
+  },
+  "les-08-02": {
+    "plainLanguage": "Differentiable circuits let an optimizer adjust quantum circuit parameters using feedback, much like training a small model.",
+    "beforeYouStart": ["A parameter can change output.", "A loss value measures how far you are from a goal.", "Training means repeated updates."],
+    "conceptLadder": ["Create a parameterized QNode.", "Compute a cost from its output.", "Update the parameter and repeat."],
+    "mathTranslation": "A gradient tells which direction changes the cost. PennyLane can compute this for many quantum circuits.",
+    "learnerCheck": "If the cost changes when the parameter changes, the training loop has a signal to learn from."
+  },
+  "les-08-03": {
+    "plainLanguage": "The capstone compares the same idea in three tools. The goal is to recognize the shared circuit pattern behind different syntax.",
+    "beforeYouStart": ["Different frameworks can express the same circuit.", "Syntax changes faster than concepts.", "A prediction should transfer across tools."],
+    "conceptLadder": ["Name the shared concept.", "Find the matching lines in each framework.", "Compare outputs using the same expectation."],
+    "mathTranslation": "The conceptual circuit is the source of truth. Framework syntax is just the implementation language.",
+    "learnerCheck": "If you can explain one circuit once and then point to it in Qiskit, Q#, and PennyLane, you are tool-ready."
+  }
+}

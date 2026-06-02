@@ -3,74 +3,130 @@
 Cross-Framework Capstone: Same Concept, Three Tools.
 
 2
-00:00:04,375 --> 00:00:10,450
-You are now ready to prove transfer learning across frameworks using one shared Bell-state pattern.
+00:00:04,375 --> 00:00:06,300
+Beginner bridge.
 
 3
-00:00:10,450 --> 00:00:13,500
-Same song, different instruments.
+00:00:06,300 --> 00:00:10,262
+The capstone compares the same idea in three tools.
 
 4
-00:00:13,500 --> 00:00:19,100
-The melody is the quantum concept, while syntax is framework-specific expression.
+00:00:10,262 --> 00:00:15,312
+The goal is to recognize the shared circuit pattern behind different syntax.
 
 5
-00:00:19,100 --> 00:00:21,212
-Core Explanation.
+00:00:15,312 --> 00:00:17,400
+Assume only this.
 
 6
-00:00:21,212 --> 00:00:25,612
-Implement Bell-state preparation and measurement in each framework.
+00:00:17,400 --> 00:00:20,950
+Different frameworks can express the same circuit.
 
 7
-00:00:25,612 --> 00:00:30,112
-Compare code shape, readability, and integration strengths.
+00:00:20,950 --> 00:00:24,325
+Syntax changes faster than concepts.
 
 8
-00:00:30,112 --> 00:00:37,650
-Use your goals to choose next framework focus: ecosystem, language preference, or hybrid machine learning needs.
+00:00:24,325 --> 00:00:27,562
+A prediction should transfer across tools.
 
 9
-00:00:37,650 --> 00:00:40,950
-Here's a code example: Qiskit Bell Pair.
+00:00:27,562 --> 00:00:29,512
+Concept ladder.
 
 10
-00:00:40,950 --> 00:00:44,700
-Here's a code example: Q# Bell Pair.
+00:00:29,512 --> 00:00:32,450
+1. Name the shared concept.
 
 11
-00:00:44,700 --> 00:00:48,550
-Here's a code example: PennyLane Bell Pair Sample.
+00:00:32,450 --> 00:00:36,200
+2. Find the matching lines in each framework.
 
 12
-00:00:48,550 --> 00:00:50,475
-Let's practice.
+00:00:36,200 --> 00:00:40,237
+3. Compare outputs using the same expectation.
 
 13
-00:00:50,475 --> 00:00:56,900
-Step 1: Quick check: Identify the two lines that create entanglement in each framework.
+00:00:40,237 --> 00:00:44,875
+Math translation: The conceptual circuit is the source of truth.
 
 14
-00:00:56,900 --> 00:01:02,825
-Step 2: Guided practice: Run all three examples and capture result summaries.
+00:00:44,875 --> 00:00:48,912
+Framework syntax is just the implementation language.
 
 15
-00:01:02,825 --> 00:01:10,537
-Step 3: Variation: Create a comparison table for syntax style, setup effort, and debugging comfort.
+00:00:48,912 --> 00:00:57,437
+Check your intuition: If you can explain one circuit once and then point to it in Qiskit, Q-sharp, and PennyLane, you are tool-ready.
 
 16
-00:01:10,537 --> 00:01:13,337
-Let's recap the key takeaways.
+00:00:57,437 --> 00:01:03,512
+You are now ready to prove transfer learning across frameworks using one shared Bell-state pattern.
 
 17
-00:01:13,337 --> 00:01:18,387
-1. Core quantum patterns transfer cleanly across frameworks 2.
+00:01:03,512 --> 00:01:06,562
+Same song, different instruments.
 
 18
-00:01:18,387 --> 00:01:23,725
-Framework differences are mostly A P I shape and ecosystem context 3.
+00:01:06,562 --> 00:01:12,162
+The melody is the quantum concept, while syntax is framework-specific expression.
 
 19
-00:01:23,725 --> 00:01:28,125
+00:01:12,162 --> 00:01:14,275
+Core Explanation.
+
+20
+00:01:14,275 --> 00:01:18,675
+Implement Bell-state preparation and measurement in each framework.
+
+21
+00:01:18,675 --> 00:01:23,175
+Compare code shape, readability, and integration strengths.
+
+22
+00:01:23,175 --> 00:01:30,712
+Use your goals to choose next framework focus: ecosystem, language preference, or hybrid machine learning needs.
+
+23
+00:01:30,712 --> 00:01:34,012
+Here's a code example: Qiskit Bell Pair.
+
+24
+00:01:34,012 --> 00:01:37,762
+Here's a code example: Q# Bell Pair.
+
+25
+00:01:37,762 --> 00:01:41,612
+Here's a code example: PennyLane Bell Pair Sample.
+
+26
+00:01:41,612 --> 00:01:43,537
+Let's practice.
+
+27
+00:01:43,537 --> 00:01:49,962
+Step 1: Quick check: Identify the two lines that create entanglement in each framework.
+
+28
+00:01:49,962 --> 00:01:55,887
+Step 2: Guided practice: Run all three examples and capture result summaries.
+
+29
+00:01:55,887 --> 00:02:03,600
+Step 3: Variation: Create a comparison table for syntax style, setup effort, and debugging comfort.
+
+30
+00:02:03,600 --> 00:02:06,400
+Let's recap the key takeaways.
+
+31
+00:02:06,400 --> 00:02:11,450
+1. Core quantum patterns transfer cleanly across frameworks 2.
+
+32
+00:02:11,450 --> 00:02:16,787
+Framework differences are mostly A P I shape and ecosystem context 3.
+
+33
+00:02:16,787 --> 00:02:21,187
 You can now choose a next project path with informed confidence
 

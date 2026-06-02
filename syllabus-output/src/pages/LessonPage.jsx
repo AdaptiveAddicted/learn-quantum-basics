@@ -17,9 +17,11 @@ function LessonPage() {
   return (
     <LessonView
       moduleId={moduleId}
+      module={module}
       lesson={lesson}
       lessons={lessons}
       completed={Boolean(progress.completedLessons[lessonId])}
+      completedLessons={progress.completedLessons}
       onComplete={() => completeLesson(moduleId, lessonId)}
       onLoadAudio={(id, title, text) => audio.loadLessonTrack(id, title, text)}
     />

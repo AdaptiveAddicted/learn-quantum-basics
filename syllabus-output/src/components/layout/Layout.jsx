@@ -8,12 +8,37 @@ import { getSyllabus } from '../../lib/dataLoader';
 import { useProgress } from '../../hooks/useProgress';
 import { useAudioPlayer } from '../../hooks/useAudioPlayer';
 
+function getNextLesson(modules, completedLessons) {
+  for (const module of modules) {
+    for (const lesson of module.lessons) {
+      if (!completedLessons[lesson.id]) {
+        return {
+          moduleId: module.id,
+          lessonId: lesson.id,
+          moduleTitle: module.title,
+          lessonTitle: lesson.title
+        };
+      }
+    }
+  }
+
+  const first = modules[0]?.lessons[0];
+  if (!first) return null;
+  return {
+    moduleId: modules[0].id,
+    lessonId: first.id,
+    moduleTitle: modules[0].title,
+    lessonTitle: first.title
+  };
+}
+
 function Layout() {
   const syllabus = useMemo(() => getSyllabus(), []);
   const location = useLocation();
   const { progress, moduleProgress, overall, completeLesson, setQuizScore } = useProgress(syllabus.modules);
   const audio = useAudioPlayer();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const nextLesson = useMemo(() => getNextLesson(syllabus.modules, progress.completedLessons), [progress.completedLessons, syllabus.modules]);
 
   return (
     <>
@@ -26,6 +51,7 @@ function Layout() {
           moduleProgress={moduleProgress}
           progress={progress}
           pathname={location.pathname}
+          nextLesson={nextLesson}
           isOpen={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
         />
@@ -37,7 +63,7 @@ function Layout() {
           />
         )}
         <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0, gap: 12, paddingBottom: 88 }}>
-          <TopBar syllabus={syllabus} overall={overall} onToggleSidebar={() => setSidebarOpen((prev) => !prev)} />
+          <TopBar syllabus={syllabus} overall={overall} nextLesson={nextLesson} sidebarOpen={sidebarOpen} onToggleSidebar={() => setSidebarOpen((prev) => !prev)} />
           <main id="main-content" tabIndex={-1} style={{ minWidth: 0 }}>
             <Outlet
               context={{
@@ -45,6 +71,7 @@ function Layout() {
                 moduleProgress,
                 overall,
                 progress,
+                nextLesson,
                 completeLesson,
                 setQuizScore,
                 audio

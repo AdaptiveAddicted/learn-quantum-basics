@@ -101,6 +101,7 @@ function evaluate(question, answer) {
 function QuizContainer({ quiz, onComplete }) {
   const [answers, setAnswers] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const answeredCount = Object.keys(answers).length;
 
   const score = useMemo(() => {
     const graded = quiz.questions.filter((question) => question.type !== 'coding-challenge');
@@ -119,6 +120,9 @@ function QuizContainer({ quiz, onComplete }) {
         <h2 style={{ marginTop: 0 }}>{quiz.quizTitle}</h2>
         <p style={{ marginBottom: 0, color: 'var(--text-muted)' }}>
           Immediate feedback appears after submit.
+        </p>
+        <p style={{ marginBottom: 0, color: 'var(--text-muted)', fontSize: 13 }}>
+          Progress: {answeredCount}/{quiz.questions.length} answered
         </p>
       </header>
 
@@ -190,7 +194,7 @@ function QuizContainer({ quiz, onComplete }) {
       })}
 
       <section className="glass panel" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-        <button onClick={submit} style={{ border: 0, borderRadius: 10, padding: '10px 14px', background: 'var(--primary)', color: 'white' }}>
+        <button onClick={submit} className="primary-btn" style={{ border: 0 }}>
           Submit quiz
         </button>
         {submitted && (

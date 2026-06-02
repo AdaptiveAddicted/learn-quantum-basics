@@ -3,66 +3,118 @@
 Qiskit Mini-Lab: Noisy versus Ideal.
 
 2
-00:00:03,600 --> 00:00:09,825
-A practical quantum developer compares ideal expectations with realistic noisy behavior.
+00:00:03,600 --> 00:00:05,525
+Beginner bridge.
 
 3
-00:00:09,825 --> 00:00:13,125
-Ideal simulation is a studio recording.
+00:00:05,525 --> 00:00:13,262
+The noisy versus ideal lab shows why simulator results and hardware-like results can differ even when the circuit is the same.
 
 4
-00:00:13,125 --> 00:00:17,787
-Noisy simulation is a live venue recording with background effects.
+00:00:13,262 --> 00:00:15,350
+Assume only this.
 
 5
-00:00:17,787 --> 00:00:19,900
-Core Explanation.
+00:00:15,350 --> 00:00:18,750
+Ideal simulation assumes perfect gates.
 
 6
-00:00:19,900 --> 00:00:24,425
-Run the same circuit on ideal and noise-model-enabled simulators.
+00:00:18,750 --> 00:00:21,562
+Noise can change observed counts.
 
 7
-00:00:24,425 --> 00:00:28,325
-Quantify differences and discuss plausible causes.
+00:00:21,562 --> 00:00:25,200
+Comparing two runs can reveal error patterns.
 
 8
-00:00:28,325 --> 00:00:33,387
-Summarize findings in a short lab note with observations and confidence.
+00:00:25,200 --> 00:00:27,150
+Concept ladder.
 
 9
-00:00:33,387 --> 00:00:37,437
-Here's a code example: Ideal vs Noisy Sketch.
+00:00:27,150 --> 00:00:30,062
+1. Run the ideal circuit.
 
 10
-00:00:37,437 --> 00:00:39,362
-Let's practice.
+00:00:30,062 --> 00:00:34,575
+2. Run a noisy version or inspect hardware-like output.
 
 11
-00:00:39,362 --> 00:00:45,562
-Step 1: Quick check: State one expected difference between ideal and noisy results.
+00:00:34,575 --> 00:00:38,625
+3. Compare distributions and explain the difference.
 
 12
-00:00:45,562 --> 00:00:52,187
-Step 2: Guided practice: Execute both runs and compute absolute difference per bitstring.
+00:00:38,625 --> 00:00:43,300
+Math translation: You are comparing two probability estimates.
 
 13
-00:00:52,187 --> 00:00:57,850
-Step 3: Variation: Increase depth and test whether mismatch tends to grow.
+00:00:43,300 --> 00:00:46,950
+Focus on which outcomes gained or lost counts.
 
 14
-00:00:57,850 --> 00:01:00,650
-Let's recap the key takeaways.
+00:00:46,950 --> 00:00:54,675
+Check your intuition: If noise spreads counts into unexpected bitstrings, name which part of the circuit might be vulnerable.
 
 15
-00:01:00,650 --> 00:01:05,375
-1. Ideal and noisy runs teach complementary lessons 2.
+00:00:54,675 --> 00:01:00,900
+A practical quantum developer compares ideal expectations with realistic noisy behavior.
 
 16
-00:01:05,375 --> 00:01:09,675
-Difference analysis is key to practical interpretation 3.
+00:01:00,900 --> 00:01:04,200
+Ideal simulation is a studio recording.
 
 17
-00:01:09,675 --> 00:01:14,000
+00:01:04,200 --> 00:01:08,862
+Noisy simulation is a live venue recording with background effects.
+
+18
+00:01:08,862 --> 00:01:10,975
+Core Explanation.
+
+19
+00:01:10,975 --> 00:01:15,500
+Run the same circuit on ideal and noise-model-enabled simulators.
+
+20
+00:01:15,500 --> 00:01:19,400
+Quantify differences and discuss plausible causes.
+
+21
+00:01:19,400 --> 00:01:24,462
+Summarize findings in a short lab note with observations and confidence.
+
+22
+00:01:24,462 --> 00:01:28,512
+Here's a code example: Ideal vs Noisy Sketch.
+
+23
+00:01:28,512 --> 00:01:30,437
+Let's practice.
+
+24
+00:01:30,437 --> 00:01:36,637
+Step 1: Quick check: State one expected difference between ideal and noisy results.
+
+25
+00:01:36,637 --> 00:01:43,262
+Step 2: Guided practice: Execute both runs and compute absolute difference per bitstring.
+
+26
+00:01:43,262 --> 00:01:48,925
+Step 3: Variation: Increase depth and test whether mismatch tends to grow.
+
+27
+00:01:48,925 --> 00:01:51,725
+Let's recap the key takeaways.
+
+28
+00:01:51,725 --> 00:01:56,450
+1. Ideal and noisy runs teach complementary lessons 2.
+
+29
+00:01:56,450 --> 00:02:00,750
+Difference analysis is key to practical interpretation 3.
+
+30
+00:02:00,750 --> 00:02:05,075
 Short lab summaries build professional communication habits
 

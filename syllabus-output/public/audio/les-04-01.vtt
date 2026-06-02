@@ -3,62 +3,118 @@
 Where Noise Comes From.
 
 2
-00:00:02,162 --> 00:00:06,637
-Real hardware is not perfect, and this is not a side detail.
+00:00:02,162 --> 00:00:04,087
+Beginner bridge.
 
 3
-00:00:06,637 --> 00:00:10,287
-Noise is central to practical quantum development.
+00:00:04,087 --> 00:00:09,200
+Noise means the real device does not execute the ideal circuit perfectly.
 
 4
-00:00:10,287 --> 00:00:14,150
-Imagine sending a whispered message through a crowded room.
+00:00:09,200 --> 00:00:14,412
+Practical quantum work always compares ideal intent against noisy behavior.
 
 5
-00:00:14,150 --> 00:00:17,950
-Longer routes and more handoffs increase mistakes.
+00:00:14,412 --> 00:00:16,500
+Assume only this.
 
 6
-00:00:17,950 --> 00:00:20,062
-Core Explanation.
+00:00:16,500 --> 00:00:19,000
+Physical systems can drift.
 
 7
-00:00:20,062 --> 00:00:28,912
-Define decoherence as state drift over time, gate error as imperfect operation, and readout error as misreporting at measurement.
+00:00:19,000 --> 00:00:21,312
+Measurements can be wrong.
 
 8
-00:00:28,912 --> 00:00:35,300
-Design circuits to do useful work quickly with fewer operations and fewer qubits when possible.
+00:00:21,312 --> 00:00:25,350
+More operations usually create more chances for error.
 
 9
-00:00:35,300 --> 00:00:37,225
-Let's practice.
+00:00:25,350 --> 00:00:27,300
+Concept ladder.
 
 10
-00:00:37,225 --> 00:00:42,562
-Step 1: Quick check: Match failure examples to likely noise source.
+00:00:27,300 --> 00:00:30,575
+1. Name the ideal circuit behavior.
 
 11
-00:00:42,562 --> 00:00:47,862
-Step 2: Guided practice: Rank three circuits by expected noise risk.
+00:00:30,575 --> 00:00:34,000
+2. Identify likely noise sources.
 
 12
-00:00:47,862 --> 00:00:54,512
-Step 3: Variation: Propose one change that reduces error exposure for each circuit.
+00:00:34,000 --> 00:00:37,887
+3. Prefer shorter circuits when they preserve the goal.
 
 13
-00:00:54,512 --> 00:00:57,312
-Let's recap the key takeaways.
+00:00:37,887 --> 00:00:42,050
+Math translation: You do not need a noise model yet.
 
 14
-00:00:57,312 --> 00:01:01,725
-1. Noise has multiple sources with different symptoms 2.
+00:00:42,050 --> 00:00:47,012
+Start by tracking depth, qubit count, and shot-to-shot variation.
 
 15
-00:01:01,725 --> 00:01:05,675
-Depth and qubit count often raise error risk 3.
+00:00:47,012 --> 00:00:54,050
+Check your intuition: If two equivalent circuits exist, the shorter one is often the better hardware candidate.
 
 16
-00:01:05,675 --> 00:01:09,500
+00:00:54,050 --> 00:00:58,525
+Real hardware is not perfect, and this is not a side detail.
+
+17
+00:00:58,525 --> 00:01:02,175
+Noise is central to practical quantum development.
+
+18
+00:01:02,175 --> 00:01:06,037
+Imagine sending a whispered message through a crowded room.
+
+19
+00:01:06,037 --> 00:01:09,837
+Longer routes and more handoffs increase mistakes.
+
+20
+00:01:09,837 --> 00:01:11,950
+Core Explanation.
+
+21
+00:01:11,950 --> 00:01:20,800
+Define decoherence as state drift over time, gate error as imperfect operation, and readout error as misreporting at measurement.
+
+22
+00:01:20,800 --> 00:01:27,187
+Design circuits to do useful work quickly with fewer operations and fewer qubits when possible.
+
+23
+00:01:27,187 --> 00:01:29,112
+Let's practice.
+
+24
+00:01:29,112 --> 00:01:34,450
+Step 1: Quick check: Match failure examples to likely noise source.
+
+25
+00:01:34,450 --> 00:01:39,750
+Step 2: Guided practice: Rank three circuits by expected noise risk.
+
+26
+00:01:39,750 --> 00:01:46,400
+Step 3: Variation: Propose one change that reduces error exposure for each circuit.
+
+27
+00:01:46,400 --> 00:01:49,200
+Let's recap the key takeaways.
+
+28
+00:01:49,200 --> 00:01:53,612
+1. Noise has multiple sources with different symptoms 2.
+
+29
+00:01:53,612 --> 00:01:57,562
+Depth and qubit count often raise error risk 3.
+
+30
+00:01:57,562 --> 00:02:01,387
 Noise-aware design is part of beginner best practice
 

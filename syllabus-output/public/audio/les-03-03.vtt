@@ -3,58 +3,106 @@
 Mini Algorithm Walkthrough (Deutsch-Jozsa or Grover Intuition).
 
 2
-00:00:04,775 --> 00:00:09,737
-Algorithms feel less mysterious when you can narrate what each stage does.
+00:00:04,775 --> 00:00:06,700
+Beginner bridge.
 
 3
-00:00:09,737 --> 00:00:17,100
-Think of algorithm stages as a detective workflow: generate leads, score leads, then read the strongest signal.
+00:00:06,700 --> 00:00:15,225
+A small quantum algorithm is a story with stages: prepare possibilities, encode information, interfere paths, then measure.
 
 4
-00:00:17,100 --> 00:00:19,212
-Core Explanation.
+00:00:15,225 --> 00:00:17,312
+Assume only this.
 
 5
-00:00:19,212 --> 00:00:26,562
-Walk through a toy oracle-based circuit and map each stage to purpose: prepare, encode, interfere, measure.
+00:00:17,312 --> 00:00:20,837
+Algorithms can be broken into named stages.
 
 6
-00:00:26,562 --> 00:00:31,825
-This stage-by-stage narration is useful in interviews and debugging sessions.
+00:00:20,837 --> 00:00:23,512
+A circuit can encode a question.
 
 7
-00:00:31,825 --> 00:00:35,250
-Here's a code example: Toy Oracle Flow.
+00:00:23,512 --> 00:00:26,987
+Measurement reads the final biased distribution.
 
 8
-00:00:35,250 --> 00:00:37,175
-Let's practice.
+00:00:26,987 --> 00:00:28,937
+Concept ladder.
 
 9
-00:00:37,175 --> 00:00:43,650
-Step 1: Quick check: Label each line as prepare, encode, interfere, or measure.
+00:00:28,937 --> 00:00:32,262
+1. Prepare a useful starting state.
 
 10
-00:00:43,650 --> 00:00:48,962
-Step 2: Guided practice: Run and describe expected dominant output.
+00:00:32,262 --> 00:00:36,250
+2. Use an oracle or marker to encode the problem.
 
 11
-00:00:48,962 --> 00:00:54,562
-Step 3: Variation: Swap oracle gate and note effect on result pattern.
+00:00:36,250 --> 00:00:40,650
+3. Use interference to make the answer easier to sample.
 
 12
-00:00:54,562 --> 00:00:57,362
-Let's recap the key takeaways.
+00:00:40,650 --> 00:00:47,962
+Math translation: An oracle is just a subroutine that marks information in a reversible quantum-friendly way.
 
 13
-00:00:57,362 --> 00:01:02,162
-1. Algorithms are explainable as staged circuit behavior 2.
+00:00:47,962 --> 00:00:55,487
+Check your intuition: For every algorithm stage, ask: what probability pattern is this step trying to create?
 
 14
-00:01:02,162 --> 00:01:06,162
-Interference is where useful bias is introduced 3.
+00:00:55,487 --> 00:01:00,450
+Algorithms feel less mysterious when you can narrate what each stage does.
 
 15
-00:01:06,162 --> 00:01:09,887
+00:01:00,450 --> 00:01:07,812
+Think of algorithm stages as a detective workflow: generate leads, score leads, then read the strongest signal.
+
+16
+00:01:07,812 --> 00:01:09,925
+Core Explanation.
+
+17
+00:01:09,925 --> 00:01:17,275
+Walk through a toy oracle-based circuit and map each stage to purpose: prepare, encode, interfere, measure.
+
+18
+00:01:17,275 --> 00:01:22,537
+This stage-by-stage narration is useful in interviews and debugging sessions.
+
+19
+00:01:22,537 --> 00:01:25,962
+Here's a code example: Toy Oracle Flow.
+
+20
+00:01:25,962 --> 00:01:27,887
+Let's practice.
+
+21
+00:01:27,887 --> 00:01:34,362
+Step 1: Quick check: Label each line as prepare, encode, interfere, or measure.
+
+22
+00:01:34,362 --> 00:01:39,675
+Step 2: Guided practice: Run and describe expected dominant output.
+
+23
+00:01:39,675 --> 00:01:45,275
+Step 3: Variation: Swap oracle gate and note effect on result pattern.
+
+24
+00:01:45,275 --> 00:01:48,075
+Let's recap the key takeaways.
+
+25
+00:01:48,075 --> 00:01:52,875
+1. Algorithms are explainable as staged circuit behavior 2.
+
+26
+00:01:52,875 --> 00:01:56,875
+Interference is where useful bias is introduced 3.
+
+27
+00:01:56,875 --> 00:02:00,600
 Clear stage narration builds practical fluency
 

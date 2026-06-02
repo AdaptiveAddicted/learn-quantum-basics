@@ -3,62 +3,114 @@
 Qiskit Mental Model and Setup.
 
 2
-00:00:02,700 --> 00:00:07,012
-Qiskit turns circuit ideas into clear Python objects.
+00:00:02,700 --> 00:00:04,625
+Beginner bridge.
 
 3
-00:00:07,012 --> 00:00:11,550
-The goal is to map each A P I call to a concept you already know.
+00:00:04,625 --> 00:00:12,250
+Qiskit is a Python toolkit for building circuits, choosing simulators or backends, and reading results as counts.
 
 4
-00:00:11,550 --> 00:00:19,250
-Think of Qiskit as an IDE for circuits: you sketch logic, compile it for a target backend, and then execute.
+00:00:12,250 --> 00:00:14,337
+Assume only this.
 
 5
-00:00:19,250 --> 00:00:21,362
-Core Explanation.
+00:00:14,337 --> 00:00:16,825
+You can read basic Python.
 
 6
-00:00:21,362 --> 00:00:29,550
-Introduce QuantumCircuit as the source model, transpile as backend adaptation, and simulator run as repeated sampling.
+00:00:16,825 --> 00:00:19,912
+You know a circuit has gates and measurements.
 
 7
-00:00:29,550 --> 00:00:34,337
-Always inspect counts and circuit drawing when debugging beginner mistakes.
+00:00:19,912 --> 00:00:22,787
+You know shots produce count tables.
 
 8
-00:00:34,337 --> 00:00:37,712
-Here's a code example: Qiskit First Run.
+00:00:22,787 --> 00:00:24,737
+Concept ladder.
 
 9
-00:00:37,712 --> 00:00:39,637
-Let's practice.
+00:00:24,737 --> 00:00:27,625
+1. Create a QuantumCircuit.
 
 10
-00:00:39,637 --> 00:00:46,312
-Step 1: Quick check: Identify source circuit, transpile step, and execution step.
+00:00:27,625 --> 00:00:30,450
+2. Add gates and measurements.
 
 11
-00:00:46,312 --> 00:00:52,100
-Step 2: Guided practice: Run sample and verify near 50/50 split.
+00:00:30,450 --> 00:00:34,275
+3. Run on a simulator and inspect counts.
 
 12
-00:00:52,100 --> 00:00:58,075
-Step 3: Variation: Add X before H and explain expected distribution.
+00:00:34,275 --> 00:00:38,962
+Math translation: Qiskit hides most matrix math at first.
 
 13
-00:00:58,075 --> 00:01:00,875
-Let's recap the key takeaways.
+00:00:38,962 --> 00:00:42,150
+Your job is to express the circuit clearly.
 
 14
-00:01:00,875 --> 00:01:06,062
-1. Qiskit workflow is build, compile, run, analyze 2.
+00:00:42,150 --> 00:00:50,200
+Check your intuition: If you can predict the counts before running, you are using Qiskit as a learning tool, not just copying code.
 
 15
-00:01:06,062 --> 00:01:09,375
-QuantumCircuit is the core mental model 3.
+00:00:50,200 --> 00:00:54,512
+Qiskit turns circuit ideas into clear Python objects.
 
 16
-00:01:09,375 --> 00:01:12,225
+00:00:54,512 --> 00:00:59,050
+The goal is to map each A P I call to a concept you already know.
+
+17
+00:00:59,050 --> 00:01:06,750
+Think of Qiskit as an IDE for circuits: you sketch logic, compile it for a target backend, and then execute.
+
+18
+00:01:06,750 --> 00:01:08,862
+Core Explanation.
+
+19
+00:01:08,862 --> 00:01:17,050
+Introduce QuantumCircuit as the source model, transpile as backend adaptation, and simulator run as repeated sampling.
+
+20
+00:01:17,050 --> 00:01:21,837
+Always inspect counts and circuit drawing when debugging beginner mistakes.
+
+21
+00:01:21,837 --> 00:01:25,212
+Here's a code example: Qiskit First Run.
+
+22
+00:01:25,212 --> 00:01:27,137
+Let's practice.
+
+23
+00:01:27,137 --> 00:01:33,812
+Step 1: Quick check: Identify source circuit, transpile step, and execution step.
+
+24
+00:01:33,812 --> 00:01:39,600
+Step 2: Guided practice: Run sample and verify near 50/50 split.
+
+25
+00:01:39,600 --> 00:01:45,575
+Step 3: Variation: Add X before H and explain expected distribution.
+
+26
+00:01:45,575 --> 00:01:48,375
+Let's recap the key takeaways.
+
+27
+00:01:48,375 --> 00:01:53,562
+1. Qiskit workflow is build, compile, run, analyze 2.
+
+28
+00:01:53,562 --> 00:01:56,875
+QuantumCircuit is the core mental model 3.
+
+29
+00:01:56,875 --> 00:01:59,725
 Counts are your first validation tool
 

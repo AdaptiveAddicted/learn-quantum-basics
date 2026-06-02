@@ -3,70 +3,126 @@
 Interference: Amplifying Right Answers.
 
 2
-00:00:03,462 --> 00:00:08,300
-Interference is the mechanism that makes many quantum algorithms useful.
+00:00:03,462 --> 00:00:05,387
+Beginner bridge.
 
 3
-00:00:08,300 --> 00:00:11,162
-It is where phase becomes practical.
+00:00:05,387 --> 00:00:10,312
+Interference is how quantum circuits change which outcomes become likely.
 
 4
-00:00:11,162 --> 00:00:15,775
-Two waves can add into a bigger crest or cancel into calm water.
+00:00:10,312 --> 00:00:14,900
+Phase can hide at first, then become visible after later gates.
 
 5
-00:00:15,775 --> 00:00:19,925
-Quantum circuits use phase to decide which case happens.
+00:00:14,900 --> 00:00:16,987
+Assume only this.
 
 6
-00:00:19,925 --> 00:00:22,037
-Core Explanation.
+00:00:16,987 --> 00:00:19,575
+Waves can add or cancel.
 
 7
-00:00:22,037 --> 00:00:29,425
-Introduce relative phase and show how phase gates alter later measurement statistics when combined with Hadamard layers.
+00:00:19,575 --> 00:00:22,875
+A hidden change can affect a later measurement.
 
 8
-00:00:29,425 --> 00:00:33,825
-Learners often ignore phase because it is not measured directly.
+00:00:22,875 --> 00:00:26,837
+Not every important state property is directly measured.
 
 9
-00:00:33,825 --> 00:00:37,287
-But phase changes what becomes measurable later.
+00:00:26,837 --> 00:00:28,787
+Concept ladder.
 
 10
-00:00:37,287 --> 00:00:41,475
-Here's a code example: Phase Shift and Output Change.
+00:00:28,787 --> 00:00:32,125
+1. Create paths with superposition.
 
 11
-00:00:41,475 --> 00:00:43,400
-Let's practice.
+00:00:32,125 --> 00:00:34,875
+2. Change relative phase.
 
 12
-00:00:43,400 --> 00:00:48,712
-Step 1: Quick check: Predict output with and without middle Z gate.
+00:00:34,875 --> 00:00:39,562
+3. Recombine paths so some outcomes grow and others shrink.
 
 13
-00:00:48,712 --> 00:00:54,075
-Step 2: Guided practice: Run both versions and compare histograms.
+00:00:39,562 --> 00:00:44,950
+Math translation: Phase is like a sign or angle attached to an amplitude.
 
 14
-00:00:54,075 --> 00:00:59,637
-Step 3: Variation: Replace Z with X and explain the different effect.
+00:00:44,950 --> 00:00:47,875
+It matters when amplitudes combine.
 
 15
-00:00:59,637 --> 00:01:02,437
-Let's recap the key takeaways.
+00:00:47,875 --> 00:00:56,125
+Check your intuition: If adding a Z gate changes a later result after another H gate, you are seeing phase through interference.
 
 16
-00:01:02,437 --> 00:01:06,350
-1. Phase controls interference outcomes 2.
+00:00:56,125 --> 00:01:00,962
+Interference is the mechanism that makes many quantum algorithms useful.
 
 17
-00:01:06,350 --> 00:01:10,750
-Interference can amplify or suppress measurement paths 3.
+00:01:00,962 --> 00:01:03,825
+It is where phase becomes practical.
 
 18
-00:01:10,750 --> 00:01:14,925
+00:01:03,825 --> 00:01:08,437
+Two waves can add into a bigger crest or cancel into calm water.
+
+19
+00:01:08,437 --> 00:01:12,587
+Quantum circuits use phase to decide which case happens.
+
+20
+00:01:12,587 --> 00:01:14,700
+Core Explanation.
+
+21
+00:01:14,700 --> 00:01:22,087
+Introduce relative phase and show how phase gates alter later measurement statistics when combined with Hadamard layers.
+
+22
+00:01:22,087 --> 00:01:26,487
+Learners often ignore phase because it is not measured directly.
+
+23
+00:01:26,487 --> 00:01:29,950
+But phase changes what becomes measurable later.
+
+24
+00:01:29,950 --> 00:01:34,137
+Here's a code example: Phase Shift and Output Change.
+
+25
+00:01:34,137 --> 00:01:36,062
+Let's practice.
+
+26
+00:01:36,062 --> 00:01:41,375
+Step 1: Quick check: Predict output with and without middle Z gate.
+
+27
+00:01:41,375 --> 00:01:46,737
+Step 2: Guided practice: Run both versions and compare histograms.
+
+28
+00:01:46,737 --> 00:01:52,300
+Step 3: Variation: Replace Z with X and explain the different effect.
+
+29
+00:01:52,300 --> 00:01:55,100
+Let's recap the key takeaways.
+
+30
+00:01:55,100 --> 00:01:59,012
+1. Phase controls interference outcomes 2.
+
+31
+00:01:59,012 --> 00:02:03,412
+Interference can amplify or suppress measurement paths 3.
+
+32
+00:02:03,412 --> 00:02:07,587
 Algorithm intuition improves when you track phase changes
 

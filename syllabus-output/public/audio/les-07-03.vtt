@@ -3,66 +3,122 @@
 Q-sharp Simulator Workflow and Diagnostics.
 
 2
-00:00:03,800 --> 00:00:06,725
-Debugging is where confidence grows.
+00:00:03,800 --> 00:00:05,725
+Beginner bridge.
 
 3
-00:00:06,725 --> 00:00:11,900
-Simulator workflows let you inspect behavior before hardware execution.
+00:00:05,725 --> 00:00:11,175
+Q-sharp simulators let you test quantum programs before using real hardware.
 
 4
-00:00:11,900 --> 00:00:16,062
-Use simulators like flight training before real aircraft.
+00:00:11,175 --> 00:00:17,087
+Diagnostics help you inspect behavior without pretending every result is deterministic.
 
 5
-00:00:16,062 --> 00:00:19,575
-You can safely iterate and inspect mistakes.
+00:00:17,087 --> 00:00:19,175
+Assume only this.
 
 6
-00:00:19,575 --> 00:00:21,687
-Core Explanation.
+00:00:19,175 --> 00:00:22,187
+Simulation can run many trials.
 
 7
-00:00:21,687 --> 00:00:31,187
-Run repeated simulations, gather measurement frequencies, and check common issues: missing reset, wrong basis, or misplaced control.
+00:00:22,187 --> 00:00:25,375
+Diagnostics are for learning and debugging.
 
 8
-00:00:31,187 --> 00:00:36,300
-Change one variable at a time and record expected versus observed effects.
+00:00:25,375 --> 00:00:29,562
+Measurement results still need probabilistic interpretation.
 
 9
-00:00:36,300 --> 00:00:40,250
-Here's a code example: Bell Pair in Q#.
+00:00:29,562 --> 00:00:31,512
+Concept ladder.
 
 10
-00:00:40,250 --> 00:00:42,175
-Let's practice.
+00:00:31,512 --> 00:00:34,537
+1. Run the operation locally.
 
 11
-00:00:42,175 --> 00:00:46,912
-Step 1: Quick check: Predict dominant Bell outcome pairs.
+00:00:34,537 --> 00:00:37,525
+2. Collect or inspect results.
 
 12
-00:00:46,912 --> 00:00:52,525
-Step 2: Guided practice: Execute many trials and tally correlations.
+00:00:37,525 --> 00:00:41,537
+3. Use diagnostics to confirm your mental model.
 
 13
-00:00:52,525 --> 00:00:57,500
-Step 3: Variation: Remove H and describe changed behavior.
+00:00:41,537 --> 00:00:48,650
+Math translation: Diagnostics can expose state information that real measurement would not directly reveal.
 
 14
-00:00:57,500 --> 00:01:00,300
-Let's recap the key takeaways.
+00:00:48,650 --> 00:00:51,000
+Treat them as learning tools.
 
 15
-00:01:00,300 --> 00:01:04,762
-1. Simulator-first development accelerates learning 2.
+00:00:51,000 --> 00:00:58,575
+Check your intuition: If simulator diagnostics and measurement counts seem different, ask what each one is allowed to show.
 
 16
-00:01:04,762 --> 00:01:09,375
-Systematic diagnostics reduce trial-and-error frustration 3.
+00:00:58,575 --> 00:01:01,500
+Debugging is where confidence grows.
 
 17
-00:01:09,375 --> 00:01:14,212
+00:01:01,500 --> 00:01:06,675
+Simulator workflows let you inspect behavior before hardware execution.
+
+18
+00:01:06,675 --> 00:01:10,837
+Use simulators like flight training before real aircraft.
+
+19
+00:01:10,837 --> 00:01:14,350
+You can safely iterate and inspect mistakes.
+
+20
+00:01:14,350 --> 00:01:16,462
+Core Explanation.
+
+21
+00:01:16,462 --> 00:01:25,962
+Run repeated simulations, gather measurement frequencies, and check common issues: missing reset, wrong basis, or misplaced control.
+
+22
+00:01:25,962 --> 00:01:31,075
+Change one variable at a time and record expected versus observed effects.
+
+23
+00:01:31,075 --> 00:01:35,025
+Here's a code example: Bell Pair in Q#.
+
+24
+00:01:35,025 --> 00:01:36,950
+Let's practice.
+
+25
+00:01:36,950 --> 00:01:41,687
+Step 1: Quick check: Predict dominant Bell outcome pairs.
+
+26
+00:01:41,687 --> 00:01:47,300
+Step 2: Guided practice: Execute many trials and tally correlations.
+
+27
+00:01:47,300 --> 00:01:52,275
+Step 3: Variation: Remove H and describe changed behavior.
+
+28
+00:01:52,275 --> 00:01:55,075
+Let's recap the key takeaways.
+
+29
+00:01:55,075 --> 00:01:59,537
+1. Simulator-first development accelerates learning 2.
+
+30
+00:01:59,537 --> 00:02:04,150
+Systematic diagnostics reduce trial-and-error frustration 3.
+
+31
+00:02:04,150 --> 00:02:08,987
 Q-sharp workflows still reflect universal quantum circuit concepts
 

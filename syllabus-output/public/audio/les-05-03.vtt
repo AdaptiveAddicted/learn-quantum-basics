@@ -3,66 +3,122 @@
 Toy V Q E/Q A O A-Style Workflow.
 
 2
-00:00:04,250 --> 00:00:11,100
-This lesson joins all pieces into one loop so learners can see an optimization trace from start to finish.
+00:00:04,250 --> 00:00:06,175
+Beginner bridge.
 
 3
-00:00:11,100 --> 00:00:13,737
-You are walking downhill in fog.
+00:00:06,175 --> 00:00:11,837
+Toy V Q E and Q A O A workflows show the full hybrid loop in miniature.
 
 4
-00:00:13,737 --> 00:00:20,775
-Each step uses local feedback, and step size choices affect whether you converge smoothly or bounce around.
+00:00:11,837 --> 00:00:16,762
+The point is to see the feedback cycle, not to solve a large problem yet.
 
 5
-00:00:20,775 --> 00:00:22,887
-Core Explanation.
+00:00:16,762 --> 00:00:18,850
+Assume only this.
 
 6
-00:00:22,887 --> 00:00:27,800
-Run a tiny parameter update loop and plot cost history conceptually.
+00:00:18,850 --> 00:00:22,350
+An optimizer can get stuck or move slowly.
 
 7
-00:00:27,800 --> 00:00:33,412
-Discuss local minima, learning rate, and stopping criteria in beginner terms.
+00:00:22,350 --> 00:00:24,500
+Initial guesses matter.
 
 8
-00:00:33,412 --> 00:00:39,237
-If progress stalls, change initialization, step size, or ansatz depth.
+00:00:24,500 --> 00:00:27,537
+Step size affects learning behavior.
 
 9
-00:00:39,237 --> 00:00:42,937
-Here's a code example: Tiny Gradient-Free Loop.
+00:00:27,537 --> 00:00:29,487
+Concept ladder.
 
 10
-00:00:42,937 --> 00:00:44,862
-Let's practice.
+00:00:29,487 --> 00:00:32,375
+1. Pick an initial parameter.
 
 11
-00:00:44,862 --> 00:00:51,037
-Step 1: Quick check: Predict whether smaller step size always converges faster.
+00:00:32,375 --> 00:00:35,475
+2. Evaluate nearby choices.
 
 12
-00:00:51,037 --> 00:00:59,112
-Step 2: Guided practice: Run loop with step 0.2 and 0.05, compare convergence speed.
+00:00:35,475 --> 00:00:39,362
+3. Move toward the lower-cost option and repeat.
 
 13
-00:00:59,112 --> 00:01:04,650
-Step 3: Variation: Start from a different theta and compare final value.
+00:00:39,362 --> 00:00:44,137
+Math translation: A gradient-free loop compares scores directly.
 
 14
-00:01:04,650 --> 00:01:07,450
-Let's recap the key takeaways.
+00:00:44,137 --> 00:00:48,787
+That lets you learn the pattern before studying calculus-based gradients.
 
 15
-00:01:07,450 --> 00:01:12,075
-1. Variational workflows are iterative and empirical 2.
+00:00:48,787 --> 00:00:58,287
+Check your intuition: If a loop stalls, inspect initialization, step size, and circuit template before assuming quantum mechanics is the problem.
 
 16
-00:01:12,075 --> 00:01:15,837
-Hyperparameters strongly affect convergence 3.
+00:00:58,287 --> 00:01:05,137
+This lesson joins all pieces into one loop so learners can see an optimization trace from start to finish.
 
 17
-00:01:15,837 --> 00:01:20,275
+00:01:05,137 --> 00:01:07,775
+You are walking downhill in fog.
+
+18
+00:01:07,775 --> 00:01:14,812
+Each step uses local feedback, and step size choices affect whether you converge smoothly or bounce around.
+
+19
+00:01:14,812 --> 00:01:16,925
+Core Explanation.
+
+20
+00:01:16,925 --> 00:01:21,837
+Run a tiny parameter update loop and plot cost history conceptually.
+
+21
+00:01:21,837 --> 00:01:27,450
+Discuss local minima, learning rate, and stopping criteria in beginner terms.
+
+22
+00:01:27,450 --> 00:01:33,275
+If progress stalls, change initialization, step size, or ansatz depth.
+
+23
+00:01:33,275 --> 00:01:36,975
+Here's a code example: Tiny Gradient-Free Loop.
+
+24
+00:01:36,975 --> 00:01:38,900
+Let's practice.
+
+25
+00:01:38,900 --> 00:01:45,075
+Step 1: Quick check: Predict whether smaller step size always converges faster.
+
+26
+00:01:45,075 --> 00:01:53,150
+Step 2: Guided practice: Run loop with step 0.2 and 0.05, compare convergence speed.
+
+27
+00:01:53,150 --> 00:01:58,687
+Step 3: Variation: Start from a different theta and compare final value.
+
+28
+00:01:58,687 --> 00:02:01,487
+Let's recap the key takeaways.
+
+29
+00:02:01,487 --> 00:02:06,112
+1. Variational workflows are iterative and empirical 2.
+
+30
+00:02:06,112 --> 00:02:09,875
+Hyperparameters strongly affect convergence 3.
+
+31
+00:02:09,875 --> 00:02:14,312
 Simple toy loops help diagnose behavior before larger models
 

@@ -3,74 +3,130 @@
 Superposition You Can Reason About.
 
 2
-00:00:02,887 --> 00:00:09,175
-Superposition is central to quantum computing, but it is often explained in confusing ways.
+00:00:02,887 --> 00:00:04,812
+Beginner bridge.
 
 3
-00:00:09,175 --> 00:00:12,575
-We use a practical prediction-and-test approach.
+00:00:04,812 --> 00:00:10,900
+Superposition means the state has multiple possible measurement outcomes with assigned amplitudes.
 
 4
-00:00:12,575 --> 00:00:20,612
-A chord on a piano contains multiple notes at once, but your microphone still records one waveform sample at each instant.
+00:00:10,900 --> 00:00:14,500
+It does not mean you can read every outcome at once.
 
 5
-00:00:20,612 --> 00:00:24,612
-Rich internal structure does not mean unlimited readout.
+00:00:14,500 --> 00:00:16,587
+Assume only this.
 
 6
-00:00:24,612 --> 00:00:26,725
-Core Explanation.
+00:00:16,587 --> 00:00:20,912
+A probability distribution can assign chances to outcomes.
 
 7
-00:00:26,725 --> 00:00:30,687
-Represent state as alphaket-zero + betaket-one.
+00:00:20,912 --> 00:00:24,087
+Measurement returns one observed outcome.
 
 8
-00:00:30,687 --> 00:00:34,475
-Convert to probabilities by squaring magnitudes.
+00:00:24,087 --> 00:00:27,350
+Amplitudes are converted to probabilities.
 
 9
-00:00:34,475 --> 00:00:38,237
-Distinguish state preparation from measurement outcome.
+00:00:27,350 --> 00:00:29,300
+Concept ladder.
 
 10
-00:00:38,237 --> 00:00:43,250
-Superposition does not let you read all possible results in one measurement.
+00:00:29,300 --> 00:00:32,325
+1. Write the possible outcomes.
 
 11
-00:00:43,250 --> 00:00:47,525
-Here's a code example: Predict and Simulate Three States.
+00:00:32,325 --> 00:00:35,150
+2. Attach amplitudes to them.
 
 12
-00:00:47,525 --> 00:00:49,450
-Let's practice.
+00:00:35,150 --> 00:00:39,187
+3. Measure many times to estimate the probabilities.
 
 13
-00:00:49,450 --> 00:00:55,787
-Step 1: Quick check: Predict distributions for A, B, C before running code.
+00:00:39,187 --> 00:00:45,837
+Math translation: Read alphaket-zero + betaket-one as a two-outcome probability recipe.
 
 14
-00:00:55,787 --> 00:01:01,225
-Step 2: Guided practice: Run simulations and compare to predictions.
+00:00:45,837 --> 00:00:51,087
+Probability of 0 comes from alpha, probability of 1 comes from beta.
 
 15
-00:01:01,225 --> 00:01:07,437
-Step 3: Variation: Insert Z before measurement in B and observe what changes.
+00:00:51,087 --> 00:00:57,812
+Check your intuition: If a state is balanced, many shots should show about half 0 and half 1.
 
 16
-00:01:07,437 --> 00:01:10,237
-Let's recap the key takeaways.
+00:00:57,812 --> 00:01:04,100
+Superposition is central to quantum computing, but it is often explained in confusing ways.
 
 17
-00:01:10,237 --> 00:01:16,250
-1. Superposition affects probabilities, not direct multi-answer readout 2.
+00:01:04,100 --> 00:01:07,500
+We use a practical prediction-and-test approach.
 
 18
-00:01:16,250 --> 00:01:20,225
-Prediction before execution improves intuition 3.
+00:01:07,500 --> 00:01:15,537
+A chord on a piano contains multiple notes at once, but your microphone still records one waveform sample at each instant.
 
 19
-00:01:20,225 --> 00:01:24,412
+00:01:15,537 --> 00:01:19,537
+Rich internal structure does not mean unlimited readout.
+
+20
+00:01:19,537 --> 00:01:21,650
+Core Explanation.
+
+21
+00:01:21,650 --> 00:01:25,612
+Represent state as alphaket-zero + betaket-one.
+
+22
+00:01:25,612 --> 00:01:29,400
+Convert to probabilities by squaring magnitudes.
+
+23
+00:01:29,400 --> 00:01:33,162
+Distinguish state preparation from measurement outcome.
+
+24
+00:01:33,162 --> 00:01:38,175
+Superposition does not let you read all possible results in one measurement.
+
+25
+00:01:38,175 --> 00:01:42,450
+Here's a code example: Predict and Simulate Three States.
+
+26
+00:01:42,450 --> 00:01:44,375
+Let's practice.
+
+27
+00:01:44,375 --> 00:01:50,712
+Step 1: Quick check: Predict distributions for A, B, C before running code.
+
+28
+00:01:50,712 --> 00:01:56,150
+Step 2: Guided practice: Run simulations and compare to predictions.
+
+29
+00:01:56,150 --> 00:02:02,362
+Step 3: Variation: Insert Z before measurement in B and observe what changes.
+
+30
+00:02:02,362 --> 00:02:05,162
+Let's recap the key takeaways.
+
+31
+00:02:05,162 --> 00:02:11,175
+1. Superposition affects probabilities, not direct multi-answer readout 2.
+
+32
+00:02:11,175 --> 00:02:15,150
+Prediction before execution improves intuition 3.
+
+33
+00:02:15,150 --> 00:02:19,337
 Simple one-qubit experiments build strong foundations
 

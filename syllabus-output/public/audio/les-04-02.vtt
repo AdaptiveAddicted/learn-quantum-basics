@@ -3,70 +3,126 @@
 Sampling, Shots, and Statistical Confidence.
 
 2
-00:00:03,925 --> 00:00:10,087
-Quantum outputs are sampled distributions, so statistical thinking is part of daily workflow.
+00:00:03,925 --> 00:00:05,850
+Beginner bridge.
 
 3
-00:00:10,087 --> 00:00:13,962
-Estimating a coin bias from 10 flips is shaky.
+00:00:05,850 --> 00:00:08,362
+Quantum results are sampled.
 
 4
-00:00:13,962 --> 00:00:17,412
-Estimating from 1000 flips is steadier.
+00:00:08,362 --> 00:00:13,900
+Shot count controls how much data you collect, not what the circuit is supposed to mean.
 
 5
-00:00:17,412 --> 00:00:20,362
-Quantum shot counts work similarly.
+00:00:13,900 --> 00:00:15,987
+Assume only this.
 
 6
-00:00:20,362 --> 00:00:22,475
-Core Explanation.
+00:00:15,987 --> 00:00:19,475
+Small samples vary more than large samples.
 
 7
-00:00:22,475 --> 00:00:26,250
-Show how low shot counts create noisy estimates.
+00:00:19,475 --> 00:00:22,100
+A count table is an estimate.
 
 8
-00:00:26,250 --> 00:00:30,462
-Discuss tradeoffs: runtime cost versus confidence.
+00:00:22,100 --> 00:00:25,462
+Runtime can increase when shots increase.
 
 9
-00:00:30,462 --> 00:00:36,700
-Start with moderate shots for exploration, then increase shots when validating conclusions.
+00:00:25,462 --> 00:00:27,412
+Concept ladder.
 
 10
-00:00:36,700 --> 00:00:40,300
-Here's a code example: Shot Count Stability.
+00:00:27,412 --> 00:00:30,537
+1. Run with a small shot count.
 
 11
-00:00:40,300 --> 00:00:42,225
-Let's practice.
+00:00:30,537 --> 00:00:33,987
+2. Run again with a larger shot count.
 
 12
-00:00:42,225 --> 00:00:47,900
-Step 1: Quick check: Guess which run will look most balanced before executing.
+00:00:33,987 --> 00:00:37,750
+3. Compare how stable the proportions become.
 
 13
-00:00:47,900 --> 00:00:54,000
-Step 2: Guided practice: Run three shot counts and compare spread from 50/50.
+00:00:37,750 --> 00:00:44,187
+Math translation: A 50/50 state will not always produce exactly 50 percent zeros.
 
 14
-00:00:54,000 --> 00:01:00,987
-Step 3: Variation: Repeat the 128-shot run five times and discuss variance.
+00:00:44,187 --> 00:00:47,562
+Sampling noise shrinks as shots increase.
 
 15
-00:01:00,987 --> 00:01:03,787
-Let's recap the key takeaways.
+00:00:47,562 --> 00:00:53,950
+Check your intuition: When a result surprises you, rerun with more shots before changing the circuit.
 
 16
-00:01:03,787 --> 00:01:08,237
-1. More shots usually improve estimate stability 2.
+00:00:53,950 --> 00:01:00,112
+Quantum outputs are sampled distributions, so statistical thinking is part of daily workflow.
 
 17
-00:01:08,237 --> 00:01:11,275
-Single runs can be misleading 3.
+00:01:00,112 --> 00:01:03,987
+Estimating a coin bias from 10 flips is shaky.
 
 18
-00:01:11,275 --> 00:01:14,662
+00:01:03,987 --> 00:01:07,437
+Estimating from 1000 flips is steadier.
+
+19
+00:01:07,437 --> 00:01:10,387
+Quantum shot counts work similarly.
+
+20
+00:01:10,387 --> 00:01:12,500
+Core Explanation.
+
+21
+00:01:12,500 --> 00:01:16,275
+Show how low shot counts create noisy estimates.
+
+22
+00:01:16,275 --> 00:01:20,487
+Discuss tradeoffs: runtime cost versus confidence.
+
+23
+00:01:20,487 --> 00:01:26,725
+Start with moderate shots for exploration, then increase shots when validating conclusions.
+
+24
+00:01:26,725 --> 00:01:30,325
+Here's a code example: Shot Count Stability.
+
+25
+00:01:30,325 --> 00:01:32,250
+Let's practice.
+
+26
+00:01:32,250 --> 00:01:37,925
+Step 1: Quick check: Guess which run will look most balanced before executing.
+
+27
+00:01:37,925 --> 00:01:44,025
+Step 2: Guided practice: Run three shot counts and compare spread from 50/50.
+
+28
+00:01:44,025 --> 00:01:51,012
+Step 3: Variation: Repeat the 128-shot run five times and discuss variance.
+
+29
+00:01:51,012 --> 00:01:53,812
+Let's recap the key takeaways.
+
+30
+00:01:53,812 --> 00:01:58,262
+1. More shots usually improve estimate stability 2.
+
+31
+00:01:58,262 --> 00:02:01,300
+Single runs can be misleading 3.
+
+32
+00:02:01,300 --> 00:02:04,687
 Confidence-aware interpretation is essential
 

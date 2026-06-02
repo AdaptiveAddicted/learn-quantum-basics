@@ -3,70 +3,126 @@
 Single- and Two-Qubit Gates.
 
 2
-00:00:02,662 --> 00:00:05,675
-Gates are the verbs of quantum programming.
+00:00:02,662 --> 00:00:04,587
+Beginner bridge.
 
 3
-00:00:05,675 --> 00:00:10,612
-Once you know a few core verbs, you can express many useful circuits.
+00:00:04,587 --> 00:00:08,537
+Quantum gates are operations that change a qubit state.
 
 4
-00:00:10,612 --> 00:00:14,337
-Think of gates as camera filters applied in sequence.
+00:00:08,537 --> 00:00:13,512
+Start by learning what a few common gates do before memorizing matrices.
 
 5
-00:00:14,337 --> 00:00:19,512
-Order matters, and combining filters can create surprising final results.
+00:00:13,512 --> 00:00:15,600
+Assume only this.
 
 6
-00:00:19,512 --> 00:00:21,625
-Core Explanation.
+00:00:15,600 --> 00:00:19,300
+A function takes an input and returns an output.
 
 7
-00:00:21,625 --> 00:00:28,550
-Cover bit-flip (X), phase-flip (Z), Hadamard (H), and entangling control with C-NOT.
+00:00:19,300 --> 00:00:22,462
+Order matters when applying operations.
 
 8
-00:00:28,550 --> 00:00:31,775
-Demonstrate simple composition patterns.
+00:00:22,462 --> 00:00:25,612
+A circuit is a sequence of operations.
 
 9
-00:00:31,775 --> 00:00:36,462
-Write target behavior first, then choose minimal gates to reach it.
+00:00:25,612 --> 00:00:27,562
+Concept ladder.
 
 10
-00:00:36,462 --> 00:00:40,137
-Here's a code example: Minimal Gate Recipes.
+00:00:27,562 --> 00:00:31,012
+1. X flips ket-zero and ket-one.
 
 11
-00:00:40,137 --> 00:00:42,062
-Let's practice.
+00:00:31,012 --> 00:00:35,237
+2. H creates or removes a balanced superposition.
 
 12
-00:00:42,062 --> 00:00:48,437
-Step 1: Quick check: Identify which gate creates equal superposition from ket-zero.
+00:00:35,237 --> 00:00:39,587
+3. C-NOT connects two qubits so one controls another.
 
 13
-00:00:48,437 --> 00:00:54,112
-Step 2: Guided practice: Build three target circuits from recipe descriptions.
+00:00:39,587 --> 00:00:45,762
+Math translation: You can think of a gate matrix as a rule table for changing state vectors.
 
 14
-00:00:54,112 --> 00:01:00,462
-Step 3: Variation: Reorder gates in one circuit and explain output differences.
+00:00:45,762 --> 00:00:49,612
+You do not need to multiply matrices by hand yet.
 
 15
-00:01:00,462 --> 00:01:03,262
-Let's recap the key takeaways.
+00:00:49,612 --> 00:00:57,100
+Check your intuition: If you apply H to ket-zero and measure many times, expect a near 50/50 split.
 
 16
-00:01:03,262 --> 00:01:07,925
-1. A small set of gates explains many beginner circuits 2.
+00:00:57,100 --> 00:01:00,112
+Gates are the verbs of quantum programming.
 
 17
-00:01:07,925 --> 00:01:10,987
-Order of operations is critical 3.
+00:01:00,112 --> 00:01:05,050
+Once you know a few core verbs, you can express many useful circuits.
 
 18
-00:01:10,987 --> 00:01:15,012
+00:01:05,050 --> 00:01:08,775
+Think of gates as camera filters applied in sequence.
+
+19
+00:01:08,775 --> 00:01:13,950
+Order matters, and combining filters can create surprising final results.
+
+20
+00:01:13,950 --> 00:01:16,062
+Core Explanation.
+
+21
+00:01:16,062 --> 00:01:22,987
+Cover bit-flip (X), phase-flip (Z), Hadamard (H), and entangling control with C-NOT.
+
+22
+00:01:22,987 --> 00:01:26,212
+Demonstrate simple composition patterns.
+
+23
+00:01:26,212 --> 00:01:30,900
+Write target behavior first, then choose minimal gates to reach it.
+
+24
+00:01:30,900 --> 00:01:34,575
+Here's a code example: Minimal Gate Recipes.
+
+25
+00:01:34,575 --> 00:01:36,500
+Let's practice.
+
+26
+00:01:36,500 --> 00:01:42,875
+Step 1: Quick check: Identify which gate creates equal superposition from ket-zero.
+
+27
+00:01:42,875 --> 00:01:48,550
+Step 2: Guided practice: Build three target circuits from recipe descriptions.
+
+28
+00:01:48,550 --> 00:01:54,900
+Step 3: Variation: Reorder gates in one circuit and explain output differences.
+
+29
+00:01:54,900 --> 00:01:57,700
+Let's recap the key takeaways.
+
+30
+00:01:57,700 --> 00:02:02,362
+1. A small set of gates explains many beginner circuits 2.
+
+31
+00:02:02,362 --> 00:02:05,425
+Order of operations is critical 3.
+
+32
+00:02:05,425 --> 00:02:09,450
 C-NOT introduces non-classical two-qubit behavior
 

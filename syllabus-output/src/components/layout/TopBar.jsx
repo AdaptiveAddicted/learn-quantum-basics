@@ -1,7 +1,9 @@
 import { Link, useLocation } from 'react-router-dom';
 
-function TopBar({ syllabus, overall, onToggleSidebar }) {
+function TopBar({ syllabus, overall, nextLesson, sidebarOpen, onToggleSidebar }) {
   const location = useLocation();
+  const continueHref = nextLesson ? `/lesson/${nextLesson.moduleId}/${nextLesson.lessonId}` : '/';
+
   return (
     <header className="glass" style={{ borderRadius: 16, padding: '10px 14px', position: 'sticky', top: 12, zIndex: 20 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center' }}>
@@ -10,7 +12,7 @@ function TopBar({ syllabus, overall, onToggleSidebar }) {
             className="hamburger-btn"
             onClick={onToggleSidebar}
             aria-label="Open course navigation"
-            aria-expanded={false}
+            aria-expanded={sidebarOpen}
             style={{ display: 'none', background: 'none', border: '1px solid var(--border)', borderRadius: 8, padding: '6px 8px', cursor: 'pointer' }}
           >
             ☰
@@ -18,11 +20,12 @@ function TopBar({ syllabus, overall, onToggleSidebar }) {
           <h1 className="gradient-text" style={{ margin: 0, fontSize: '1.2rem', fontFamily: 'Space Grotesk, Segoe UI, sans-serif' }}>
             {syllabus.title}
           </h1>
-          <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: 13 }}>{syllabus.description}</p>
+          <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: 13 }}>Visual-first path from intuition to Qiskit, Q#, and PennyLane.</p>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           <Link to="/" aria-current={location.pathname === '/' ? 'page' : undefined} style={{ textDecoration: 'none' }}>Home</Link>
           <Link to="/progress" aria-current={location.pathname === '/progress' ? 'page' : undefined} style={{ textDecoration: 'none' }}>Progress</Link>
+          <Link to={continueHref} className="primary-btn" style={{ textDecoration: 'none' }}>Continue</Link>
         </div>
       </div>
       <div style={{ marginTop: 8 }}>

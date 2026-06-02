@@ -3,66 +3,114 @@
 Why Variational Algorithms Matter.
 
 2
-00:00:03,025 --> 00:00:07,000
-Many practical quantum experiments today are hybrid.
+00:00:03,025 --> 00:00:04,950
+Beginner bridge.
 
 3
-00:00:07,000 --> 00:00:11,537
-Classical optimizers and quantum circuits collaborate in a loop.
+00:00:04,950 --> 00:00:13,387
+Variational algorithms use a loop: a quantum circuit produces a score, then a classical optimizer changes the circuit settings.
 
 4
-00:00:11,537 --> 00:00:14,725
-Think of adjusting a guitar string by ear.
+00:00:13,387 --> 00:00:15,475
+Assume only this.
 
 5
-00:00:14,725 --> 00:00:19,825
-You pluck, listen, adjust tension, then repeat until the note improves.
+00:00:15,475 --> 00:00:18,400
+A parameter is a knob you can tune.
 
 6
-00:00:19,825 --> 00:00:21,937
-Core Explanation.
+00:00:18,400 --> 00:00:21,525
+A score can tell whether a guess improved.
 
 7
-00:00:21,937 --> 00:00:28,825
-Describe the loop: pick parameters, run circuit, compute cost, update parameters, iterate.
+00:00:21,525 --> 00:00:24,875
+Loops repeat until a stopping rule is met.
 
 8
-00:00:28,825 --> 00:00:34,525
-Show why this pattern tolerates noisy devices better than deep exact algorithms.
+00:00:24,875 --> 00:00:26,825
+Concept ladder.
 
 9
-00:00:34,525 --> 00:00:40,337
-Variational methods are a mindset: iterative improvement under hardware constraints.
+00:00:26,825 --> 00:00:30,212
+1. Choose a parameterized circuit.
 
 10
-00:00:40,337 --> 00:00:42,262
-Let's practice.
+00:00:30,212 --> 00:00:33,062
+2. Measure a cost or score.
 
 11
-00:00:42,262 --> 00:00:47,337
-Step 1: Quick check: Place hybrid loop steps in the correct order.
+00:00:33,062 --> 00:00:36,312
+3. Update parameters and repeat.
 
 12
-00:00:47,337 --> 00:00:53,100
-Step 2: Guided practice: Label which loop parts are classical versus quantum.
+00:00:36,312 --> 00:00:43,312
+Math translation: Think of the cost function as one number that summarizes how good the current circuit settings are.
 
 13
-00:00:53,100 --> 00:00:59,075
-Step 3: Variation: Name one reason variational loops suit noisy hardware.
+00:00:43,312 --> 00:00:50,587
+Check your intuition: If you can label which parts are quantum and which are classical, you understand the hybrid pattern.
 
 14
-00:00:59,075 --> 00:01:01,875
-Let's recap the key takeaways.
+00:00:50,587 --> 00:00:54,562
+Many practical quantum experiments today are hybrid.
 
 15
-00:01:01,875 --> 00:01:06,737
-1. Hybrid loops are central in current practical workflows 2.
+00:00:54,562 --> 00:00:59,100
+Classical optimizers and quantum circuits collaborate in a loop.
 
 16
-00:01:06,737 --> 00:01:10,975
-Parameters and cost function define learning behavior 3.
+00:00:59,100 --> 00:01:02,287
+Think of adjusting a guitar string by ear.
 
 17
-00:01:10,975 --> 00:01:14,687
+00:01:02,287 --> 00:01:07,387
+You pluck, listen, adjust tension, then repeat until the note improves.
+
+18
+00:01:07,387 --> 00:01:09,500
+Core Explanation.
+
+19
+00:01:09,500 --> 00:01:16,387
+Describe the loop: pick parameters, run circuit, compute cost, update parameters, iterate.
+
+20
+00:01:16,387 --> 00:01:22,087
+Show why this pattern tolerates noisy devices better than deep exact algorithms.
+
+21
+00:01:22,087 --> 00:01:27,900
+Variational methods are a mindset: iterative improvement under hardware constraints.
+
+22
+00:01:27,900 --> 00:01:29,825
+Let's practice.
+
+23
+00:01:29,825 --> 00:01:34,900
+Step 1: Quick check: Place hybrid loop steps in the correct order.
+
+24
+00:01:34,900 --> 00:01:40,662
+Step 2: Guided practice: Label which loop parts are classical versus quantum.
+
+25
+00:01:40,662 --> 00:01:46,637
+Step 3: Variation: Name one reason variational loops suit noisy hardware.
+
+26
+00:01:46,637 --> 00:01:49,437
+Let's recap the key takeaways.
+
+27
+00:01:49,437 --> 00:01:54,300
+1. Hybrid loops are central in current practical workflows 2.
+
+28
+00:01:54,300 --> 00:01:58,537
+Parameters and cost function define learning behavior 3.
+
+29
+00:01:58,537 --> 00:02:02,250
 Iteration is expected, not a sign of failure
 

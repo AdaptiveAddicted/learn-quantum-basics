@@ -3,66 +3,122 @@
 Error Mitigation Intuition (No Heavy Formalism).
 
 2
-00:00:03,975 --> 00:00:07,912
-Full fault-tolerant error correction is a long-term goal.
+00:00:03,975 --> 00:00:05,900
+Beginner bridge.
 
 3
-00:00:07,912 --> 00:00:13,187
-Today, beginners can still improve results with lighter mitigation ideas.
+00:00:05,900 --> 00:00:11,012
+Error mitigation tries to make noisy results more useful after measurement.
 
 4
-00:00:13,187 --> 00:00:19,662
-If your scale is slightly biased, you can calibrate and adjust readings even without replacing the scale.
+00:00:11,012 --> 00:00:15,475
+It is not the same as fully fixing the quantum state while it runs.
 
 5
-00:00:19,662 --> 00:00:21,775
-Core Explanation.
+00:00:15,475 --> 00:00:17,562
+Assume only this.
 
 6
-00:00:21,775 --> 00:00:24,962
-Contrast correction versus mitigation.
+00:00:17,562 --> 00:00:20,475
+Calibration measures a known bias.
 
 7
-00:00:24,962 --> 00:00:31,100
-Use a simple calibration matrix concept for readout adjustment without deep matrix algebra.
+00:00:20,475 --> 00:00:23,375
+A correction can improve estimates.
 
 8
-00:00:31,100 --> 00:00:36,762
-Mitigation can improve estimates but does not magically recover all lost information.
+00:00:23,375 --> 00:00:26,300
+A correction depends on assumptions.
 
 9
-00:00:36,762 --> 00:00:41,037
-Here's a code example: Simple Readout Calibration Sketch.
+00:00:26,300 --> 00:00:28,250
+Concept ladder.
 
 10
-00:00:41,037 --> 00:00:42,962
-Let's practice.
+00:00:28,250 --> 00:00:32,462
+1. Measure known states to estimate device bias.
 
 11
-00:00:42,962 --> 00:00:48,750
-Step 1: Quick check: State one key difference between correction and mitigation.
+00:00:32,462 --> 00:00:36,175
+2. Use that bias to adjust later counts.
 
 12
-00:00:48,750 --> 00:00:55,325
-Step 2: Guided practice: Given a tiny confusion table, adjust a measured count distribution.
+00:00:36,175 --> 00:00:39,325
+3. Report uncertainty and limits.
 
 13
-00:00:55,325 --> 00:01:01,937
-Step 3: Variation: Explain one scenario where mitigation helps and one where it cannot.
+00:00:39,325 --> 00:00:46,937
+Math translation: A confusion table says how often 0 is reported as 1, and 1 is reported as 0.
 
 14
-00:01:01,937 --> 00:01:04,737
-Let's recap the key takeaways.
+00:00:46,937 --> 00:00:50,150
+That table can guide simple adjustments.
 
 15
-00:01:04,737 --> 00:01:10,037
-1. Mitigation is practical for N I S Q-era workflows 2.
+00:00:50,150 --> 00:00:58,287
+Check your intuition: Mitigation can improve readout estimates, but it cannot recover information lost to every kind of noise.
 
 16
-00:01:10,037 --> 00:01:14,725
-Calibration improves interpretation, not hardware quality 3.
+00:00:58,287 --> 00:01:02,225
+Full fault-tolerant error correction is a long-term goal.
 
 17
-00:01:14,725 --> 00:01:18,937
+00:01:02,225 --> 00:01:07,500
+Today, beginners can still improve results with lighter mitigation ideas.
+
+18
+00:01:07,500 --> 00:01:13,975
+If your scale is slightly biased, you can calibrate and adjust readings even without replacing the scale.
+
+19
+00:01:13,975 --> 00:01:16,087
+Core Explanation.
+
+20
+00:01:16,087 --> 00:01:19,275
+Contrast correction versus mitigation.
+
+21
+00:01:19,275 --> 00:01:25,412
+Use a simple calibration matrix concept for readout adjustment without deep matrix algebra.
+
+22
+00:01:25,412 --> 00:01:31,075
+Mitigation can improve estimates but does not magically recover all lost information.
+
+23
+00:01:31,075 --> 00:01:35,350
+Here's a code example: Simple Readout Calibration Sketch.
+
+24
+00:01:35,350 --> 00:01:37,275
+Let's practice.
+
+25
+00:01:37,275 --> 00:01:43,062
+Step 1: Quick check: State one key difference between correction and mitigation.
+
+26
+00:01:43,062 --> 00:01:49,637
+Step 2: Guided practice: Given a tiny confusion table, adjust a measured count distribution.
+
+27
+00:01:49,637 --> 00:01:56,250
+Step 3: Variation: Explain one scenario where mitigation helps and one where it cannot.
+
+28
+00:01:56,250 --> 00:01:59,050
+Let's recap the key takeaways.
+
+29
+00:01:59,050 --> 00:02:04,350
+1. Mitigation is practical for N I S Q-era workflows 2.
+
+30
+00:02:04,350 --> 00:02:09,037
+Calibration improves interpretation, not hardware quality 3.
+
+31
+00:02:09,037 --> 00:02:13,250
 Use mitigation with clear assumptions and uncertainty notes
 

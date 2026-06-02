@@ -3,70 +3,126 @@
 Entanglement as Correlation Beyond Classical.
 
 2
-00:00:03,650 --> 00:00:07,675
-Entanglement is the first idea that feels truly quantum.
+00:00:03,650 --> 00:00:05,575
+Beginner bridge.
 
 3
-00:00:07,675 --> 00:00:11,387
-It also drives many incorrect popular claims.
+00:00:05,575 --> 00:00:09,650
+Entanglement means two qubits share one combined state.
 
 4
-00:00:11,387 --> 00:00:16,300
-Imagine two sealed envelopes prepared together with linked instructions.
+00:00:09,650 --> 00:00:15,687
+Measuring them separately can reveal stronger correlations than ordinary independent coins.
 
 5
-00:00:16,300 --> 00:00:22,462
-Reading one reveals information about the pair structure, not a new message sent at measurement time.
+00:00:15,687 --> 00:00:17,775
+Assume only this.
 
 6
-00:00:22,462 --> 00:00:24,575
-Core Explanation.
+00:00:17,775 --> 00:00:20,925
+Two random variables can be correlated.
 
 7
-00:00:24,575 --> 00:00:29,937
-Construct Bell states with H + C-NOT and inspect correlated outputs.
+00:00:20,925 --> 00:00:24,312
+Correlation is not the same as communication.
 
 8
-00:00:29,937 --> 00:00:37,475
-Clarify no-signaling: correlations appear when results are compared, not as controllable instant communication.
+00:00:24,312 --> 00:00:29,162
+A two-qubit state has combined outcomes like 00 and 11.
 
 9
-00:00:37,475 --> 00:00:42,687
-Use repeated shots and correlation tables to verify expected patterns.
+00:00:29,162 --> 00:00:31,112
+Concept ladder.
 
 10
-00:00:42,687 --> 00:00:46,662
-Here's a code example: Bell State Correlation Table.
+00:00:31,112 --> 00:00:34,425
+1. Create a balanced first qubit.
 
 11
-00:00:46,662 --> 00:00:48,587
-Let's practice.
+00:00:34,425 --> 00:00:38,062
+2. Use C-NOT to connect the second qubit.
 
 12
-00:00:48,587 --> 00:00:54,000
-Step 1: Quick check: Predict which bitstrings dominate for a Bell pair.
+00:00:38,062 --> 00:00:41,700
+3. Measure both and compare pairs of results.
 
 13
-00:00:54,000 --> 00:00:59,525
-Step 2: Guided practice: Build two Bell-state variants and compare counts.
+00:00:41,700 --> 00:00:46,675
+Math translation: A Bell state is not two separate one-qubit states.
 
 14
-00:00:59,525 --> 00:01:05,937
-Step 3: Variation: Explain in plain language why this does not send messages instantly.
+00:00:46,675 --> 00:00:49,737
+It is one shared two-qubit description.
 
 15
-00:01:05,937 --> 00:01:08,737
-Let's recap the key takeaways.
+00:00:49,737 --> 00:00:56,850
+Check your intuition: If a Bell pair mostly gives 00 and 11, the qubits are strongly correlated.
 
 16
-00:01:08,737 --> 00:01:13,750
-1. Entanglement creates strong non-classical correlations 2.
+00:00:56,850 --> 00:01:00,875
+Entanglement is the first idea that feels truly quantum.
 
 17
-00:01:13,750 --> 00:01:16,850
-Correlation is not communication 3.
+00:01:00,875 --> 00:01:04,587
+It also drives many incorrect popular claims.
 
 18
-00:01:16,850 --> 00:01:20,812
+00:01:04,587 --> 00:01:09,500
+Imagine two sealed envelopes prepared together with linked instructions.
+
+19
+00:01:09,500 --> 00:01:15,662
+Reading one reveals information about the pair structure, not a new message sent at measurement time.
+
+20
+00:01:15,662 --> 00:01:17,775
+Core Explanation.
+
+21
+00:01:17,775 --> 00:01:23,137
+Construct Bell states with H + C-NOT and inspect correlated outputs.
+
+22
+00:01:23,137 --> 00:01:30,675
+Clarify no-signaling: correlations appear when results are compared, not as controllable instant communication.
+
+23
+00:01:30,675 --> 00:01:35,887
+Use repeated shots and correlation tables to verify expected patterns.
+
+24
+00:01:35,887 --> 00:01:39,862
+Here's a code example: Bell State Correlation Table.
+
+25
+00:01:39,862 --> 00:01:41,787
+Let's practice.
+
+26
+00:01:41,787 --> 00:01:47,200
+Step 1: Quick check: Predict which bitstrings dominate for a Bell pair.
+
+27
+00:01:47,200 --> 00:01:52,725
+Step 2: Guided practice: Build two Bell-state variants and compare counts.
+
+28
+00:01:52,725 --> 00:01:59,137
+Step 3: Variation: Explain in plain language why this does not send messages instantly.
+
+29
+00:01:59,137 --> 00:02:01,937
+Let's recap the key takeaways.
+
+30
+00:02:01,937 --> 00:02:06,950
+1. Entanglement creates strong non-classical correlations 2.
+
+31
+00:02:06,950 --> 00:02:10,050
+Correlation is not communication 3.
+
+32
+00:02:10,050 --> 00:02:14,012
 Bell circuits are a reusable pattern across frameworks
 

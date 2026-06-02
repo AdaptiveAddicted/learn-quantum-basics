@@ -3,74 +3,130 @@
 Circuit Thinking and Execution Model.
 
 2
-00:00:03,025 --> 00:00:08,225
-Good quantum developers think in execution flow, not isolated gates.
+00:00:03,025 --> 00:00:04,950
+Beginner bridge.
 
 3
-00:00:08,225 --> 00:00:11,737
-This helps with correctness and noise-aware design.
+00:00:04,950 --> 00:00:07,725
+A quantum circuit is a timeline.
 
 4
-00:00:11,737 --> 00:00:14,562
-A circuit is like a cooking timeline.
+00:00:07,725 --> 00:00:13,237
+It starts with prepared qubits, applies gates in order, then measures results.
 
 5
-00:00:14,562 --> 00:00:21,425
-Some steps can happen in parallel, others must wait, and long recipes increase chance of mistakes.
+00:00:13,237 --> 00:00:15,325
+Assume only this.
 
 6
-00:00:21,425 --> 00:00:23,537
-Core Explanation.
+00:00:15,325 --> 00:00:18,025
+Programs run steps in order.
 
 7
-00:00:23,537 --> 00:00:27,587
-Trace initialization, gate layers, and measurement.
+00:00:18,025 --> 00:00:21,612
+Some independent steps can happen in parallel.
 
 8
-00:00:27,587 --> 00:00:32,087
-Introduce circuit depth as a practical proxy for noise exposure.
+00:00:21,612 --> 00:00:25,637
+Longer workflows create more opportunities for errors.
 
 9
-00:00:32,087 --> 00:00:35,325
-Equivalent circuits can have different depth.
+00:00:25,637 --> 00:00:27,587
+Concept ladder.
 
 10
-00:00:35,325 --> 00:00:38,237
-Prefer shallower forms when possible.
+00:00:27,587 --> 00:00:30,750
+1. Identify initialization.
 
 11
-00:00:38,237 --> 00:00:41,750
-Here's a code example: Compare Circuit Depth.
+00:00:30,750 --> 00:00:33,450
+2. Trace each gate layer.
 
 12
-00:00:41,750 --> 00:00:43,675
-Let's practice.
+00:00:33,450 --> 00:00:37,012
+3. End with measurement and interpret counts.
 
 13
-00:00:43,675 --> 00:00:49,312
-Step 1: Quick check: Trace one circuit line by line in plain language.
+00:00:37,012 --> 00:00:42,025
+Math translation: Circuit depth is a rough count of sequential layers.
 
 14
-00:00:49,312 --> 00:00:54,062
-Step 2: Guided practice: Estimate depth before calling depth().
+00:00:42,025 --> 00:00:46,537
+Lower depth often means less time for hardware noise to interfere.
 
 15
-00:00:54,062 --> 00:01:00,200
-Step 3: Variation: Rewrite one circuit to preserve behavior with fewer layers.
+00:00:46,537 --> 00:00:52,437
+Check your intuition: Before running a circuit, narrate it line by line in plain English.
 
 16
-00:01:00,200 --> 00:01:03,000
-Let's recap the key takeaways.
+00:00:52,437 --> 00:00:57,637
+Good quantum developers think in execution flow, not isolated gates.
 
 17
-00:01:03,000 --> 00:01:06,925
-1. Circuit flow thinking improves debugging 2.
+00:00:57,637 --> 00:01:01,150
+This helps with correctness and noise-aware design.
 
 18
-00:01:06,925 --> 00:01:10,150
-Depth is a practical quality metric 3.
+00:01:01,150 --> 00:01:03,975
+A circuit is like a cooking timeline.
 
 19
-00:01:10,150 --> 00:01:14,537
+00:01:03,975 --> 00:01:10,837
+Some steps can happen in parallel, others must wait, and long recipes increase chance of mistakes.
+
+20
+00:01:10,837 --> 00:01:12,950
+Core Explanation.
+
+21
+00:01:12,950 --> 00:01:17,000
+Trace initialization, gate layers, and measurement.
+
+22
+00:01:17,000 --> 00:01:21,500
+Introduce circuit depth as a practical proxy for noise exposure.
+
+23
+00:01:21,500 --> 00:01:24,737
+Equivalent circuits can have different depth.
+
+24
+00:01:24,737 --> 00:01:27,650
+Prefer shallower forms when possible.
+
+25
+00:01:27,650 --> 00:01:31,162
+Here's a code example: Compare Circuit Depth.
+
+26
+00:01:31,162 --> 00:01:33,087
+Let's practice.
+
+27
+00:01:33,087 --> 00:01:38,725
+Step 1: Quick check: Trace one circuit line by line in plain language.
+
+28
+00:01:38,725 --> 00:01:43,475
+Step 2: Guided practice: Estimate depth before calling depth().
+
+29
+00:01:43,475 --> 00:01:49,612
+Step 3: Variation: Rewrite one circuit to preserve behavior with fewer layers.
+
+30
+00:01:49,612 --> 00:01:52,412
+Let's recap the key takeaways.
+
+31
+00:01:52,412 --> 00:01:56,337
+1. Circuit flow thinking improves debugging 2.
+
+32
+00:01:56,337 --> 00:01:59,562
+Depth is a practical quality metric 3.
+
+33
+00:01:59,562 --> 00:02:03,950
 Equivalent behavior can often be achieved with shorter circuits
 

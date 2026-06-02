@@ -3,66 +3,122 @@
 Bit versus Qubit Intuition.
 
 2
-00:00:02,650 --> 00:00:05,737
-A bit is a light switch: off or on.
+00:00:02,650 --> 00:00:04,575
+Beginner bridge.
 
 3
-00:00:05,737 --> 00:00:11,725
-A qubit is closer to a spinning arrow whose orientation influences measurement outcomes.
+00:00:04,575 --> 00:00:07,137
+A bit is one of two values.
 
 4
-00:00:11,725 --> 00:00:15,237
-A coin flat on a table is 0 or 1.
+00:00:07,137 --> 00:00:14,125
+A qubit has two measurement outcomes too, but before measurement it has a state that can lean toward either outcome.
 
 5
-00:00:15,237 --> 00:00:21,525
-A spinning coin carries richer motion, but the instant you catch it, you still see heads or tails.
+00:00:14,125 --> 00:00:16,212
+Assume only this.
 
 6
-00:00:21,525 --> 00:00:23,637
-Core Explanation.
+00:00:16,212 --> 00:00:18,875
+A bit can be 0 or 1.
 
 7
-00:00:23,637 --> 00:00:32,037
-Define basis states, introduce superposition qualitatively, and show how state preparation changes measurement probabilities.
+00:00:18,875 --> 00:00:22,050
+A probability can describe uncertainty.
 
 8
-00:00:32,037 --> 00:00:34,537
-No analogy is perfect.
+00:00:22,050 --> 00:00:25,712
+A model can describe something before you observe it.
 
 9
-00:00:34,537 --> 00:00:41,000
-The Bloch sphere is useful for intuition, but quantum phase has no exact classical equivalent.
+00:00:25,712 --> 00:00:27,662
+Concept ladder.
 
 10
-00:00:41,000 --> 00:00:42,925
-Let's practice.
+00:00:27,662 --> 00:00:31,512
+1. Name the two outcomes: 0 and 1.
 
 11
-00:00:42,925 --> 00:00:49,150
-Step 1: Quick check: Match analogies coin, compass, wave to what they explain well.
+00:00:31,512 --> 00:00:35,887
+2. Describe the pre-measurement state as a balance between them.
 
 12
-00:00:49,150 --> 00:00:55,587
-Step 2: Guided practice: For three qualitative states, predict likely measurement bias.
+00:00:35,887 --> 00:00:40,462
+3. Use the Bloch sphere as a picture, not as required math.
 
 13
-00:00:55,587 --> 00:01:01,075
-Step 3: Variation: Write one sentence on where each analogy breaks down.
+00:00:40,462 --> 00:00:48,950
+Math translation: When you see alphaket-zero + betaket-one, read it as: some amount of ket-zero plus some amount of ket-one.
 
 14
-00:01:01,075 --> 00:01:03,875
-Let's recap the key takeaways.
+00:00:48,950 --> 00:00:53,325
+Check your intuition: A qubit does not reveal both answers.
 
 15
-00:01:03,875 --> 00:01:08,775
-1. Qubits are described by amplitudes over basis states 2.
+00:00:53,325 --> 00:00:56,500
+It gives one classical result when measured.
 
 16
-00:01:08,775 --> 00:01:13,250
-Measurement outputs are classical even when states are quantum 3.
+00:00:56,500 --> 00:00:59,587
+A bit is a light switch: off or on.
 
 17
-00:01:13,250 --> 00:01:18,012
+00:00:59,587 --> 00:01:05,575
+A qubit is closer to a spinning arrow whose orientation influences measurement outcomes.
+
+18
+00:01:05,575 --> 00:01:09,087
+A coin flat on a table is 0 or 1.
+
+19
+00:01:09,087 --> 00:01:15,375
+A spinning coin carries richer motion, but the instant you catch it, you still see heads or tails.
+
+20
+00:01:15,375 --> 00:01:17,487
+Core Explanation.
+
+21
+00:01:17,487 --> 00:01:25,887
+Define basis states, introduce superposition qualitatively, and show how state preparation changes measurement probabilities.
+
+22
+00:01:25,887 --> 00:01:28,387
+No analogy is perfect.
+
+23
+00:01:28,387 --> 00:01:34,850
+The Bloch sphere is useful for intuition, but quantum phase has no exact classical equivalent.
+
+24
+00:01:34,850 --> 00:01:36,775
+Let's practice.
+
+25
+00:01:36,775 --> 00:01:43,000
+Step 1: Quick check: Match analogies coin, compass, wave to what they explain well.
+
+26
+00:01:43,000 --> 00:01:49,437
+Step 2: Guided practice: For three qualitative states, predict likely measurement bias.
+
+27
+00:01:49,437 --> 00:01:54,925
+Step 3: Variation: Write one sentence on where each analogy breaks down.
+
+28
+00:01:54,925 --> 00:01:57,725
+Let's recap the key takeaways.
+
+29
+00:01:57,725 --> 00:02:02,625
+1. Qubits are described by amplitudes over basis states 2.
+
+30
+00:02:02,625 --> 00:02:07,100
+Measurement outputs are classical even when states are quantum 3.
+
+31
+00:02:07,100 --> 00:02:11,862
 Analogy helps, but exact behavior requires quantum rules
 

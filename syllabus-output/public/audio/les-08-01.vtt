@@ -3,66 +3,118 @@
 PennyLane Core Objects and Device Model.
 
 2
-00:00:03,350 --> 00:00:11,475
-PennyLane is designed for hybrid quantum machine learning workflows, with a clear bridge to classical optimization libraries.
+00:00:03,350 --> 00:00:05,275
+Beginner bridge.
 
 3
-00:00:11,475 --> 00:00:15,662
-A Q-node is like a function wrapper around a circuit recipe.
+00:00:05,275 --> 00:00:10,562
+PennyLane treats a quantum circuit as part of a machine-learning-style computation.
 
 4
-00:00:15,662 --> 00:00:20,150
-You pass parameters in, and receive measurable outputs out.
+00:00:10,562 --> 00:00:16,000
+Devices run circuits, and Q-nodes connect circuits to Python functions.
 
 5
-00:00:20,150 --> 00:00:22,262
-Core Explanation.
+00:00:16,000 --> 00:00:18,087
+Assume only this.
 
 6
-00:00:22,262 --> 00:00:28,737
-Introduce device creation, Q-node decorator, gate application, and observable returns.
+00:00:18,087 --> 00:00:21,262
+A Python function can return a value.
 
 7
-00:00:28,737 --> 00:00:32,150
-Emphasize repeatable function-style design.
+00:00:21,262 --> 00:00:24,037
+A device is where a circuit runs.
 
 8
-00:00:32,150 --> 00:00:37,662
-Keep Q-nodes small and composable to simplify debugging and training experiments.
+00:00:24,037 --> 00:00:27,262
+A measurement can become a numeric output.
 
 9
-00:00:37,662 --> 00:00:41,375
-Here's a code example: First PennyLane QNode.
+00:00:27,262 --> 00:00:29,212
+Concept ladder.
 
 10
-00:00:41,375 --> 00:00:43,300
-Let's practice.
+00:00:29,212 --> 00:00:31,650
+1. Choose a device.
 
 11
-00:00:43,300 --> 00:00:49,862
-Step 1: Quick check: Identify device, Q-node, parameter, and return observable.
+00:00:31,650 --> 00:00:34,587
+2. Define a Q-node circuit.
 
 12
-00:00:49,862 --> 00:00:55,400
-Step 2: Guided practice: Run with several theta values and observe trend.
+00:00:34,587 --> 00:00:38,625
+3. Return samples or expectation values.
 
 13
-00:00:55,400 --> 00:01:01,075
-Step 3: Variation: Change observable to PauliX and compare outputs.
+00:00:38,625 --> 00:00:46,887
+Math translation: A Q-node is a bridge: Python calls it like a function, but inside it builds and runs a quantum circuit.
 
 14
-00:01:01,075 --> 00:01:03,875
-Let's recap the key takeaways.
+00:00:46,887 --> 00:00:54,850
+Check your intuition: If you can point to the device, circuit, and returned measurement, you can read a basic PennyLane example.
 
 15
-00:01:03,875 --> 00:01:09,162
-1. PennyLane frames circuits as differentiable Python functions 2.
+00:00:54,850 --> 00:01:02,975
+PennyLane is designed for hybrid quantum machine learning workflows, with a clear bridge to classical optimization libraries.
 
 16
-00:01:09,162 --> 00:01:12,887
-Device plus Q-node is the core mental model 3.
+00:01:02,975 --> 00:01:07,162
+A Q-node is like a function wrapper around a circuit recipe.
 
 17
-00:01:12,887 --> 00:01:16,625
+00:01:07,162 --> 00:01:11,650
+You pass parameters in, and receive measurable outputs out.
+
+18
+00:01:11,650 --> 00:01:13,762
+Core Explanation.
+
+19
+00:01:13,762 --> 00:01:20,237
+Introduce device creation, Q-node decorator, gate application, and observable returns.
+
+20
+00:01:20,237 --> 00:01:23,650
+Emphasize repeatable function-style design.
+
+21
+00:01:23,650 --> 00:01:29,162
+Keep Q-nodes small and composable to simplify debugging and training experiments.
+
+22
+00:01:29,162 --> 00:01:32,875
+Here's a code example: First PennyLane QNode.
+
+23
+00:01:32,875 --> 00:01:34,800
+Let's practice.
+
+24
+00:01:34,800 --> 00:01:41,362
+Step 1: Quick check: Identify device, Q-node, parameter, and return observable.
+
+25
+00:01:41,362 --> 00:01:46,900
+Step 2: Guided practice: Run with several theta values and observe trend.
+
+26
+00:01:46,900 --> 00:01:52,575
+Step 3: Variation: Change observable to PauliX and compare outputs.
+
+27
+00:01:52,575 --> 00:01:55,375
+Let's recap the key takeaways.
+
+28
+00:01:55,375 --> 00:02:00,662
+1. PennyLane frames circuits as differentiable Python functions 2.
+
+29
+00:02:00,662 --> 00:02:04,387
+Device plus Q-node is the core mental model 3.
+
+30
+00:02:04,387 --> 00:02:08,125
 Observable choice determines optimization signal
 

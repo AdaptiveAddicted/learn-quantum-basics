@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import CodeBlock from './CodeBlock';
 import Callout from './Callout';
 import LessonNav from './LessonNav';
+import beginnerScaffolds from '../../data/beginner-scaffolds.json';
 
 function pickSectionBody(lesson, heading) {
   return lesson.contentSections.find((section) => section.heading.toLowerCase() === heading.toLowerCase())?.body || '';
@@ -24,18 +26,67 @@ function buildVisualMap(lesson) {
   ];
 }
 
-function LessonView({ moduleId, lesson, lessons, onComplete, completed, onLoadAudio }) {
+function BeginnerScaffold({ scaffold }) {
+  if (!scaffold) return null;
+
+  return (
+    <section className="glass panel beginner-scaffold" aria-label="Beginner bridge">
+      <div>
+        <p className="eyebrow">Beginner bridge</p>
+        <h3>Before the quantum part</h3>
+        <p>{scaffold.plainLanguage}</p>
+      </div>
+
+      <div className="scaffold-grid">
+        <div className="scaffold-card">
+          <h4>Assume only this</h4>
+          <ul>
+            {scaffold.beforeYouStart.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="scaffold-card">
+          <h4>Concept ladder</h4>
+          <ol>
+            {scaffold.conceptLadder.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <div className="scaffold-note">
+        <strong>Math translation:</strong> {scaffold.mathTranslation}
+      </div>
+      <div className="scaffold-check">
+        <strong>Check your intuition:</strong> {scaffold.learnerCheck}
+      </div>
+    </section>
+  );
+}
+
+function LessonView({ moduleId, module, lesson, lessons, onComplete, completed, completedLessons, onLoadAudio }) {
+  const scaffold = beginnerScaffolds[lesson.lessonId];
   const fallbackNarration = [
+    scaffold ? `Beginner bridge. ${scaffold.plainLanguage}. Math translation. ${scaffold.mathTranslation}. Check your intuition. ${scaffold.learnerCheck}` : '',
     ...lesson.contentSections.map((section) => `${section.heading}. ${section.body}`),
     ...lesson.takeaways.map((item) => `Takeaway: ${item}`)
-  ].join(' ');
+  ].filter(Boolean).join(' ');
   const visualMap = buildVisualMap(lesson);
+  const lessonIndex = lessons.findIndex((item) => item.lessonId === lesson.lessonId);
+  const completedCount = lessons.filter((item) => completedLessons[item.lessonId]).length;
 
   return (
     <article style={{ display: 'grid', gap: 12 }}>
       <section className="glass panel">
+        <p style={{ marginTop: 0, color: 'var(--text-muted)', fontSize: 13 }}>
+          <Link to="/" style={{ textDecoration: 'none' }}>Home</Link> / {module?.title} / Lesson {lessonIndex + 1}
+        </p>
         <h2 style={{ marginTop: 0, fontFamily: 'Space Grotesk, Segoe UI, sans-serif' }}>{lesson.title}</h2>
-        <p style={{ color: 'var(--text-muted)' }}>{lesson.estimatedMinutes} min</p>
+        <p style={{ color: 'var(--text-muted)' }}>
+          {lesson.estimatedMinutes} min · {completedCount}/{lessons.length} lessons complete in this module
+        </p>
         <h3>Objectives</h3>
         <ul>
           {lesson.objectives.map((objective) => (
@@ -54,6 +105,8 @@ function LessonView({ moduleId, lesson, lessons, onComplete, completed, onLoadAu
           </button>
         </div>
       </section>
+
+      <BeginnerScaffold scaffold={scaffold} />
 
       <section className="glass panel visual-map" aria-label="Visual intuition map">
         <h3 style={{ marginTop: 0 }}>Visual intuition map</h3>
