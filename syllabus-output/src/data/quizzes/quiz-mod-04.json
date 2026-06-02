@@ -1,0 +1,78 @@
+{
+  "moduleId": "mod-04",
+  "quizTitle": "Check: Noise Basics and NISQ Reality",
+  "questions": [
+    {
+      "id": "q-04-01",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "question": "Which term describes qubits losing coherent quantum behavior over time?",
+      "options": [
+        { "id": "a", "text": "Compilation", "correct": false, "feedback": "Compilation maps circuits to hardware constraints." },
+        { "id": "b", "text": "Decoherence", "correct": true, "feedback": "Correct. Decoherence is a core noise source." },
+        { "id": "c", "text": "Transpilation", "correct": false, "feedback": "Transpilation is a software transformation process." },
+        { "id": "d", "text": "Normalization", "correct": false, "feedback": "Not the noise concept asked here." }
+      ],
+      "answerKey": "b",
+      "explanation": "Naming noise sources is a first step toward realistic interpretation.",
+      "relatedLesson": "les-04-01"
+    },
+    {
+      "id": "q-04-02",
+      "type": "true-false",
+      "difficulty": "easy",
+      "question": "True or false: Increasing shot count can reduce statistical uncertainty in measured frequencies.",
+      "answer": true,
+      "answerKey": true,
+      "feedbackCorrect": "Correct. More samples usually stabilize estimates.",
+      "feedbackIncorrect": "Shot count controls sampling variance, not hardware quality directly.",
+      "explanation": "This is an essential practical skill for beginner experiments.",
+      "relatedLesson": "les-04-02"
+    },
+    {
+      "id": "q-04-03",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "question": "What is the key difference between error correction and error mitigation in beginner terms?",
+      "options": [
+        { "id": "a", "text": "They are identical terms", "correct": false, "feedback": "They are related but distinct approaches." },
+        { "id": "b", "text": "Correction adds redundancy to actively protect information; mitigation adjusts estimates to reduce observed error impact", "correct": true, "feedback": "Correct. Mitigation is often more practical on near-term devices." },
+        { "id": "c", "text": "Mitigation only works on classical computers", "correct": false, "feedback": "Mitigation is used with quantum experiment data." },
+        { "id": "d", "text": "Correction needs fewer qubits than mitigation", "correct": false, "feedback": "Usually the opposite in practical near-term contexts." }
+      ],
+      "answerKey": "b",
+      "explanation": "Learners should recognize which strategy is realistic in NISQ-era workflows.",
+      "relatedLesson": "les-04-03"
+    },
+    {
+      "id": "q-04-04",
+      "type": "ordering",
+      "difficulty": "medium",
+      "question": "Order this simple measurement-mitigation workflow.",
+      "items": [
+        { "id": "s1", "text": "Run calibration-style measurements", "correctPosition": 1 },
+        { "id": "s2", "text": "Estimate readout bias", "correctPosition": 2 },
+        { "id": "s3", "text": "Run target circuit", "correctPosition": 3 },
+        { "id": "s4", "text": "Apply mitigation-adjusted interpretation", "correctPosition": 4 }
+      ],
+      "answerKey": ["s1", "s2", "s3", "s4"],
+      "explanation": "Process-order understanding is more useful than memorizing formulas at this stage.",
+      "relatedLesson": "les-04-03"
+    },
+    {
+      "id": "q-04-05",
+      "type": "scenario",
+      "difficulty": "hard",
+      "question": "Two runs of the same circuit on hardware disagree more than expected. Which first response is best?",
+      "options": [
+        { "id": "a", "text": "Assume one run is fraudulent", "correct": false, "feedback": "Too strong and unsupported." },
+        { "id": "b", "text": "Increase shots, check backend calibration/noise context, and compare trend-level results", "correct": true, "feedback": "Correct. Start with robust, evidence-based diagnostics." },
+        { "id": "c", "text": "Rewrite in another programming language", "correct": false, "feedback": "Language choice is usually not the first noise investigation step." },
+        { "id": "d", "text": "Ignore hardware noise and trust simulator output only", "correct": false, "feedback": "This defeats the purpose of hardware-aware reasoning." }
+      ],
+      "answerKey": "b",
+      "explanation": "The goal is practical reliability, not perfection, when working with NISQ systems.",
+      "relatedLesson": "les-04-02"
+    }
+  ]
+}

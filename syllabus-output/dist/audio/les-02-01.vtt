@@ -1,0 +1,76 @@
+1
+00:00:00,100 --> 00:00:02,937
+Superposition You Can Reason About.
+
+2
+00:00:02,887 --> 00:00:09,175
+Superposition is central to quantum computing, but it is often explained in confusing ways.
+
+3
+00:00:09,175 --> 00:00:12,575
+We use a practical prediction-and-test approach.
+
+4
+00:00:12,575 --> 00:00:20,612
+A chord on a piano contains multiple notes at once, but your microphone still records one waveform sample at each instant.
+
+5
+00:00:20,612 --> 00:00:24,612
+Rich internal structure does not mean unlimited readout.
+
+6
+00:00:24,612 --> 00:00:26,725
+Core Explanation.
+
+7
+00:00:26,725 --> 00:00:30,687
+Represent state as alphaket-zero + betaket-one.
+
+8
+00:00:30,687 --> 00:00:34,475
+Convert to probabilities by squaring magnitudes.
+
+9
+00:00:34,475 --> 00:00:38,237
+Distinguish state preparation from measurement outcome.
+
+10
+00:00:38,237 --> 00:00:43,250
+Superposition does not let you read all possible results in one measurement.
+
+11
+00:00:43,250 --> 00:00:47,525
+Here's a code example: Predict and Simulate Three States.
+
+12
+00:00:47,525 --> 00:00:49,450
+Let's practice.
+
+13
+00:00:49,450 --> 00:00:55,787
+Step 1: Quick check: Predict distributions for A, B, C before running code.
+
+14
+00:00:55,787 --> 00:01:01,225
+Step 2: Guided practice: Run simulations and compare to predictions.
+
+15
+00:01:01,225 --> 00:01:07,437
+Step 3: Variation: Insert Z before measurement in B and observe what changes.
+
+16
+00:01:07,437 --> 00:01:10,237
+Let's recap the key takeaways.
+
+17
+00:01:10,237 --> 00:01:16,250
+1. Superposition affects probabilities, not direct multi-answer readout 2.
+
+18
+00:01:16,250 --> 00:01:20,225
+Prediction before execution improves intuition 3.
+
+19
+00:01:20,225 --> 00:01:24,412
+Simple one-qubit experiments build strong foundations
+

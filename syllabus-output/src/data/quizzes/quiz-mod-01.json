@@ -1,0 +1,93 @@
+{
+  "moduleId": "mod-01",
+  "quizTitle": "Check: From Classical Bits to Qubits",
+  "questions": [
+    {
+      "id": "q-01-01",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "question": "Which problem is the best candidate for potential quantum advantage?",
+      "options": [
+        { "id": "a", "text": "Formatting text in a document", "correct": false, "feedback": "That task is classically straightforward." },
+        { "id": "b", "text": "Large combinatorial search with structure", "correct": true, "feedback": "Correct. Structured search/optimization can be a promising area." },
+        { "id": "c", "text": "Simple calculator arithmetic", "correct": false, "feedback": "No realistic quantum advantage here." },
+        { "id": "d", "text": "Sorting a 10-item list", "correct": false, "feedback": "Classical methods are already excellent for this." }
+      ],
+      "answerKey": "b",
+      "explanation": "Quantum value is context-dependent, usually tied to hard structured problems rather than everyday tasks.",
+      "relatedLesson": "les-01-01"
+    },
+    {
+      "id": "q-01-02",
+      "type": "true-false",
+      "difficulty": "easy",
+      "question": "True or false: A qubit in superposition means we can read both 0 and 1 directly in one measurement.",
+      "answer": false,
+      "answerKey": false,
+      "feedbackCorrect": "Correct. Measurement returns one outcome per shot, probabilistically.",
+      "feedbackIncorrect": "Superposition affects probabilities, but single-shot measurement still yields one classical result.",
+      "explanation": "This addresses a common misconception early.",
+      "relatedLesson": "les-01-02"
+    },
+    {
+      "id": "q-01-03",
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "question": "What does repeated measurement of the same prepared state help you estimate?",
+      "options": [
+        { "id": "a", "text": "The exact wavefunction after one shot", "correct": false, "feedback": "One-shot outcomes are too limited." },
+        { "id": "b", "text": "The distribution of outcomes (frequencies)", "correct": true, "feedback": "Correct. More shots improve the estimate of outcome probabilities." },
+        { "id": "c", "text": "Hardware temperature", "correct": false, "feedback": "Not directly measured by circuit shots." },
+        { "id": "d", "text": "Classical algorithm complexity", "correct": false, "feedback": "Unrelated to shot sampling directly." }
+      ],
+      "answerKey": "b",
+      "explanation": "Shot-based thinking is key for beginners before introducing deeper statistics.",
+      "relatedLesson": "les-01-03"
+    },
+    {
+      "id": "q-01-04",
+      "type": "ordering",
+      "difficulty": "medium",
+      "question": "Order the steps for a simple measurement experiment.",
+      "items": [
+        { "id": "s1", "text": "Prepare a qubit state", "correctPosition": 1 },
+        { "id": "s2", "text": "Measure the qubit", "correctPosition": 2 },
+        { "id": "s3", "text": "Repeat for many shots", "correctPosition": 3 },
+        { "id": "s4", "text": "Compare frequency counts to expectation", "correctPosition": 4 }
+      ],
+      "answerKey": ["s1", "s2", "s3", "s4"],
+      "explanation": "This sequence reinforces experiment design for all later modules.",
+      "relatedLesson": "les-01-03"
+    },
+    {
+      "id": "q-01-05",
+      "type": "scenario",
+      "difficulty": "medium",
+      "question": "A teammate says, 'Quantum computers will replace all classical computers next year.' What is the best response?",
+      "options": [
+        { "id": "a", "text": "Agree, because qubits are always faster", "correct": false, "feedback": "Speed and usefulness depend on problem type and hardware limits." },
+        { "id": "b", "text": "Disagree: near-term quantum is specialized and complements classical computing", "correct": true, "feedback": "Correct. This is a realistic NISQ-era framing." },
+        { "id": "c", "text": "Ignore all quantum progress", "correct": false, "feedback": "This is too dismissive." },
+        { "id": "d", "text": "Only trust marketing announcements", "correct": false, "feedback": "Evidence-based evaluation is better." }
+      ],
+      "answerKey": "b",
+      "explanation": "Learners should separate hype from practical expectations.",
+      "relatedLesson": "les-01-01"
+    },
+    {
+      "id": "q-01-06",
+      "type": "multiple-choice",
+      "difficulty": "hard",
+      "question": "Why is the Bloch-sphere story useful for beginners?",
+      "options": [
+        { "id": "a", "text": "It replaces all math permanently", "correct": false, "feedback": "It helps intuition but does not replace all formalism." },
+        { "id": "b", "text": "It visualizes one-qubit state changes and gate effects", "correct": true, "feedback": "Correct. It is an intuition tool for rotations and state evolution." },
+        { "id": "c", "text": "It only applies to classical bits", "correct": false, "feedback": "It is specific to one-qubit quantum states." },
+        { "id": "d", "text": "It is only for hardware engineers", "correct": false, "feedback": "Software learners also benefit from it." }
+      ],
+      "answerKey": "b",
+      "explanation": "This item checks conceptual transfer from analogy to usable mental model.",
+      "relatedLesson": "les-01-02"
+    }
+  ]
+}

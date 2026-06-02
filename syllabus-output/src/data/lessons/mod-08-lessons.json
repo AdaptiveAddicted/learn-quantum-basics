@@ -1,0 +1,112 @@
+{
+  "moduleId": "mod-08",
+  "moduleTitle": "Framework Bridge III: PennyLane (Hybrid and Differentiable Circuits)",
+  "lessons": [
+    {
+      "lessonId": "les-08-01",
+      "title": "PennyLane Core Objects and Device Model",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Explain devices, QNodes, and interfaces at a high level",
+        "Build and execute first QNode circuits in Python"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "PennyLane is designed for hybrid quantum machine learning workflows, with a clear bridge to classical optimization libraries."},
+        {"heading": "Analogy", "body": "A QNode is like a function wrapper around a circuit recipe. You pass parameters in, and receive measurable outputs out."},
+        {"heading": "Core Explanation", "body": "Introduce device creation, QNode decorator, gate application, and observable returns. Emphasize repeatable function-style design."},
+        {"heading": "Developer Tip", "body": "Keep QNodes small and composable to simplify debugging and training experiments."}
+      ],
+      "codeExamples": [
+        {
+          "title": "First PennyLane QNode",
+          "language": "python",
+          "code": "import pennylane as qml\n\ndev = qml.device('default.qubit', wires=1)\n\n@qml.qnode(dev)\ndef qnode(theta):\n    qml.RY(theta, wires=0)\n    return qml.expval(qml.PauliZ(0))\n\nfor t in [0.0, 0.5, 1.0]:\n    print(t, qnode(t))"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Identify device, QNode, parameter, and return observable."},
+        {"step": 2, "prompt": "Guided practice: Run with several theta values and observe trend."},
+        {"step": 3, "prompt": "Variation: Change observable to PauliX and compare outputs."}
+      ],
+      "takeaways": [
+        "PennyLane frames circuits as differentiable Python functions",
+        "Device plus QNode is the core mental model",
+        "Observable choice determines optimization signal"
+      ]
+    },
+    {
+      "lessonId": "les-08-02",
+      "title": "Differentiable Circuits and Training Loop",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Connect circuit parameters to gradients and optimization updates",
+        "Run a minimal hybrid training loop"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "This is where PennyLane shines: parameter updates can flow naturally through quantum circuits."},
+        {"heading": "Analogy", "body": "Training is like tuning a thermostat. You read error, adjust settings, and repeat until the room reaches target temperature."},
+        {"heading": "Core Explanation", "body": "Set a target expectation value, define loss, then run an optimizer loop that updates parameters."},
+        {"heading": "Practical Caveat", "body": "Loss curves can be noisy. Look for trend direction, not perfect monotonic decrease every step."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Minimal PennyLane Training Loop",
+          "language": "python",
+          "code": "import pennylane as qml\nfrom pennylane import numpy as np\n\ndev = qml.device('default.qubit', wires=1)\n\n@qml.qnode(dev)\ndef circuit(theta):\n    qml.RY(theta, wires=0)\n    return qml.expval(qml.PauliZ(0))\n\ndef loss(theta):\n    target = 0.3\n    return (circuit(theta) - target) ** 2\n\ntheta = np.array(0.8, requires_grad=True)\nopt = qml.GradientDescentOptimizer(stepsize=0.2)\n\nfor i in range(15):\n    theta = opt.step(loss, theta)\n    print(i, float(theta), float(loss(theta)))"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Explain what the loss function is trying to minimize."},
+        {"step": 2, "prompt": "Guided practice: Run training for 15 steps and record loss trend."},
+        {"step": 3, "prompt": "Variation: Change target value and compare convergence behavior."}
+      ],
+      "takeaways": [
+        "Differentiable quantum programming supports hybrid training",
+        "Optimizer settings influence convergence quality",
+        "Loss trend analysis is a core practical skill"
+      ]
+    },
+    {
+      "lessonId": "les-08-03",
+      "title": "Cross-Framework Capstone: Same Concept, Three Tools",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Implement one common circuit pattern in Qiskit, Q#, and PennyLane",
+        "Compare APIs, strengths, and next-step project fit"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "You are now ready to prove transfer learning across frameworks using one shared Bell-state pattern."},
+        {"heading": "Analogy", "body": "Same song, different instruments. The melody is the quantum concept, while syntax is framework-specific expression."},
+        {"heading": "Core Explanation", "body": "Implement Bell-state preparation and measurement in each framework. Compare code shape, readability, and integration strengths."},
+        {"heading": "Decision Guide", "body": "Use your goals to choose next framework focus: ecosystem, language preference, or hybrid ML needs."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Qiskit Bell Pair",
+          "language": "python",
+          "code": "from qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\n\nqc = QuantumCircuit(2, 2)\nqc.h(0)\nqc.cx(0, 1)\nqc.measure([0, 1], [0, 1])\nprint(AerSimulator().run(qc, shots=1024).result().get_counts())"
+        },
+        {
+          "title": "Q# Bell Pair",
+          "language": "qsharp",
+          "code": "namespace Capstone {\n    open Microsoft.Quantum.Intrinsic;\n    open Microsoft.Quantum.Measurement;\n\n    operation Bell() : (Result, Result) {\n        use (q0, q1) = (Qubit(), Qubit());\n        H(q0);\n        CNOT(q0, q1);\n        let r0 = M(q0);\n        let r1 = M(q1);\n        if (r0 == One) { X(q0); }\n        if (r1 == One) { X(q1); }\n        Reset(q0);\n        Reset(q1);\n        return (r0, r1);\n    }\n}"
+        },
+        {
+          "title": "PennyLane Bell Pair Sample",
+          "language": "python",
+          "code": "import pennylane as qml\n\ndev = qml.device('default.qubit', wires=2, shots=1024)\n\n@qml.qnode(dev)\ndef bell_samples():\n    qml.Hadamard(wires=0)\n    qml.CNOT(wires=[0, 1])\n    return qml.sample(qml.PauliZ(0)), qml.sample(qml.PauliZ(1))\n\ns0, s1 = bell_samples()\nprint(list(zip(s0[:10], s1[:10])))"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Identify the two lines that create entanglement in each framework."},
+        {"step": 2, "prompt": "Guided practice: Run all three examples and capture result summaries."},
+        {"step": 3, "prompt": "Variation: Create a comparison table for syntax style, setup effort, and debugging comfort."}
+      ],
+      "takeaways": [
+        "Core quantum patterns transfer cleanly across frameworks",
+        "Framework differences are mostly API shape and ecosystem context",
+        "You can now choose a next project path with informed confidence"
+      ]
+    }
+  ]
+}

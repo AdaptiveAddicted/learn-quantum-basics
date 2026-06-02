@@ -1,0 +1,96 @@
+{
+  "moduleId": "mod-05",
+  "moduleTitle": "Variational Methods Intuition",
+  "lessons": [
+    {
+      "lessonId": "les-05-01",
+      "title": "Why Variational Algorithms Matter",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Describe the optimizer plus parameterized-circuit loop",
+        "Explain why NISQ-era workflows often use variational methods"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "Many practical quantum experiments today are hybrid. Classical optimizers and quantum circuits collaborate in a loop."},
+        {"heading": "Analogy", "body": "Think of adjusting a guitar string by ear. You pluck, listen, adjust tension, then repeat until the note improves."},
+        {"heading": "Core Explanation", "body": "Describe the loop: pick parameters, run circuit, compute cost, update parameters, iterate. Show why this pattern tolerates noisy devices better than deep exact algorithms."},
+        {"heading": "Practical Framing", "body": "Variational methods are a mindset: iterative improvement under hardware constraints."}
+      ],
+      "codeExamples": [],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Place hybrid loop steps in the correct order."},
+        {"step": 2, "prompt": "Guided practice: Label which loop parts are classical versus quantum."},
+        {"step": 3, "prompt": "Variation: Name one reason variational loops suit noisy hardware."}
+      ],
+      "takeaways": [
+        "Hybrid loops are central in current practical workflows",
+        "Parameters and cost function define learning behavior",
+        "Iteration is expected, not a sign of failure"
+      ]
+    },
+    {
+      "lessonId": "les-05-02",
+      "title": "Parameterized Circuits and Cost Functions",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Define ansatz, parameters, and objective in plain language",
+        "Connect expectation values to optimization targets"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "To optimize anything, you need knobs to turn and a score to improve. Variational circuits provide exactly that."},
+        {"heading": "Analogy", "body": "An ansatz is like a template recipe with adjustable spice levels. Parameters are the spice amounts, and cost is how close taste is to your goal."},
+        {"heading": "Core Explanation", "body": "Define ansatz structure, discuss parameter roles, and map measurement-derived expectation values to scalar cost."},
+        {"heading": "Debug Tip", "body": "If cost does not change, check parameter wiring and observable choice first."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Toy One-Parameter Cost",
+          "language": "python",
+          "code": "import numpy as np\nfrom qiskit import QuantumCircuit\nfrom qiskit.quantum_info import Statevector, Pauli\n\ndef cost(theta):\n    qc = QuantumCircuit(1)\n    qc.ry(theta, 0)\n    state = Statevector.from_instruction(qc)\n    z = Pauli('Z')\n    exp = np.real(state.expectation_value(z))\n    return 1.0 - exp  # Minimize this\n\nfor theta in [0.0, 0.5, 1.0, 1.5]:\n    print(theta, cost(theta))"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Identify ansatz, parameter, and cost in the sample code."},
+        {"step": 2, "prompt": "Guided practice: Try several theta values and record which lowers cost."},
+        {"step": 3, "prompt": "Variation: Replace RY with RX and compare behavior."}
+      ],
+      "takeaways": [
+        "Ansatz defines search space",
+        "Cost translates quantum output into optimization signal",
+        "Small manual sweeps build intuition before full optimizers"
+      ]
+    },
+    {
+      "lessonId": "les-05-03",
+      "title": "Toy VQE/QAOA-Style Workflow",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Execute a small end-to-end variational loop in simulation",
+        "Diagnose convergence issues at a beginner level"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "This lesson joins all pieces into one loop so learners can see an optimization trace from start to finish."},
+        {"heading": "Analogy", "body": "You are walking downhill in fog. Each step uses local feedback, and step size choices affect whether you converge smoothly or bounce around."},
+        {"heading": "Core Explanation", "body": "Run a tiny parameter update loop and plot cost history conceptually. Discuss local minima, learning rate, and stopping criteria in beginner terms."},
+        {"heading": "Troubleshooting", "body": "If progress stalls, change initialization, step size, or ansatz depth."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Tiny Gradient-Free Loop",
+          "language": "python",
+          "code": "import math\n\ndef cost(theta):\n    return (math.cos(theta) - 1.0) ** 2\n\ntheta = 2.0\nstep = 0.2\nfor i in range(12):\n    left = cost(theta - step)\n    right = cost(theta + step)\n    if left < right:\n        theta -= step\n    else:\n        theta += step\n    print(i, round(theta, 4), round(cost(theta), 6))"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Predict whether smaller step size always converges faster."},
+        {"step": 2, "prompt": "Guided practice: Run loop with step 0.2 and 0.05, compare convergence speed."},
+        {"step": 3, "prompt": "Variation: Start from a different theta and compare final value."}
+      ],
+      "takeaways": [
+        "Variational workflows are iterative and empirical",
+        "Hyperparameters strongly affect convergence",
+        "Simple toy loops help diagnose behavior before larger models"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "moduleId": "mod-03",
+  "moduleTitle": "Entanglement and Interference in Practice",
+  "lessons": [
+    {
+      "lessonId": "les-03-01",
+      "title": "Entanglement as Correlation Beyond Classical",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Create and verify Bell states using simple circuits",
+        "Explain why entanglement is not faster-than-light communication"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "Entanglement is the first idea that feels truly quantum. It also drives many incorrect popular claims."},
+        {"heading": "Analogy", "body": "Imagine two sealed envelopes prepared together with linked instructions. Reading one reveals information about the pair structure, not a new message sent at measurement time."},
+        {"heading": "Core Explanation", "body": "Construct Bell states with H + CNOT and inspect correlated outputs. Clarify no-signaling: correlations appear when results are compared, not as controllable instant communication."},
+        {"heading": "Evidence", "body": "Use repeated shots and correlation tables to verify expected patterns."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Bell State Correlation Table",
+          "language": "python",
+          "code": "from qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\n\nqc = QuantumCircuit(2, 2)\nqc.h(0)\nqc.cx(0, 1)\nqc.measure([0, 1], [0, 1])\n\nsim = AerSimulator()\ncounts = sim.run(qc, shots=1024).result().get_counts()\nprint(counts)  # Mostly 00 and 11"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Predict which bitstrings dominate for a Bell pair."},
+        {"step": 2, "prompt": "Guided practice: Build two Bell-state variants and compare counts."},
+        {"step": 3, "prompt": "Variation: Explain in plain language why this does not send messages instantly."}
+      ],
+      "takeaways": [
+        "Entanglement creates strong non-classical correlations",
+        "Correlation is not communication",
+        "Bell circuits are a reusable pattern across frameworks"
+      ]
+    },
+    {
+      "lessonId": "les-03-02",
+      "title": "Interference: Amplifying Right Answers",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Explain constructive and destructive interference with wave analogies",
+        "Relate phase changes to output probabilities"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "Interference is the mechanism that makes many quantum algorithms useful. It is where phase becomes practical."},
+        {"heading": "Analogy", "body": "Two waves can add into a bigger crest or cancel into calm water. Quantum circuits use phase to decide which case happens."},
+        {"heading": "Core Explanation", "body": "Introduce relative phase and show how phase gates alter later measurement statistics when combined with Hadamard layers."},
+        {"heading": "Common Mistake", "body": "Learners often ignore phase because it is not measured directly. But phase changes what becomes measurable later."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Phase Shift and Output Change",
+          "language": "python",
+          "code": "from qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\n\ndef run(with_z):\n    qc = QuantumCircuit(1, 1)\n    qc.h(0)\n    if with_z:\n        qc.z(0)\n    qc.h(0)\n    qc.measure(0, 0)\n    sim = AerSimulator()\n    return sim.run(qc, shots=1024).result().get_counts()\n\nprint('Without Z:', run(False))\nprint('With Z   :', run(True))"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Predict output with and without middle Z gate."},
+        {"step": 2, "prompt": "Guided practice: Run both versions and compare histograms."},
+        {"step": 3, "prompt": "Variation: Replace Z with X and explain the different effect."}
+      ],
+      "takeaways": [
+        "Phase controls interference outcomes",
+        "Interference can amplify or suppress measurement paths",
+        "Algorithm intuition improves when you track phase changes"
+      ]
+    },
+    {
+      "lessonId": "les-03-03",
+      "title": "Mini Algorithm Walkthrough (Deutsch-Jozsa or Grover Intuition)",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Describe algorithm steps using circuit-level language",
+        "Identify where superposition, interference, and measurement each contribute"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "Algorithms feel less mysterious when you can narrate what each stage does."},
+        {"heading": "Analogy", "body": "Think of algorithm stages as a detective workflow: generate leads, score leads, then read the strongest signal."},
+        {"heading": "Core Explanation", "body": "Walk through a toy oracle-based circuit and map each stage to purpose: prepare, encode, interfere, measure."},
+        {"heading": "Transfer Skill", "body": "This stage-by-stage narration is useful in interviews and debugging sessions."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Toy Oracle Flow",
+          "language": "python",
+          "code": "from qiskit import QuantumCircuit\n\nqc = QuantumCircuit(2, 2)\nqc.h([0, 1])          # Prepare superposition\nqc.cz(0, 1)           # Toy oracle phase mark\nqc.h([0, 1])          # Interfere paths\nqc.measure([0, 1], [0, 1])"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Label each line as prepare, encode, interfere, or measure."},
+        {"step": 2, "prompt": "Guided practice: Run and describe expected dominant output."},
+        {"step": 3, "prompt": "Variation: Swap oracle gate and note effect on result pattern."}
+      ],
+      "takeaways": [
+        "Algorithms are explainable as staged circuit behavior",
+        "Interference is where useful bias is introduced",
+        "Clear stage narration builds practical fluency"
+      ]
+    }
+  ]
+}

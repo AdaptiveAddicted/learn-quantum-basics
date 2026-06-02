@@ -1,0 +1,72 @@
+1
+00:00:00,100 --> 00:00:03,200
+Measurement as Information Extraction.
+
+2
+00:00:03,150 --> 00:00:06,975
+Measurement is where quantum theory meets observed data.
+
+3
+00:00:06,975 --> 00:00:10,725
+It is also where many beginner misconceptions happen.
+
+4
+00:00:10,725 --> 00:00:14,737
+Imagine asking a blurry question to a dynamic system.
+
+5
+00:00:14,737 --> 00:00:19,837
+The answer is crisp, but repeated asks reveal a probability pattern.
+
+6
+00:00:19,837 --> 00:00:21,950
+Core Explanation.
+
+7
+00:00:21,950 --> 00:00:28,762
+Show repeated shots, histogram interpretation, and why single-shot intuition is unreliable.
+
+8
+00:00:28,762 --> 00:00:33,087
+Emphasize that collapse reflects post-measurement state update.
+
+9
+00:00:33,087 --> 00:00:38,275
+Focus on frequency trends across many runs rather than one-off outcomes.
+
+10
+00:00:38,275 --> 00:00:42,612
+Here's a code example: Single-Qubit Measurement Frequencies.
+
+11
+00:00:42,612 --> 00:00:44,537
+Let's practice.
+
+12
+00:00:44,537 --> 00:00:50,875
+Step 1: Quick check: Predict output distribution for ket-zero and for Hket-zero.
+
+13
+00:00:50,875 --> 00:00:59,600
+Step 2: Guided practice: Run 128 and 1024 shots, compare deviations from expected probabilities.
+
+14
+00:00:59,600 --> 00:01:05,525
+Step 3: Variation: Add an X gate before measurement and update your prediction.
+
+15
+00:01:05,525 --> 00:01:08,325
+Let's recap the key takeaways.
+
+16
+00:01:08,325 --> 00:01:13,587
+1. Measurement produces probabilistic outputs based on amplitudes 2.
+
+17
+00:01:13,587 --> 00:01:17,075
+Shot count affects estimate stability 3.
+
+18
+00:01:17,075 --> 00:01:21,087
+Collapse is a state update after information extraction
+

@@ -1,0 +1,60 @@
+1
+00:00:00,100 --> 00:00:04,825
+Mini Algorithm Walkthrough (Deutsch-Jozsa or Grover Intuition).
+
+2
+00:00:04,775 --> 00:00:09,737
+Algorithms feel less mysterious when you can narrate what each stage does.
+
+3
+00:00:09,737 --> 00:00:17,100
+Think of algorithm stages as a detective workflow: generate leads, score leads, then read the strongest signal.
+
+4
+00:00:17,100 --> 00:00:19,212
+Core Explanation.
+
+5
+00:00:19,212 --> 00:00:26,562
+Walk through a toy oracle-based circuit and map each stage to purpose: prepare, encode, interfere, measure.
+
+6
+00:00:26,562 --> 00:00:31,825
+This stage-by-stage narration is useful in interviews and debugging sessions.
+
+7
+00:00:31,825 --> 00:00:35,250
+Here's a code example: Toy Oracle Flow.
+
+8
+00:00:35,250 --> 00:00:37,175
+Let's practice.
+
+9
+00:00:37,175 --> 00:00:43,650
+Step 1: Quick check: Label each line as prepare, encode, interfere, or measure.
+
+10
+00:00:43,650 --> 00:00:48,962
+Step 2: Guided practice: Run and describe expected dominant output.
+
+11
+00:00:48,962 --> 00:00:54,562
+Step 3: Variation: Swap oracle gate and note effect on result pattern.
+
+12
+00:00:54,562 --> 00:00:57,362
+Let's recap the key takeaways.
+
+13
+00:00:57,362 --> 00:01:02,162
+1. Algorithms are explainable as staged circuit behavior 2.
+
+14
+00:01:02,162 --> 00:01:06,162
+Interference is where useful bias is introduced 3.
+
+15
+00:01:06,162 --> 00:01:09,887
+Clear stage narration builds practical fluency
+

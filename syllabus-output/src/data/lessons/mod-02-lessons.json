@@ -1,0 +1,102 @@
+{
+  "moduleId": "mod-02",
+  "moduleTitle": "Superposition, Gates, and Circuits",
+  "lessons": [
+    {
+      "lessonId": "les-02-01",
+      "title": "Superposition You Can Reason About",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Interpret amplitudes and probabilities for one-qubit states",
+        "Explain why superposition does not mean reading all answers at once"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "Superposition is central to quantum computing, but it is often explained in confusing ways. We use a practical prediction-and-test approach."},
+        {"heading": "Analogy", "body": "A chord on a piano contains multiple notes at once, but your microphone still records one waveform sample at each instant. Rich internal structure does not mean unlimited readout."},
+        {"heading": "Core Explanation", "body": "Represent state as alpha|0> + beta|1>. Convert to probabilities by squaring magnitudes. Distinguish state preparation from measurement outcome."},
+        {"heading": "Misconception Alert", "body": "Superposition does not let you read all possible results in one measurement."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Predict and Simulate Three States",
+          "language": "python",
+          "code": "from qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\n\ndef run(circuit, shots=1024):\n    sim = AerSimulator()\n    return sim.run(circuit, shots=shots).result().get_counts()\n\n# State A: |0>\nqc_a = QuantumCircuit(1, 1)\nqc_a.measure(0, 0)\n\n# State B: H|0>\nqc_b = QuantumCircuit(1, 1)\nqc_b.h(0)\nqc_b.measure(0, 0)\n\n# State C: X|0> = |1>\nqc_c = QuantumCircuit(1, 1)\nqc_c.x(0)\nqc_c.measure(0, 0)\n\nprint('A', run(qc_a))\nprint('B', run(qc_b))\nprint('C', run(qc_c))"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Predict distributions for A, B, C before running code."},
+        {"step": 2, "prompt": "Guided practice: Run simulations and compare to predictions."},
+        {"step": 3, "prompt": "Variation: Insert Z before measurement in B and observe what changes."}
+      ],
+      "takeaways": [
+        "Superposition affects probabilities, not direct multi-answer readout",
+        "Prediction before execution improves intuition",
+        "Simple one-qubit experiments build strong foundations"
+      ]
+    },
+    {
+      "lessonId": "les-02-02",
+      "title": "Single- and Two-Qubit Gates",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Identify the role of X, H, Z, and CNOT gates",
+        "Compose simple gate sequences to achieve a target state"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "Gates are the verbs of quantum programming. Once you know a few core verbs, you can express many useful circuits."},
+        {"heading": "Analogy", "body": "Think of gates as camera filters applied in sequence. Order matters, and combining filters can create surprising final results."},
+        {"heading": "Core Explanation", "body": "Cover bit-flip (X), phase-flip (Z), Hadamard (H), and entangling control with CNOT. Demonstrate simple composition patterns."},
+        {"heading": "Design Tip", "body": "Write target behavior first, then choose minimal gates to reach it."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Minimal Gate Recipes",
+          "language": "python",
+          "code": "from qiskit import QuantumCircuit\n\n# Recipe 1: |0> -> |1>\nr1 = QuantumCircuit(1, 1)\nr1.x(0)\nr1.measure(0, 0)\n\n# Recipe 2: |0> -> equal superposition\nr2 = QuantumCircuit(1, 1)\nr2.h(0)\nr2.measure(0, 0)\n\n# Recipe 3: Bell pair\nr3 = QuantumCircuit(2, 2)\nr3.h(0)\nr3.cx(0, 1)\nr3.measure([0, 1], [0, 1])"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Identify which gate creates equal superposition from |0>."},
+        {"step": 2, "prompt": "Guided practice: Build three target circuits from recipe descriptions."},
+        {"step": 3, "prompt": "Variation: Reorder gates in one circuit and explain output differences."}
+      ],
+      "takeaways": [
+        "A small set of gates explains many beginner circuits",
+        "Order of operations is critical",
+        "CNOT introduces non-classical two-qubit behavior"
+      ]
+    },
+    {
+      "lessonId": "les-02-03",
+      "title": "Circuit Thinking and Execution Model",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Trace circuit flow from initialization to measurement",
+        "Estimate circuit depth and discuss why it matters"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "Good quantum developers think in execution flow, not isolated gates. This helps with correctness and noise-aware design."},
+        {"heading": "Analogy", "body": "A circuit is like a cooking timeline. Some steps can happen in parallel, others must wait, and long recipes increase chance of mistakes."},
+        {"heading": "Core Explanation", "body": "Trace initialization, gate layers, and measurement. Introduce circuit depth as a practical proxy for noise exposure."},
+        {"heading": "Optimization Mindset", "body": "Equivalent circuits can have different depth. Prefer shallower forms when possible."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Compare Circuit Depth",
+          "language": "python",
+          "code": "from qiskit import QuantumCircuit\n\nlong_circuit = QuantumCircuit(1)\nlong_circuit.h(0)\nlong_circuit.z(0)\nlong_circuit.h(0)\nlong_circuit.x(0)\n\nshort_circuit = QuantumCircuit(1)\nshort_circuit.x(0)\nshort_circuit.x(0)\n\nprint('Long depth:', long_circuit.depth())\nprint('Short depth:', short_circuit.depth())"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Trace one circuit line by line in plain language."},
+        {"step": 2, "prompt": "Guided practice: Estimate depth before calling depth()."},
+        {"step": 3, "prompt": "Variation: Rewrite one circuit to preserve behavior with fewer layers."}
+      ],
+      "takeaways": [
+        "Circuit flow thinking improves debugging",
+        "Depth is a practical quality metric",
+        "Equivalent behavior can often be achieved with shorter circuits"
+      ]
+    }
+  ]
+}

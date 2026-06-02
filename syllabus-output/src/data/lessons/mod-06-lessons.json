@@ -1,0 +1,102 @@
+{
+  "moduleId": "mod-06",
+  "moduleTitle": "Framework Bridge I: Qiskit (Python, Circuit Model)",
+  "lessons": [
+    {
+      "lessonId": "les-06-01",
+      "title": "Qiskit Mental Model and Setup",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Navigate QuantumCircuit, transpilation basics, and simulator execution flow",
+        "Run and interpret first circuits in Aer or runtime-compatible workflows"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "Qiskit turns circuit ideas into clear Python objects. The goal is to map each API call to a concept you already know."},
+        {"heading": "Analogy", "body": "Think of Qiskit as an IDE for circuits: you sketch logic, compile it for a target backend, and then execute."},
+        {"heading": "Core Explanation", "body": "Introduce QuantumCircuit as the source model, transpile as backend adaptation, and simulator run as repeated sampling."},
+        {"heading": "Best Practice", "body": "Always inspect counts and circuit drawing when debugging beginner mistakes."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Qiskit First Run",
+          "language": "python",
+          "code": "from qiskit import QuantumCircuit, transpile\nfrom qiskit_aer import AerSimulator\n\nqc = QuantumCircuit(1, 1)\nqc.h(0)\nqc.measure(0, 0)\n\nsim = AerSimulator()\ncompiled = transpile(qc, sim)\nresult = sim.run(compiled, shots=1024).result()\nprint(result.get_counts())"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Identify source circuit, transpile step, and execution step."},
+        {"step": 2, "prompt": "Guided practice: Run sample and verify near 50/50 split."},
+        {"step": 3, "prompt": "Variation: Add X before H and explain expected distribution."}
+      ],
+      "takeaways": [
+        "Qiskit workflow is build, compile, run, analyze",
+        "QuantumCircuit is the core mental model",
+        "Counts are your first validation tool"
+      ]
+    },
+    {
+      "lessonId": "les-06-02",
+      "title": "From Concept to Qiskit Circuit",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Implement superposition, entanglement, and measurement patterns in code",
+        "Use histograms and counts to validate expectations"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "Now we build canonical circuits that map directly to core concepts from earlier modules."},
+        {"heading": "Analogy", "body": "This is like translating the same sentence into a programming language syntax while preserving meaning."},
+        {"heading": "Core Explanation", "body": "Implement one circuit each for superposition, Bell entanglement, and phase-interference demo. Compare expected versus observed counts."},
+        {"heading": "Validation Pattern", "body": "Write down expectation before execution, then check whether data matches."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Three Canonical Qiskit Circuits",
+          "language": "python",
+          "code": "from qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\n\nsim = AerSimulator()\n\ndef run(qc, shots=1024):\n    return sim.run(qc, shots=shots).result().get_counts()\n\n# Superposition\nsup = QuantumCircuit(1, 1)\nsup.h(0)\nsup.measure(0, 0)\n\n# Bell pair\nbell = QuantumCircuit(2, 2)\nbell.h(0)\nbell.cx(0, 1)\nbell.measure([0, 1], [0, 1])\n\n# Interference\ninterf = QuantumCircuit(1, 1)\ninterf.h(0)\ninterf.z(0)\ninterf.h(0)\ninterf.measure(0, 0)\n\nprint('sup', run(sup))\nprint('bell', run(bell))\nprint('interf', run(interf))"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Predict dominant outputs for each circuit."},
+        {"step": 2, "prompt": "Guided practice: Execute and compare predicted versus actual counts."},
+        {"step": 3, "prompt": "Variation: Change Bell control and target qubit positions, then explain results."}
+      ],
+      "takeaways": [
+        "Concept-to-code mapping is direct once patterns are known",
+        "Counts validate whether circuit intent was achieved",
+        "Reusable circuit templates speed up learning"
+      ]
+    },
+    {
+      "lessonId": "les-06-03",
+      "title": "Qiskit Mini-Lab: Noisy vs Ideal",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Compare ideal simulation with noisy simulation outputs",
+        "Apply basic mitigation-aware interpretation"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "A practical quantum developer compares ideal expectations with realistic noisy behavior."},
+        {"heading": "Analogy", "body": "Ideal simulation is a studio recording. Noisy simulation is a live venue recording with background effects."},
+        {"heading": "Core Explanation", "body": "Run the same circuit on ideal and noise-model-enabled simulators. Quantify differences and discuss plausible causes."},
+        {"heading": "Reporting", "body": "Summarize findings in a short lab note with observations and confidence."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Ideal vs Noisy Sketch",
+          "language": "python",
+          "code": "from qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\n\nqc = QuantumCircuit(2, 2)\nqc.h(0)\nqc.cx(0, 1)\nqc.measure([0, 1], [0, 1])\n\nideal_sim = AerSimulator()\nideal = ideal_sim.run(qc, shots=2048).result().get_counts()\n\n# For beginners, treat this as placeholder for a configured noise model\nnoisy_sim = AerSimulator()\nnoisy = noisy_sim.run(qc, shots=2048).result().get_counts()\n\nprint('ideal', ideal)\nprint('noisy', noisy)"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: State one expected difference between ideal and noisy results."},
+        {"step": 2, "prompt": "Guided practice: Execute both runs and compute absolute difference per bitstring."},
+        {"step": 3, "prompt": "Variation: Increase depth and test whether mismatch tends to grow."}
+      ],
+      "takeaways": [
+        "Ideal and noisy runs teach complementary lessons",
+        "Difference analysis is key to practical interpretation",
+        "Short lab summaries build professional communication habits"
+      ]
+    }
+  ]
+}

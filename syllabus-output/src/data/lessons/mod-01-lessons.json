@@ -1,0 +1,90 @@
+{
+  "moduleId": "mod-01",
+  "moduleTitle": "From Classical Bits to Qubits",
+  "lessons": [
+    {
+      "lessonId": "les-01-01",
+      "title": "Why Quantum Computing Exists",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Explain when quantum approaches may outperform classical approaches",
+        "Differentiate hype vs realistic near-term use cases"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "Classical computing is amazing, but some search and simulation problems scale too quickly. Quantum computing is a different strategy, not a replacement for everything."},
+        {"heading": "Analogy", "body": "Classical computing is like checking doors one by one. Quantum algorithm design is like shaping a wave that suppresses wrong doors and amplifies likely right ones."},
+        {"heading": "Core Explanation", "body": "Introduce computational bottlenecks, explain problem structure, and discuss where quantum methods might help: chemistry simulation, optimization heuristics, and cryptography research contexts."},
+        {"heading": "Reality Check", "body": "Current devices are noisy and small. Near-term wins are narrow, experimental, and often hybrid with classical methods."}
+      ],
+      "codeExamples": [],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Tag each of 10 tasks as likely classical, quantum-inspired, or potentially quantum-advantaged."},
+        {"step": 2, "prompt": "Guided practice: Explain one tagged decision in two sentences."},
+        {"step": 3, "prompt": "Variation: Find a task from your domain and justify whether quantum is relevant today."}
+      ],
+      "takeaways": [
+        "Quantum is best seen as a specialized tool",
+        "Problem structure matters more than hype",
+        "Near-term practice focuses on realistic, narrow workflows"
+      ]
+    },
+    {
+      "lessonId": "les-01-02",
+      "title": "Bit vs Qubit Intuition",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Describe a qubit state using basis-state language",
+        "Use the Bloch-sphere story qualitatively to describe state changes"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "A bit is a light switch: off or on. A qubit is closer to a spinning arrow whose orientation influences measurement outcomes."},
+        {"heading": "Analogy", "body": "A coin flat on a table is 0 or 1. A spinning coin carries richer motion, but the instant you catch it, you still see heads or tails."},
+        {"heading": "Core Explanation", "body": "Define basis states, introduce superposition qualitatively, and show how state preparation changes measurement probabilities."},
+        {"heading": "Boundary of Analogy", "body": "No analogy is perfect. The Bloch sphere is useful for intuition, but quantum phase has no exact classical equivalent."}
+      ],
+      "codeExamples": [],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Match analogies coin, compass, wave to what they explain well."},
+        {"step": 2, "prompt": "Guided practice: For three qualitative states, predict likely measurement bias."},
+        {"step": 3, "prompt": "Variation: Write one sentence on where each analogy breaks down."}
+      ],
+      "takeaways": [
+        "Qubits are described by amplitudes over basis states",
+        "Measurement outputs are classical even when states are quantum",
+        "Analogy helps, but exact behavior requires quantum rules"
+      ]
+    },
+    {
+      "lessonId": "les-01-03",
+      "title": "Measurement as Information Extraction",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Predict probabilistic outcomes for simple single-qubit states",
+        "Explain state collapse in plain language"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "Measurement is where quantum theory meets observed data. It is also where many beginner misconceptions happen."},
+        {"heading": "Analogy", "body": "Imagine asking a blurry question to a dynamic system. The answer is crisp, but repeated asks reveal a probability pattern."},
+        {"heading": "Core Explanation", "body": "Show repeated shots, histogram interpretation, and why single-shot intuition is unreliable. Emphasize that collapse reflects post-measurement state update."},
+        {"heading": "Interpretation", "body": "Focus on frequency trends across many runs rather than one-off outcomes."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Single-Qubit Measurement Frequencies",
+          "language": "python",
+          "code": "from qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\n\nqc = QuantumCircuit(1, 1)\nqc.h(0)\nqc.measure(0, 0)\n\nsim = AerSimulator()\nfor shots in [128, 1024]:\n    counts = sim.run(qc, shots=shots).result().get_counts()\n    print(shots, counts)  # Higher shots usually look closer to 50/50"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Predict output distribution for |0> and for H|0>."},
+        {"step": 2, "prompt": "Guided practice: Run 128 and 1024 shots, compare deviations from expected probabilities."},
+        {"step": 3, "prompt": "Variation: Add an X gate before measurement and update your prediction."}
+      ],
+      "takeaways": [
+        "Measurement produces probabilistic outputs based on amplitudes",
+        "Shot count affects estimate stability",
+        "Collapse is a state update after information extraction"
+      ]
+    }
+  ]
+}

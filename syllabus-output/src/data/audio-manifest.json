@@ -1,0 +1,1488 @@
+{
+  "tutorialTitle": "Quantum Computing Foundations for Qiskit, Q#, and PennyLane",
+  "voice": "en-US-AriaNeural",
+  "provider": "edge-tts",
+  "generatedAt": "2026-06-02T01:34:59.132071+00:00",
+  "totalLessons": 27,
+  "totalDuration": 2117,
+  "totalDurationFormatted": "35m 17s",
+  "tracks": [
+    {
+      "lessonId": "les-00-01",
+      "title": "Math Bridge for Quantum Intuition",
+      "src": "/audio/les-00-01.mp3"
+    },
+    {
+      "lessonId": "les-00-02",
+      "title": "Quantum Notation Without the Overwhelm",
+      "src": "/audio/les-00-02.mp3"
+    },
+    {
+      "lessonId": "les-00-03",
+      "title": "Environment Setup for Qiskit, Q#, and PennyLane",
+      "src": "/audio/les-00-03.mp3"
+    },
+    {
+      "lessonId": "les-01-01",
+      "title": "Why Quantum Computing Exists",
+      "src": "/audio/les-01-01.mp3"
+    },
+    {
+      "lessonId": "les-01-02",
+      "title": "Bit vs Qubit Intuition",
+      "src": "/audio/les-01-02.mp3"
+    },
+    {
+      "lessonId": "les-01-03",
+      "title": "Measurement as Information Extraction",
+      "src": "/audio/les-01-03.mp3"
+    },
+    {
+      "lessonId": "les-02-01",
+      "title": "Superposition You Can Reason About",
+      "src": "/audio/les-02-01.mp3"
+    },
+    {
+      "lessonId": "les-02-02",
+      "title": "Single- and Two-Qubit Gates",
+      "src": "/audio/les-02-02.mp3"
+    },
+    {
+      "lessonId": "les-02-03",
+      "title": "Circuit Thinking and Execution Model",
+      "src": "/audio/les-02-03.mp3"
+    },
+    {
+      "lessonId": "les-03-01",
+      "title": "Entanglement as Correlation Beyond Classical",
+      "src": "/audio/les-03-01.mp3"
+    },
+    {
+      "lessonId": "les-03-02",
+      "title": "Interference: Amplifying Right Answers",
+      "src": "/audio/les-03-02.mp3"
+    },
+    {
+      "lessonId": "les-03-03",
+      "title": "Mini Algorithm Walkthrough (Deutsch-Jozsa or Grover Intuition)",
+      "src": "/audio/les-03-03.mp3"
+    },
+    {
+      "lessonId": "les-04-01",
+      "title": "Where Noise Comes From",
+      "src": "/audio/les-04-01.mp3"
+    },
+    {
+      "lessonId": "les-04-02",
+      "title": "Sampling, Shots, and Statistical Confidence",
+      "src": "/audio/les-04-02.mp3"
+    },
+    {
+      "lessonId": "les-04-03",
+      "title": "Error Mitigation Intuition (No Heavy Formalism)",
+      "src": "/audio/les-04-03.mp3"
+    },
+    {
+      "lessonId": "les-05-01",
+      "title": "Why Variational Algorithms Matter",
+      "src": "/audio/les-05-01.mp3"
+    },
+    {
+      "lessonId": "les-05-02",
+      "title": "Parameterized Circuits and Cost Functions",
+      "src": "/audio/les-05-02.mp3"
+    },
+    {
+      "lessonId": "les-05-03",
+      "title": "Toy VQE/QAOA-Style Workflow",
+      "src": "/audio/les-05-03.mp3"
+    },
+    {
+      "lessonId": "les-06-01",
+      "title": "Qiskit Mental Model and Setup",
+      "src": "/audio/les-06-01.mp3"
+    },
+    {
+      "lessonId": "les-06-02",
+      "title": "From Concept to Qiskit Circuit",
+      "src": "/audio/les-06-02.mp3"
+    },
+    {
+      "lessonId": "les-06-03",
+      "title": "Qiskit Mini-Lab: Noisy vs Ideal",
+      "src": "/audio/les-06-03.mp3"
+    },
+    {
+      "lessonId": "les-07-01",
+      "title": "Q# Syntax and Program Structure",
+      "src": "/audio/les-07-01.mp3"
+    },
+    {
+      "lessonId": "les-07-02",
+      "title": "Functors and Reusable Quantum Logic",
+      "src": "/audio/les-07-02.mp3"
+    },
+    {
+      "lessonId": "les-07-03",
+      "title": "Q# Simulator Workflow and Diagnostics",
+      "src": "/audio/les-07-03.mp3"
+    },
+    {
+      "lessonId": "les-08-01",
+      "title": "PennyLane Core Objects and Device Model",
+      "src": "/audio/les-08-01.mp3"
+    },
+    {
+      "lessonId": "les-08-02",
+      "title": "Differentiable Circuits and Training Loop",
+      "src": "/audio/les-08-02.mp3"
+    },
+    {
+      "lessonId": "les-08-03",
+      "title": "Cross-Framework Capstone: Same Concept, Three Tools",
+      "src": "/audio/les-08-03.mp3"
+    }
+  ],
+  "lessons": [
+    {
+      "lessonId": "les-00-01",
+      "title": "Math Bridge for Quantum Intuition",
+      "audioFile": "/audio/les-00-01.mp3",
+      "subtitleFile": "/audio/les-00-01.vtt",
+      "duration": 97,
+      "sizeKB": 558,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 14
+        },
+        {
+          "type": "concept",
+          "startTime": 14,
+          "endTime": 29
+        },
+        {
+          "type": "concept",
+          "startTime": 29,
+          "endTime": 47
+        },
+        {
+          "type": "concept",
+          "startTime": 47,
+          "endTime": 56
+        },
+        {
+          "type": "exercises",
+          "startTime": 56,
+          "endTime": 77
+        },
+        {
+          "type": "summary",
+          "startTime": 77,
+          "endTime": 93
+        }
+      ]
+    },
+    {
+      "lessonId": "les-00-02",
+      "title": "Quantum Notation Without the Overwhelm",
+      "audioFile": "/audio/les-00-02.mp3",
+      "subtitleFile": "/audio/les-00-02.vtt",
+      "duration": 82,
+      "sizeKB": 511,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 12
+        },
+        {
+          "type": "concept",
+          "startTime": 12,
+          "endTime": 23
+        },
+        {
+          "type": "concept",
+          "startTime": 23,
+          "endTime": 36
+        },
+        {
+          "type": "concept",
+          "startTime": 36,
+          "endTime": 44
+        },
+        {
+          "type": "exercises",
+          "startTime": 44,
+          "endTime": 65
+        },
+        {
+          "type": "summary",
+          "startTime": 65,
+          "endTime": 77
+        }
+      ]
+    },
+    {
+      "lessonId": "les-00-03",
+      "title": "Environment Setup for Qiskit, Q#, and PennyLane",
+      "audioFile": "/audio/les-00-03.mp3",
+      "subtitleFile": "/audio/les-00-03.vtt",
+      "duration": 100,
+      "sizeKB": 559,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 4
+        },
+        {
+          "type": "concept",
+          "startTime": 4,
+          "endTime": 14
+        },
+        {
+          "type": "concept",
+          "startTime": 14,
+          "endTime": 25
+        },
+        {
+          "type": "concept",
+          "startTime": 25,
+          "endTime": 39
+        },
+        {
+          "type": "concept",
+          "startTime": 39,
+          "endTime": 47
+        },
+        {
+          "type": "exercises",
+          "startTime": 47,
+          "endTime": 51
+        },
+        {
+          "type": "summary",
+          "startTime": 51,
+          "endTime": 55
+        },
+        {
+          "type": "concept",
+          "startTime": 55,
+          "endTime": 59
+        },
+        {
+          "type": "concept",
+          "startTime": 59,
+          "endTime": 79
+        },
+        {
+          "type": "concept",
+          "startTime": 79,
+          "endTime": 94
+        }
+      ]
+    },
+    {
+      "lessonId": "les-01-01",
+      "title": "Why Quantum Computing Exists",
+      "audioFile": "/audio/les-01-01.mp3",
+      "subtitleFile": "/audio/les-01-01.vtt",
+      "duration": 84,
+      "sizeKB": 504,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 14
+        },
+        {
+          "type": "concept",
+          "startTime": 14,
+          "endTime": 26
+        },
+        {
+          "type": "concept",
+          "startTime": 26,
+          "endTime": 37
+        },
+        {
+          "type": "concept",
+          "startTime": 37,
+          "endTime": 45
+        },
+        {
+          "type": "exercises",
+          "startTime": 45,
+          "endTime": 66
+        },
+        {
+          "type": "summary",
+          "startTime": 66,
+          "endTime": 80
+        }
+      ]
+    },
+    {
+      "lessonId": "les-01-02",
+      "title": "Bit vs Qubit Intuition",
+      "audioFile": "/audio/les-01-02.mp3",
+      "subtitleFile": "/audio/les-01-02.vtt",
+      "duration": 82,
+      "sizeKB": 457,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 14
+        },
+        {
+          "type": "concept",
+          "startTime": 14,
+          "endTime": 27
+        },
+        {
+          "type": "concept",
+          "startTime": 27,
+          "endTime": 35
+        },
+        {
+          "type": "concept",
+          "startTime": 35,
+          "endTime": 44
+        },
+        {
+          "type": "exercises",
+          "startTime": 44,
+          "endTime": 62
+        },
+        {
+          "type": "summary",
+          "startTime": 62,
+          "endTime": 77
+        }
+      ]
+    },
+    {
+      "lessonId": "les-01-03",
+      "title": "Measurement as Information Extraction",
+      "audioFile": "/audio/les-01-03.mp3",
+      "subtitleFile": "/audio/les-01-03.vtt",
+      "duration": 77,
+      "sizeKB": 475,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 11
+        },
+        {
+          "type": "concept",
+          "startTime": 11,
+          "endTime": 21
+        },
+        {
+          "type": "concept",
+          "startTime": 21,
+          "endTime": 31
+        },
+        {
+          "type": "concept",
+          "startTime": 31,
+          "endTime": 37
+        },
+        {
+          "type": "exercises",
+          "startTime": 37,
+          "endTime": 41
+        },
+        {
+          "type": "summary",
+          "startTime": 41,
+          "endTime": 60
+        },
+        {
+          "type": "concept",
+          "startTime": 60,
+          "endTime": 73
+        }
+      ]
+    },
+    {
+      "lessonId": "les-02-01",
+      "title": "Superposition You Can Reason About",
+      "audioFile": "/audio/les-02-01.mp3",
+      "subtitleFile": "/audio/les-02-01.vtt",
+      "duration": 82,
+      "sizeKB": 495,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 13
+        },
+        {
+          "type": "concept",
+          "startTime": 13,
+          "endTime": 27
+        },
+        {
+          "type": "concept",
+          "startTime": 27,
+          "endTime": 37
+        },
+        {
+          "type": "concept",
+          "startTime": 37,
+          "endTime": 43
+        },
+        {
+          "type": "exercises",
+          "startTime": 43,
+          "endTime": 48
+        },
+        {
+          "type": "summary",
+          "startTime": 48,
+          "endTime": 66
+        },
+        {
+          "type": "concept",
+          "startTime": 66,
+          "endTime": 78
+        }
+      ]
+    },
+    {
+      "lessonId": "les-02-02",
+      "title": "Single- and Two-Qubit Gates",
+      "audioFile": "/audio/les-02-02.mp3",
+      "subtitleFile": "/audio/les-02-02.vtt",
+      "duration": 75,
+      "sizeKB": 439,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 13
+        },
+        {
+          "type": "concept",
+          "startTime": 13,
+          "endTime": 22
+        },
+        {
+          "type": "concept",
+          "startTime": 22,
+          "endTime": 31
+        },
+        {
+          "type": "concept",
+          "startTime": 31,
+          "endTime": 37
+        },
+        {
+          "type": "exercises",
+          "startTime": 37,
+          "endTime": 41
+        },
+        {
+          "type": "summary",
+          "startTime": 41,
+          "endTime": 58
+        },
+        {
+          "type": "concept",
+          "startTime": 58,
+          "endTime": 71
+        }
+      ]
+    },
+    {
+      "lessonId": "les-02-03",
+      "title": "Circuit Thinking and Execution Model",
+      "audioFile": "/audio/les-02-03.mp3",
+      "subtitleFile": "/audio/les-02-03.vtt",
+      "duration": 76,
+      "sizeKB": 437,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 11
+        },
+        {
+          "type": "concept",
+          "startTime": 11,
+          "endTime": 22
+        },
+        {
+          "type": "concept",
+          "startTime": 22,
+          "endTime": 31
+        },
+        {
+          "type": "concept",
+          "startTime": 31,
+          "endTime": 37
+        },
+        {
+          "type": "exercises",
+          "startTime": 37,
+          "endTime": 41
+        },
+        {
+          "type": "summary",
+          "startTime": 41,
+          "endTime": 58
+        },
+        {
+          "type": "concept",
+          "startTime": 58,
+          "endTime": 71
+        }
+      ]
+    },
+    {
+      "lessonId": "les-03-01",
+      "title": "Entanglement as Correlation Beyond Classical",
+      "audioFile": "/audio/les-03-01.mp3",
+      "subtitleFile": "/audio/les-03-01.vtt",
+      "duration": 80,
+      "sizeKB": 473,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 11
+        },
+        {
+          "type": "concept",
+          "startTime": 11,
+          "endTime": 23
+        },
+        {
+          "type": "concept",
+          "startTime": 23,
+          "endTime": 35
+        },
+        {
+          "type": "concept",
+          "startTime": 35,
+          "endTime": 40
+        },
+        {
+          "type": "exercises",
+          "startTime": 40,
+          "endTime": 44
+        },
+        {
+          "type": "summary",
+          "startTime": 44,
+          "endTime": 62
+        },
+        {
+          "type": "concept",
+          "startTime": 62,
+          "endTime": 74
+        }
+      ]
+    },
+    {
+      "lessonId": "les-03-02",
+      "title": "Interference: Amplifying Right Answers",
+      "audioFile": "/audio/les-03-02.mp3",
+      "subtitleFile": "/audio/les-03-02.vtt",
+      "duration": 78,
+      "sizeKB": 439,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 11
+        },
+        {
+          "type": "concept",
+          "startTime": 11,
+          "endTime": 22
+        },
+        {
+          "type": "concept",
+          "startTime": 22,
+          "endTime": 31
+        },
+        {
+          "type": "concept",
+          "startTime": 31,
+          "endTime": 39
+        },
+        {
+          "type": "exercises",
+          "startTime": 39,
+          "endTime": 44
+        },
+        {
+          "type": "summary",
+          "startTime": 44,
+          "endTime": 61
+        },
+        {
+          "type": "concept",
+          "startTime": 61,
+          "endTime": 74
+        }
+      ]
+    },
+    {
+      "lessonId": "les-03-03",
+      "title": "Mini Algorithm Walkthrough (Deutsch-Jozsa or Grover Intuition)",
+      "audioFile": "/audio/les-03-03.mp3",
+      "subtitleFile": "/audio/les-03-03.vtt",
+      "duration": 72,
+      "sizeKB": 409,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 4
+        },
+        {
+          "type": "concept",
+          "startTime": 4,
+          "endTime": 10
+        },
+        {
+          "type": "concept",
+          "startTime": 10,
+          "endTime": 18
+        },
+        {
+          "type": "concept",
+          "startTime": 18,
+          "endTime": 27
+        },
+        {
+          "type": "concept",
+          "startTime": 27,
+          "endTime": 32
+        },
+        {
+          "type": "exercises",
+          "startTime": 32,
+          "endTime": 36
+        },
+        {
+          "type": "summary",
+          "startTime": 36,
+          "endTime": 53
+        },
+        {
+          "type": "concept",
+          "startTime": 53,
+          "endTime": 66
+        }
+      ]
+    },
+    {
+      "lessonId": "les-04-01",
+      "title": "Where Noise Comes From",
+      "audioFile": "/audio/les-04-01.mp3",
+      "subtitleFile": "/audio/les-04-01.vtt",
+      "duration": 73,
+      "sizeKB": 407,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 12
+        },
+        {
+          "type": "concept",
+          "startTime": 12,
+          "endTime": 20
+        },
+        {
+          "type": "concept",
+          "startTime": 20,
+          "endTime": 30
+        },
+        {
+          "type": "concept",
+          "startTime": 30,
+          "endTime": 38
+        },
+        {
+          "type": "exercises",
+          "startTime": 38,
+          "endTime": 55
+        },
+        {
+          "type": "summary",
+          "startTime": 55,
+          "endTime": 69
+        }
+      ]
+    },
+    {
+      "lessonId": "les-04-02",
+      "title": "Sampling, Shots, and Statistical Confidence",
+      "audioFile": "/audio/les-04-02.mp3",
+      "subtitleFile": "/audio/les-04-02.vtt",
+      "duration": 72,
+      "sizeKB": 437,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 10
+        },
+        {
+          "type": "concept",
+          "startTime": 10,
+          "endTime": 20
+        },
+        {
+          "type": "concept",
+          "startTime": 20,
+          "endTime": 28
+        },
+        {
+          "type": "concept",
+          "startTime": 28,
+          "endTime": 34
+        },
+        {
+          "type": "exercises",
+          "startTime": 34,
+          "endTime": 38
+        },
+        {
+          "type": "summary",
+          "startTime": 38,
+          "endTime": 56
+        },
+        {
+          "type": "concept",
+          "startTime": 56,
+          "endTime": 67
+        }
+      ]
+    },
+    {
+      "lessonId": "les-04-03",
+      "title": "Error Mitigation Intuition (No Heavy Formalism)",
+      "audioFile": "/audio/les-04-03.mp3",
+      "subtitleFile": "/audio/les-04-03.vtt",
+      "duration": 80,
+      "sizeKB": 462,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 4
+        },
+        {
+          "type": "concept",
+          "startTime": 4,
+          "endTime": 13
+        },
+        {
+          "type": "concept",
+          "startTime": 13,
+          "endTime": 21
+        },
+        {
+          "type": "concept",
+          "startTime": 21,
+          "endTime": 30
+        },
+        {
+          "type": "concept",
+          "startTime": 30,
+          "endTime": 36
+        },
+        {
+          "type": "exercises",
+          "startTime": 36,
+          "endTime": 40
+        },
+        {
+          "type": "summary",
+          "startTime": 40,
+          "endTime": 59
+        },
+        {
+          "type": "concept",
+          "startTime": 59,
+          "endTime": 73
+        }
+      ]
+    },
+    {
+      "lessonId": "les-05-01",
+      "title": "Why Variational Algorithms Matter",
+      "audioFile": "/audio/les-05-01.mp3",
+      "subtitleFile": "/audio/les-05-01.vtt",
+      "duration": 73,
+      "sizeKB": 437,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 11
+        },
+        {
+          "type": "concept",
+          "startTime": 11,
+          "endTime": 20
+        },
+        {
+          "type": "concept",
+          "startTime": 20,
+          "endTime": 32
+        },
+        {
+          "type": "concept",
+          "startTime": 32,
+          "endTime": 37
+        },
+        {
+          "type": "exercises",
+          "startTime": 37,
+          "endTime": 54
+        },
+        {
+          "type": "summary",
+          "startTime": 54,
+          "endTime": 68
+        }
+      ]
+    },
+    {
+      "lessonId": "les-05-02",
+      "title": "Parameterized Circuits and Cost Functions",
+      "audioFile": "/audio/les-05-02.mp3",
+      "subtitleFile": "/audio/les-05-02.vtt",
+      "duration": 78,
+      "sizeKB": 451,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 12
+        },
+        {
+          "type": "concept",
+          "startTime": 12,
+          "endTime": 24
+        },
+        {
+          "type": "concept",
+          "startTime": 24,
+          "endTime": 32
+        },
+        {
+          "type": "concept",
+          "startTime": 32,
+          "endTime": 38
+        },
+        {
+          "type": "exercises",
+          "startTime": 38,
+          "endTime": 42
+        },
+        {
+          "type": "summary",
+          "startTime": 42,
+          "endTime": 60
+        },
+        {
+          "type": "concept",
+          "startTime": 60,
+          "endTime": 73
+        }
+      ]
+    },
+    {
+      "lessonId": "les-05-03",
+      "title": "Toy VQE/QAOA-Style Workflow",
+      "audioFile": "/audio/les-05-03.mp3",
+      "subtitleFile": "/audio/les-05-03.vtt",
+      "duration": 82,
+      "sizeKB": 470,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 4
+        },
+        {
+          "type": "concept",
+          "startTime": 4,
+          "endTime": 13
+        },
+        {
+          "type": "concept",
+          "startTime": 13,
+          "endTime": 24
+        },
+        {
+          "type": "concept",
+          "startTime": 24,
+          "endTime": 35
+        },
+        {
+          "type": "concept",
+          "startTime": 35,
+          "endTime": 40
+        },
+        {
+          "type": "exercises",
+          "startTime": 40,
+          "endTime": 44
+        },
+        {
+          "type": "summary",
+          "startTime": 44,
+          "endTime": 62
+        },
+        {
+          "type": "concept",
+          "startTime": 62,
+          "endTime": 75
+        }
+      ]
+    },
+    {
+      "lessonId": "les-06-01",
+      "title": "Qiskit Mental Model and Setup",
+      "audioFile": "/audio/les-06-01.mp3",
+      "subtitleFile": "/audio/les-06-01.vtt",
+      "duration": 77,
+      "sizeKB": 423,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 14
+        },
+        {
+          "type": "concept",
+          "startTime": 14,
+          "endTime": 24
+        },
+        {
+          "type": "concept",
+          "startTime": 24,
+          "endTime": 33
+        },
+        {
+          "type": "concept",
+          "startTime": 33,
+          "endTime": 38
+        },
+        {
+          "type": "exercises",
+          "startTime": 38,
+          "endTime": 42
+        },
+        {
+          "type": "summary",
+          "startTime": 42,
+          "endTime": 59
+        },
+        {
+          "type": "concept",
+          "startTime": 59,
+          "endTime": 72
+        }
+      ]
+    },
+    {
+      "lessonId": "les-06-02",
+      "title": "From Concept to Qiskit Circuit",
+      "audioFile": "/audio/les-06-02.mp3",
+      "subtitleFile": "/audio/les-06-02.vtt",
+      "duration": 72,
+      "sizeKB": 416,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 10
+        },
+        {
+          "type": "concept",
+          "startTime": 10,
+          "endTime": 18
+        },
+        {
+          "type": "concept",
+          "startTime": 18,
+          "endTime": 27
+        },
+        {
+          "type": "concept",
+          "startTime": 27,
+          "endTime": 32
+        },
+        {
+          "type": "exercises",
+          "startTime": 32,
+          "endTime": 36
+        },
+        {
+          "type": "summary",
+          "startTime": 36,
+          "endTime": 53
+        },
+        {
+          "type": "concept",
+          "startTime": 53,
+          "endTime": 67
+        }
+      ]
+    },
+    {
+      "lessonId": "les-06-03",
+      "title": "Qiskit Mini-Lab: Noisy vs Ideal",
+      "audioFile": "/audio/les-06-03.mp3",
+      "subtitleFile": "/audio/les-06-03.vtt",
+      "duration": 73,
+      "sizeKB": 433,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 9
+        },
+        {
+          "type": "concept",
+          "startTime": 9,
+          "endTime": 17
+        },
+        {
+          "type": "concept",
+          "startTime": 17,
+          "endTime": 25
+        },
+        {
+          "type": "concept",
+          "startTime": 25,
+          "endTime": 31
+        },
+        {
+          "type": "exercises",
+          "startTime": 31,
+          "endTime": 35
+        },
+        {
+          "type": "summary",
+          "startTime": 35,
+          "endTime": 53
+        },
+        {
+          "type": "concept",
+          "startTime": 53,
+          "endTime": 67
+        }
+      ]
+    },
+    {
+      "lessonId": "les-07-01",
+      "title": "Q# Syntax and Program Structure",
+      "audioFile": "/audio/les-07-01.mp3",
+      "subtitleFile": "/audio/les-07-01.vtt",
+      "duration": 73,
+      "sizeKB": 442,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 12
+        },
+        {
+          "type": "concept",
+          "startTime": 12,
+          "endTime": 20
+        },
+        {
+          "type": "concept",
+          "startTime": 20,
+          "endTime": 27
+        },
+        {
+          "type": "concept",
+          "startTime": 27,
+          "endTime": 33
+        },
+        {
+          "type": "exercises",
+          "startTime": 33,
+          "endTime": 37
+        },
+        {
+          "type": "summary",
+          "startTime": 37,
+          "endTime": 55
+        },
+        {
+          "type": "concept",
+          "startTime": 55,
+          "endTime": 67
+        }
+      ]
+    },
+    {
+      "lessonId": "les-07-02",
+      "title": "Functors and Reusable Quantum Logic",
+      "audioFile": "/audio/les-07-02.mp3",
+      "subtitleFile": "/audio/les-07-02.vtt",
+      "duration": 70,
+      "sizeKB": 408,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 11
+        },
+        {
+          "type": "concept",
+          "startTime": 11,
+          "endTime": 18
+        },
+        {
+          "type": "concept",
+          "startTime": 18,
+          "endTime": 26
+        },
+        {
+          "type": "concept",
+          "startTime": 26,
+          "endTime": 32
+        },
+        {
+          "type": "exercises",
+          "startTime": 32,
+          "endTime": 36
+        },
+        {
+          "type": "summary",
+          "startTime": 36,
+          "endTime": 52
+        },
+        {
+          "type": "concept",
+          "startTime": 52,
+          "endTime": 64
+        }
+      ]
+    },
+    {
+      "lessonId": "les-07-03",
+      "title": "Q# Simulator Workflow and Diagnostics",
+      "audioFile": "/audio/les-07-03.mp3",
+      "subtitleFile": "/audio/les-07-03.vtt",
+      "duration": 69,
+      "sizeKB": 435,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 10
+        },
+        {
+          "type": "concept",
+          "startTime": 10,
+          "endTime": 18
+        },
+        {
+          "type": "concept",
+          "startTime": 18,
+          "endTime": 27
+        },
+        {
+          "type": "concept",
+          "startTime": 27,
+          "endTime": 33
+        },
+        {
+          "type": "exercises",
+          "startTime": 33,
+          "endTime": 37
+        },
+        {
+          "type": "summary",
+          "startTime": 37,
+          "endTime": 51
+        },
+        {
+          "type": "concept",
+          "startTime": 51,
+          "endTime": 63
+        }
+      ]
+    },
+    {
+      "lessonId": "les-08-01",
+      "title": "PennyLane Core Objects and Device Model",
+      "audioFile": "/audio/les-08-01.mp3",
+      "subtitleFile": "/audio/les-08-01.vtt",
+      "duration": 74,
+      "sizeKB": 449,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 4
+        },
+        {
+          "type": "concept",
+          "startTime": 4,
+          "endTime": 12
+        },
+        {
+          "type": "concept",
+          "startTime": 12,
+          "endTime": 22
+        },
+        {
+          "type": "concept",
+          "startTime": 22,
+          "endTime": 30
+        },
+        {
+          "type": "concept",
+          "startTime": 30,
+          "endTime": 36
+        },
+        {
+          "type": "exercises",
+          "startTime": 36,
+          "endTime": 40
+        },
+        {
+          "type": "summary",
+          "startTime": 40,
+          "endTime": 56
+        },
+        {
+          "type": "concept",
+          "startTime": 56,
+          "endTime": 69
+        }
+      ]
+    },
+    {
+      "lessonId": "les-08-02",
+      "title": "Differentiable Circuits and Training Loop",
+      "audioFile": "/audio/les-08-02.mp3",
+      "subtitleFile": "/audio/les-08-02.vtt",
+      "duration": 75,
+      "sizeKB": 429,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 3
+        },
+        {
+          "type": "concept",
+          "startTime": 3,
+          "endTime": 10
+        },
+        {
+          "type": "concept",
+          "startTime": 10,
+          "endTime": 19
+        },
+        {
+          "type": "concept",
+          "startTime": 19,
+          "endTime": 27
+        },
+        {
+          "type": "concept",
+          "startTime": 27,
+          "endTime": 35
+        },
+        {
+          "type": "exercises",
+          "startTime": 35,
+          "endTime": 39
+        },
+        {
+          "type": "summary",
+          "startTime": 39,
+          "endTime": 57
+        },
+        {
+          "type": "concept",
+          "startTime": 57,
+          "endTime": 70
+        }
+      ]
+    },
+    {
+      "lessonId": "les-08-03",
+      "title": "Cross-Framework Capstone: Same Concept, Three Tools",
+      "audioFile": "/audio/les-08-03.mp3",
+      "subtitleFile": "/audio/les-08-03.vtt",
+      "duration": 91,
+      "sizeKB": 516,
+      "sections": [
+        {
+          "type": "intro",
+          "startTime": 0,
+          "endTime": 4
+        },
+        {
+          "type": "concept",
+          "startTime": 4,
+          "endTime": 12
+        },
+        {
+          "type": "concept",
+          "startTime": 12,
+          "endTime": 20
+        },
+        {
+          "type": "concept",
+          "startTime": 20,
+          "endTime": 28
+        },
+        {
+          "type": "concept",
+          "startTime": 28,
+          "endTime": 36
+        },
+        {
+          "type": "exercises",
+          "startTime": 36,
+          "endTime": 40
+        },
+        {
+          "type": "summary",
+          "startTime": 40,
+          "endTime": 44
+        },
+        {
+          "type": "concept",
+          "startTime": 44,
+          "endTime": 48
+        },
+        {
+          "type": "concept",
+          "startTime": 48,
+          "endTime": 68
+        },
+        {
+          "type": "concept",
+          "startTime": 68,
+          "endTime": 85
+        }
+      ]
+    }
+  ]
+}

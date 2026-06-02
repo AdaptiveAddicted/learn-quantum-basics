@@ -1,0 +1,64 @@
+1
+00:00:00,100 --> 00:00:03,237
+Functors and Reusable Quantum Logic.
+
+2
+00:00:03,187 --> 00:00:09,275
+Functors are one of the most valuable Q-sharp features because they improve reuse and correctness.
+
+3
+00:00:09,275 --> 00:00:11,750
+Adjoint is a rewind button.
+
+4
+00:00:11,750 --> 00:00:16,012
+Controlled is an if-switch that conditionally applies your operation.
+
+5
+00:00:16,012 --> 00:00:18,125
+Core Explanation.
+
+6
+00:00:18,125 --> 00:00:26,237
+Show operation declarations with is Adj + Ctl and how automatic generation avoids hand-coded inverses.
+
+7
+00:00:26,237 --> 00:00:31,762
+Functor-aware design reduces duplication and makes circuits easier to reason about.
+
+8
+00:00:31,762 --> 00:00:35,687
+Here's a code example: Adjoint and Controlled Example.
+
+9
+00:00:35,687 --> 00:00:37,612
+Let's practice.
+
+10
+00:00:37,612 --> 00:00:42,150
+Step 1: Quick check: Explain Adjoint in one sentence.
+
+11
+00:00:42,150 --> 00:00:48,237
+Step 2: Guided practice: Refactor a basic operation to include functor support.
+
+12
+00:00:48,237 --> 00:00:54,175
+Step 3: Variation: Add a control qubit and describe when operation fires.
+
+13
+00:00:54,175 --> 00:00:56,975
+Let's recap the key takeaways.
+
+14
+00:00:56,975 --> 00:01:01,737
+1. Functors provide reusable transformation patterns 2.
+
+15
+00:01:01,737 --> 00:01:05,300
+Adjoint supports clean inverse workflows 3.
+
+16
+00:01:05,300 --> 00:01:09,650
+Controlled logic maps directly to conditional quantum behavior
+

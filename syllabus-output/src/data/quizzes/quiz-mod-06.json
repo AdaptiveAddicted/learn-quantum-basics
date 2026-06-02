@@ -1,0 +1,93 @@
+{
+  "moduleId": "mod-06",
+  "quizTitle": "Check: Framework Bridge I - Qiskit",
+  "questions": [
+    {
+      "id": "q-06-01",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "question": "In Qiskit, which object is most directly used to define gates and measurements?",
+      "options": [
+        { "id": "a", "text": "QuantumCircuit", "correct": true, "feedback": "Correct. QuantumCircuit is the core circuit-construction object." },
+        { "id": "b", "text": "Optimizer", "correct": false, "feedback": "Optimizers are used in variational workflows, not baseline circuit declaration." },
+        { "id": "c", "text": "QNode", "correct": false, "feedback": "QNode belongs to PennyLane." },
+        { "id": "d", "text": "Operation functor", "correct": false, "feedback": "Functor language is typically discussed in Q#." }
+      ],
+      "answerKey": "a",
+      "explanation": "This checks practical API recognition for Qiskit.",
+      "relatedLesson": "les-06-01"
+    },
+    {
+      "id": "q-06-02",
+      "type": "true-false",
+      "difficulty": "easy",
+      "question": "True or false: In Qiskit, you typically add measurements before retrieving counts from a backend result.",
+      "answer": true,
+      "answerKey": true,
+      "feedbackCorrect": "Correct. Without measurement, you will not get classical bitstring counts in the usual path.",
+      "feedbackIncorrect": "Counts are classical measurement outcomes, so measurement operations are normally required.",
+      "explanation": "Practical workflow check for beginners.",
+      "relatedLesson": "les-06-02"
+    },
+    {
+      "id": "q-06-03",
+      "type": "code-completion",
+      "difficulty": "medium",
+      "question": "Complete this Qiskit snippet to run and retrieve counts.",
+      "codeTemplate": "from qiskit_aer import AerSimulator\nbackend = AerSimulator()\njob = backend.___1___(qc, shots=1024)\nresult = job.result()\ncounts = result.___2___()",
+      "blanks": [
+        { "id": "___1___", "answer": "run", "hint": "Backend method to execute a circuit" },
+        { "id": "___2___", "answer": "get_counts", "hint": "Result accessor for bitstring frequencies" }
+      ],
+      "answerKey": { "___1___": "run", "___2___": "get_counts" },
+      "explanation": "Execution and result extraction are must-know Qiskit basics.",
+      "relatedLesson": "les-06-01"
+    },
+    {
+      "id": "q-06-04",
+      "type": "ordering",
+      "difficulty": "medium",
+      "question": "Order a practical Qiskit mini-lab flow for ideal vs noisy comparison.",
+      "items": [
+        { "id": "s1", "text": "Build circuit once", "correctPosition": 1 },
+        { "id": "s2", "text": "Run on ideal simulator", "correctPosition": 2 },
+        { "id": "s3", "text": "Run on noisy simulation/backend", "correctPosition": 3 },
+        { "id": "s4", "text": "Compare distributions and summarize differences", "correctPosition": 4 }
+      ],
+      "answerKey": ["s1", "s2", "s3", "s4"],
+      "explanation": "This mirrors real beginner lab practice in Qiskit.",
+      "relatedLesson": "les-06-03"
+    },
+    {
+      "id": "q-06-05",
+      "type": "scenario",
+      "difficulty": "medium",
+      "question": "You get a transpilation warning and slightly different gate layout than expected. What is the best interpretation?",
+      "options": [
+        { "id": "a", "text": "The circuit meaning is always broken", "correct": false, "feedback": "Layout changes can preserve functional behavior." },
+        { "id": "b", "text": "Transpilation can rewrite circuits for backend constraints while preserving intent", "correct": true, "feedback": "Correct. Verify outputs rather than assuming failure." },
+        { "id": "c", "text": "Qiskit no longer supports your circuit", "correct": false, "feedback": "Not necessarily true." },
+        { "id": "d", "text": "Only hardware runs need transpilation", "correct": false, "feedback": "Transpilation can apply in several execution paths." }
+      ],
+      "answerKey": "b",
+      "explanation": "This builds realistic trust in compilation flow.",
+      "relatedLesson": "les-06-01"
+    },
+    {
+      "id": "q-06-06",
+      "type": "coding-challenge",
+      "difficulty": "hard",
+      "question": "Write a function in Qiskit that runs one circuit on two backends (ideal and noisy if provided) and returns both counts for side-by-side comparison.",
+      "starterCode": "def compare_backends(qc, ideal_backend, noisy_backend=None, shots=1024):\n    # return {\"ideal\": counts1, \"noisy\": counts2_or_none}\n    pass",
+      "solutionCode": "def compare_backends(qc, ideal_backend, noisy_backend=None, shots=1024):\n    ideal_counts = ideal_backend.run(qc, shots=shots).result().get_counts()\n    noisy_counts = None\n    if noisy_backend is not None:\n      noisy_counts = noisy_backend.run(qc, shots=shots).result().get_counts()\n    return {\"ideal\": ideal_counts, \"noisy\": noisy_counts}",
+      "hints": [
+        "Hint 1: Use backend.run(qc, shots=shots).",
+        "Hint 2: Extract counts from each result.",
+        "Hint 3: Return a dictionary keyed by backend label."
+      ],
+      "answerKey": "See solutionCode",
+      "explanation": "Practical comparison tooling strengthens framework fluency and analysis habits.",
+      "relatedLesson": "les-06-03"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "moduleId": "mod-08",
+  "quizTitle": "Check: Framework Bridge III - PennyLane and Cross-Framework Practice",
+  "questions": [
+    {
+      "id": "q-08-01",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "question": "In PennyLane, what is a QNode?",
+      "options": [
+        { "id": "a", "text": "A wrapper that binds a quantum function to a device/interface", "correct": true, "feedback": "Correct. QNodes connect circuit definitions to execution backends." },
+        { "id": "b", "text": "A Q# operation type", "correct": false, "feedback": "Q# has operations, not QNodes." },
+        { "id": "c", "text": "A Qiskit transpiler pass", "correct": false, "feedback": "Different framework concept." },
+        { "id": "d", "text": "A classical-only optimizer", "correct": false, "feedback": "A QNode is specifically about quantum execution integration." }
+      ],
+      "answerKey": "a",
+      "explanation": "Core object understanding is required before hybrid training.",
+      "relatedLesson": "les-08-01"
+    },
+    {
+      "id": "q-08-02",
+      "type": "true-false",
+      "difficulty": "easy",
+      "question": "True or false: PennyLane can support differentiable quantum circuits that integrate with classical optimization loops.",
+      "answer": true,
+      "answerKey": true,
+      "feedbackCorrect": "Correct. Differentiable workflows are a key PennyLane strength.",
+      "feedbackIncorrect": "Differentiation support is central to PennyLane's hybrid model.",
+      "explanation": "This is the conceptual bridge to training-loop lessons.",
+      "relatedLesson": "les-08-02"
+    },
+    {
+      "id": "q-08-03",
+      "type": "code-completion",
+      "difficulty": "medium",
+      "question": "Complete this PennyLane QNode setup.",
+      "codeTemplate": "import pennylane as qml\n\ndev = qml.device('default.qubit', wires=1)\n\n@qml.___1___(dev)\ndef circuit(theta):\n    qml.RY(theta, wires=0)\n    return qml.___2___(qml.PauliZ(0))",
+      "blanks": [
+        { "id": "___1___", "answer": "qnode", "hint": "Decorator that binds function to device" },
+        { "id": "___2___", "answer": "expval", "hint": "Return expectation value" }
+      ],
+      "answerKey": { "___1___": "qnode", "___2___": "expval" },
+      "explanation": "Practical syntax fluency for first PennyLane programs.",
+      "relatedLesson": "les-08-01"
+    },
+    {
+      "id": "q-08-04",
+      "type": "ordering",
+      "difficulty": "medium",
+      "question": "Order a cross-framework capstone workflow (same Bell concept in Qiskit, Q#, PennyLane).",
+      "items": [
+        { "id": "s1", "text": "Define shared conceptual target (Bell state + measurement)", "correctPosition": 1 },
+        { "id": "s2", "text": "Implement each framework-specific circuit/program", "correctPosition": 2 },
+        { "id": "s3", "text": "Run each implementation and collect comparable outputs", "correctPosition": 3 },
+        { "id": "s4", "text": "Compare APIs, results, and practical trade-offs", "correctPosition": 4 }
+      ],
+      "answerKey": ["s1", "s2", "s3", "s4"],
+      "explanation": "This reflects the module's transfer-learning goal.",
+      "relatedLesson": "les-08-03"
+    },
+    {
+      "id": "q-08-05",
+      "type": "scenario",
+      "difficulty": "medium",
+      "question": "You need gradient-based hybrid optimization quickly for a prototype. Which framework is most directly aligned?",
+      "options": [
+        { "id": "a", "text": "PennyLane", "correct": true, "feedback": "Correct. PennyLane emphasizes differentiable hybrid workflows." },
+        { "id": "b", "text": "Q# only, no classical loop", "correct": false, "feedback": "Q# is powerful but this option ignores the stated gradient-focused requirement." },
+        { "id": "c", "text": "Any framework without considering tooling fit", "correct": false, "feedback": "Framework selection should match workload and ecosystem needs." },
+        { "id": "d", "text": "None, hybrid optimization is impossible", "correct": false, "feedback": "Hybrid methods are a common practical strategy." }
+      ],
+      "answerKey": "a",
+      "explanation": "Framework choice should be requirement-driven, not trend-driven.",
+      "relatedLesson": "les-08-02"
+    },
+    {
+      "id": "q-08-06",
+      "type": "multiple-choice",
+      "difficulty": "hard",
+      "question": "Which statement best captures framework transfer skill?",
+      "options": [
+        { "id": "a", "text": "Concepts change completely across frameworks", "correct": false, "feedback": "Core concepts remain the same, syntax changes." },
+        { "id": "b", "text": "If you understand circuits and measurement deeply, you can map the same idea across APIs", "correct": true, "feedback": "Correct. This is the core bridge-learning objective." },
+        { "id": "c", "text": "Only one framework can represent entanglement", "correct": false, "feedback": "All three can represent core patterns." },
+        { "id": "d", "text": "Cross-framework comparison is never useful", "correct": false, "feedback": "Comparison improves tool selection and understanding." }
+      ],
+      "answerKey": "b",
+      "explanation": "This item checks synthesis of conceptual and practical transfer.",
+      "relatedLesson": "les-08-03"
+    },
+    {
+      "id": "q-08-07",
+      "type": "coding-challenge",
+      "difficulty": "hard",
+      "question": "Write a PennyLane function that returns the expectation value of Z after applying an RY rotation with input theta.",
+      "starterCode": "import pennylane as qml\n\ndef make_expval_fn():\n    dev = qml.device('default.qubit', wires=1)\n    # return callable f(theta) -> expval\n    pass",
+      "solutionCode": "import pennylane as qml\n\ndef make_expval_fn():\n    dev = qml.device('default.qubit', wires=1)\n\n    @qml.qnode(dev)\n    def f(theta):\n        qml.RY(theta, wires=0)\n        return qml.expval(qml.PauliZ(0))\n\n    return f",
+      "hints": [
+        "Hint 1: Create a device with one wire.",
+        "Hint 2: Decorate an inner function with @qml.qnode(dev).",
+        "Hint 3: Use qml.RY and return qml.expval(qml.PauliZ(0))."
+      ],
+      "answerKey": "See solutionCode",
+      "explanation": "This challenge confirms practical PennyLane readiness and ties to differentiable circuit intuition.",
+      "relatedLesson": "les-08-01"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+1
+00:00:00,100 --> 00:00:03,075
+Math Bridge for Quantum Intuition.
+
+2
+00:00:03,025 --> 00:00:07,800
+Quantum computing looks advanced, but the math start point is familiar.
+
+3
+00:00:07,800 --> 00:00:13,412
+If you can read vectors and multiply matrices, you already have the foundation.
+
+4
+00:00:13,412 --> 00:00:17,737
+Think of a state vector like a recipe card with weighted ingredients.
+
+5
+00:00:17,737 --> 00:00:25,225
+The weights are amplitudes, and when measured, squared magnitudes tell you the chance each ingredient appears in the final dish.
+
+6
+00:00:25,225 --> 00:00:27,337
+Core Explanation.
+
+7
+00:00:27,337 --> 00:00:31,750
+We review column vectors, inner products, and normalization.
+
+8
+00:00:31,750 --> 00:00:36,850
+Then we map a 2D normalized complex vector to a one-qubit state.
+
+9
+00:00:36,850 --> 00:00:44,200
+Emphasize that amplitudes can be negative or complex, but probabilities are always non-negative and sum to 1.
+
+10
+00:00:44,200 --> 00:00:52,837
+Learners compute normalization for three candidate vectors, identify which are valid states, and explain why invalid ones fail.
+
+11
+00:00:52,837 --> 00:00:54,762
+Let's practice.
+
+12
+00:00:54,762 --> 00:01:01,712
+Step 1: Quick check: Which of three vectors has total probability 1 after squaring magnitudes?
+
+13
+00:01:01,712 --> 00:01:08,900
+Step 2: Guided practice: Normalize vector [2, 2i] and write resulting amplitudes.
+
+14
+00:01:08,900 --> 00:01:17,537
+Step 3: Variation: Create your own two-element complex vector, normalize it, and verify probability sum equals 1.
+
+15
+00:01:17,537 --> 00:01:20,337
+Let's recap the key takeaways.
+
+16
+00:01:20,337 --> 00:01:25,350
+1. Normalization is the gatekeeper for valid quantum states 2.
+
+17
+00:01:25,350 --> 00:01:29,875
+Amplitudes are not probabilities, squared magnitudes are 3.
+
+18
+00:01:29,875 --> 00:01:35,275
+Complex numbers appear in amplitudes even when measurements are real probabilities
+

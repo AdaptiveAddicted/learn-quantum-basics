@@ -1,0 +1,72 @@
+1
+00:00:00,100 --> 00:00:03,512
+Interference: Amplifying Right Answers.
+
+2
+00:00:03,462 --> 00:00:08,300
+Interference is the mechanism that makes many quantum algorithms useful.
+
+3
+00:00:08,300 --> 00:00:11,162
+It is where phase becomes practical.
+
+4
+00:00:11,162 --> 00:00:15,775
+Two waves can add into a bigger crest or cancel into calm water.
+
+5
+00:00:15,775 --> 00:00:19,925
+Quantum circuits use phase to decide which case happens.
+
+6
+00:00:19,925 --> 00:00:22,037
+Core Explanation.
+
+7
+00:00:22,037 --> 00:00:29,425
+Introduce relative phase and show how phase gates alter later measurement statistics when combined with Hadamard layers.
+
+8
+00:00:29,425 --> 00:00:33,825
+Learners often ignore phase because it is not measured directly.
+
+9
+00:00:33,825 --> 00:00:37,287
+But phase changes what becomes measurable later.
+
+10
+00:00:37,287 --> 00:00:41,475
+Here's a code example: Phase Shift and Output Change.
+
+11
+00:00:41,475 --> 00:00:43,400
+Let's practice.
+
+12
+00:00:43,400 --> 00:00:48,712
+Step 1: Quick check: Predict output with and without middle Z gate.
+
+13
+00:00:48,712 --> 00:00:54,075
+Step 2: Guided practice: Run both versions and compare histograms.
+
+14
+00:00:54,075 --> 00:00:59,637
+Step 3: Variation: Replace Z with X and explain the different effect.
+
+15
+00:00:59,637 --> 00:01:02,437
+Let's recap the key takeaways.
+
+16
+00:01:02,437 --> 00:01:06,350
+1. Phase controls interference outcomes 2.
+
+17
+00:01:06,350 --> 00:01:10,750
+Interference can amplify or suppress measurement paths 3.
+
+18
+00:01:10,750 --> 00:01:14,925
+Algorithm intuition improves when you track phase changes
+

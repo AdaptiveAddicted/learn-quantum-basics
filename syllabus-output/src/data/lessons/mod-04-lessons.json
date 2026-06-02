@@ -1,0 +1,96 @@
+{
+  "moduleId": "mod-04",
+  "moduleTitle": "Noise Basics and NISQ Reality",
+  "lessons": [
+    {
+      "lessonId": "les-04-01",
+      "title": "Where Noise Comes From",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Define decoherence, gate error, and readout error in beginner terms",
+        "Relate noise sources to circuit depth and qubit count"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "Real hardware is not perfect, and this is not a side detail. Noise is central to practical quantum development."},
+        {"heading": "Analogy", "body": "Imagine sending a whispered message through a crowded room. Longer routes and more handoffs increase mistakes."},
+        {"heading": "Core Explanation", "body": "Define decoherence as state drift over time, gate error as imperfect operation, and readout error as misreporting at measurement."},
+        {"heading": "Developer Mindset", "body": "Design circuits to do useful work quickly with fewer operations and fewer qubits when possible."}
+      ],
+      "codeExamples": [],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Match failure examples to likely noise source."},
+        {"step": 2, "prompt": "Guided practice: Rank three circuits by expected noise risk."},
+        {"step": 3, "prompt": "Variation: Propose one change that reduces error exposure for each circuit."}
+      ],
+      "takeaways": [
+        "Noise has multiple sources with different symptoms",
+        "Depth and qubit count often raise error risk",
+        "Noise-aware design is part of beginner best practice"
+      ]
+    },
+    {
+      "lessonId": "les-04-02",
+      "title": "Sampling, Shots, and Statistical Confidence",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Choose a reasonable shot count for a target confidence level",
+        "Interpret histograms with uncertainty awareness"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "Quantum outputs are sampled distributions, so statistical thinking is part of daily workflow."},
+        {"heading": "Analogy", "body": "Estimating a coin bias from 10 flips is shaky. Estimating from 1000 flips is steadier. Quantum shot counts work similarly."},
+        {"heading": "Core Explanation", "body": "Show how low shot counts create noisy estimates. Discuss tradeoffs: runtime cost versus confidence."},
+        {"heading": "Practical Rule", "body": "Start with moderate shots for exploration, then increase shots when validating conclusions."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Shot Count Stability",
+          "language": "python",
+          "code": "from qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\n\nqc = QuantumCircuit(1, 1)\nqc.h(0)\nqc.measure(0, 0)\n\nsim = AerSimulator()\nfor shots in [128, 1024, 8192]:\n    counts = sim.run(qc, shots=shots).result().get_counts()\n    print(shots, counts)"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Guess which run will look most balanced before executing."},
+        {"step": 2, "prompt": "Guided practice: Run three shot counts and compare spread from 50/50."},
+        {"step": 3, "prompt": "Variation: Repeat the 128-shot run five times and discuss variance."}
+      ],
+      "takeaways": [
+        "More shots usually improve estimate stability",
+        "Single runs can be misleading",
+        "Confidence-aware interpretation is essential"
+      ]
+    },
+    {
+      "lessonId": "les-04-03",
+      "title": "Error Mitigation Intuition (No Heavy Formalism)",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Explain the difference between error correction and error mitigation",
+        "Apply a simple measurement-mitigation workflow conceptually"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "Full fault-tolerant error correction is a long-term goal. Today, beginners can still improve results with lighter mitigation ideas."},
+        {"heading": "Analogy", "body": "If your scale is slightly biased, you can calibrate and adjust readings even without replacing the scale."},
+        {"heading": "Core Explanation", "body": "Contrast correction versus mitigation. Use a simple calibration matrix concept for readout adjustment without deep matrix algebra."},
+        {"heading": "Caution", "body": "Mitigation can improve estimates but does not magically recover all lost information."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Simple Readout Calibration Sketch",
+          "language": "python",
+          "code": "# Pseudocode-style sketch for beginner intuition\n# 1) Measure known states |0> and |1> many times\n# 2) Estimate readout confusion probabilities\n# 3) Adjust observed counts from target circuit\n\ncalibration = {\n    'p(measure 1 | true 0)': 0.04,\n    'p(measure 0 | true 1)': 0.06\n}\n\nprint('Use calibration to interpret measured histogram more carefully.')"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: State one key difference between correction and mitigation."},
+        {"step": 2, "prompt": "Guided practice: Given a tiny confusion table, adjust a measured count distribution."},
+        {"step": 3, "prompt": "Variation: Explain one scenario where mitigation helps and one where it cannot."}
+      ],
+      "takeaways": [
+        "Mitigation is practical for NISQ-era workflows",
+        "Calibration improves interpretation, not hardware quality",
+        "Use mitigation with clear assumptions and uncertainty notes"
+      ]
+    }
+  ]
+}

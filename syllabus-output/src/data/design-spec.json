@@ -1,0 +1,67 @@
+{
+  "themeName": "Quantum Notebook",
+  "intent": "A calm, high-clarity educational interface that turns abstract beginner quantum ideas into readable, guided steps.",
+  "layout": {
+    "desktop": {
+      "sidebar": "280px floating glass panel with module progress",
+      "content": "centered column, max 760px, readable measure around 72ch",
+      "topBar": "sticky with integrated progress bar and lesson actions"
+    },
+    "mobile": {
+      "sidebar": "drawer navigation at 86vw width",
+      "content": "single-column flow with 16px side padding",
+      "topBar": "compact sticky row with progress and audio quick controls"
+    }
+  },
+  "typography": {
+    "display": "Space Grotesk, Segoe UI, sans-serif",
+    "body": "IBM Plex Sans, Segoe UI, sans-serif",
+    "code": "JetBrains Mono, Consolas, monospace",
+    "bodySizePx": 16,
+    "lineHeight": 1.75,
+    "headingStyle": "gradient for hero and section titles"
+  },
+  "colorPalette": {
+    "background": "#f7f4ea",
+    "surface": "#fffdf7",
+    "text": "#1f2937",
+    "primary": "#1d4ed8",
+    "accent": "#0f766e",
+    "support": {
+      "success": "#15803d",
+      "warning": "#a16207",
+      "danger": "#b91c1c"
+    },
+    "visualDirection": "paper-like light base with blue-teal guidance accents and subtle violet depth"
+  },
+  "components": {
+    "lessonCard": "glass card with soft border, lift on hover, clear stage labels",
+    "quizCard": "high-contrast prompt area with supportive feedback states",
+    "codeBlock": "light framed block with monospace font and language badge",
+    "progress": "sticky top progress bar plus module completion indicators",
+    "navigation": "active item glow and slight horizontal motion"
+  },
+  "motion": {
+    "pageTransition": "fade plus upward slide, 250ms",
+    "sectionReveal": "staggered fade-up, 80ms child delay",
+    "interactions": {
+      "cardHover": "translateY(-2px) with spring",
+      "buttonPress": "scale to 0.97 for tactile response",
+      "quizCorrect": "green glow pulse plus confetti",
+      "quizIncorrect": "gentle shake and encouraging message"
+    },
+    "reducedMotion": "all non-essential animations disabled when prefers-reduced-motion is set"
+  },
+  "audioPlayer": {
+    "miniPlayer": "bottom dock, 64px desktop and 72px mobile, glass surface",
+    "expandedView": "sheet up to 500px wide with large 80px play button",
+    "controls": "8px seek bar, speed presets from 0.75x to 2x, clear keyboard focus ring",
+    "style": "matches lesson cards with soft blur, subtle elevation, and readable contrast"
+  },
+  "accessibility": {
+    "contrast": "minimum 4.5:1 for body text",
+    "focus": "2px visible focus ring on interactive elements",
+    "keyboard": "full keyboard navigation for lessons, quiz, and audio controls",
+    "screenReader": "ARIA labels for controls and progress summaries"
+  }
+}

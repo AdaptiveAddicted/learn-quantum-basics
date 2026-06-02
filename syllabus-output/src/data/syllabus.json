@@ -1,0 +1,572 @@
+{
+  "title": "Quantum Computing Foundations for Qiskit, Q#, and PennyLane",
+  "description": "A beginner-friendly, hands-on path from core quantum concepts to practical first projects in Qiskit, Q#, and PennyLane. The course uses analogies, visual intuition, and incremental exercises so learners with only basic linear algebra can become tool-ready.",
+  "totalDuration": "9 hours",
+  "difficulty": "beginner",
+  "audience": "Beginner learners with basic linear algebra",
+  "prerequisites": [
+    {
+      "topic": "Basic linear algebra",
+      "level": "comfortable",
+      "diagnostic": "Can interpret vectors, matrix multiplication, and basis change at a high level"
+    },
+    {
+      "topic": "High-school algebra",
+      "level": "comfortable",
+      "diagnostic": "Can manipulate equations and reason about probabilities"
+    },
+    {
+      "topic": "Basic programming logic",
+      "level": "awareness",
+      "diagnostic": "Can read simple loops, variables, and function calls"
+    },
+    {
+      "topic": "Complex numbers (light exposure)",
+      "level": "awareness",
+      "diagnostic": "Can recognize i and basic real/imaginary notation"
+    },
+    {
+      "topic": "Python and .NET command-line basics",
+      "level": "awareness",
+      "diagnostic": "Can run a command, install a package, and execute a script"
+    }
+  ],
+  "pedagogy": {
+    "approach": [
+      "Concrete before abstract: each concept starts with an analogy and a visual mental model",
+      "Layered scaffolding: each lesson adds one new idea while reusing prior concepts",
+      "Incremental exercises: quick checks, then guided coding, then mini challenges",
+      "Interleaving: concept, intuition, and tool usage are mixed to strengthen retention"
+    ],
+    "analogyThemes": [
+      "Coins and spinning tops for qubit state intuition",
+      "Waves and ripples for interference",
+      "Recipe steps for circuits and gate composition",
+      "Noisy phone line for decoherence and measurement error"
+    ],
+    "lessonCadence": "Short learning sprints (about 20 minutes each) with one new idea per lesson",
+    "exerciseLadder": [
+      "Step 1: quick prediction or concept check",
+      "Step 2: guided implementation",
+      "Step 3: small independent variation"
+    ],
+    "bridgePolicy": "Every framework lesson maps directly back to one shared conceptual pattern to reduce cognitive load"
+  },
+  "modules": [
+    {
+      "id": "mod-00",
+      "title": "Bridge Foundations: Math, Notation, and Tooling Setup",
+      "description": "A gentle on-ramp so learners with only basic linear algebra can start practical quantum coding confidently.",
+      "duration": "1 hour",
+      "lessons": [
+        {
+          "id": "les-00-01",
+          "title": "Math Bridge for Quantum Intuition",
+          "objectives": [
+            "Refresh vectors, inner products, and complex numbers at a practical level",
+            "Connect these ideas to probability amplitudes without heavy formalism"
+          ],
+          "type": "guided-practice",
+          "duration": "20 min",
+          "hasCodeExample": false,
+          "hasDiagram": true,
+          "exercise": "Use a short worksheet to map vector operations to simple quantum-state examples, then answer a 3-question check."
+        },
+        {
+          "id": "les-00-02",
+          "title": "Quantum Notation Without the Overwhelm",
+          "objectives": [
+            "Read and write |0>, |1>, and simple tensor-product expressions",
+            "Use a Lego-block analogy to explain state composition"
+          ],
+          "type": "conceptual",
+          "duration": "20 min",
+          "hasCodeExample": false,
+          "hasDiagram": true,
+          "exercise": "Translate 5 plain-English statements into basic ket notation, then peer-check with provided solutions."
+        },
+        {
+          "id": "les-00-03",
+          "title": "Environment Setup for Qiskit, Q#, and PennyLane",
+          "objectives": [
+            "Set up Python and .NET tooling required for all three frameworks",
+            "Run a hello-quantum snippet in each environment"
+          ],
+          "type": "hands-on",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Complete a setup checklist and run one minimal circuit/program in each toolchain."
+        }
+      ],
+      "quiz": {
+        "questionCount": 4,
+        "types": [
+          "multiple-choice",
+          "short-answer"
+        ],
+        "codingChallenge": false
+      }
+    },
+    {
+      "id": "mod-01",
+      "title": "From Classical Bits to Qubits",
+      "description": "Build intuition for what changes from classical computing to quantum computing, without heavy math.",
+      "duration": "1 hour",
+      "lessons": [
+        {
+          "id": "les-01-01",
+          "title": "Why Quantum Computing Exists",
+          "objectives": [
+            "Explain when quantum approaches may outperform classical approaches",
+            "Differentiate hype vs realistic near-term use cases"
+          ],
+          "type": "conceptual",
+          "duration": "20 min",
+          "hasCodeExample": false,
+          "hasDiagram": true,
+          "exercise": "Classify 10 sample problems as likely classical, quantum-inspired, or potentially quantum-advantaged."
+        },
+        {
+          "id": "les-01-02",
+          "title": "Bit vs Qubit Intuition",
+          "objectives": [
+            "Describe a qubit state using basis-state language",
+            "Use the Bloch-sphere story qualitatively to describe state changes"
+          ],
+          "type": "conceptual",
+          "duration": "20 min",
+          "hasCodeExample": false,
+          "hasDiagram": true,
+          "exercise": "Map everyday analogies (coin, compass, wave) to what they explain and where they fail."
+        },
+        {
+          "id": "les-01-03",
+          "title": "Measurement as Information Extraction",
+          "objectives": [
+            "Predict probabilistic outcomes for simple single-qubit states",
+            "Explain state collapse in plain language"
+          ],
+          "type": "guided-practice",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Run a simple simulator notebook to estimate measurement frequencies from repeated shots."
+        }
+      ],
+      "quiz": {
+        "questionCount": 5,
+        "types": [
+          "multiple-choice",
+          "true-false"
+        ],
+        "codingChallenge": false
+      }
+    },
+    {
+      "id": "mod-02",
+      "title": "Superposition, Gates, and Circuits",
+      "description": "Learn the core building blocks used in all major quantum software frameworks.",
+      "duration": "1 hour",
+      "lessons": [
+        {
+          "id": "les-02-01",
+          "title": "Superposition You Can Reason About",
+          "objectives": [
+            "Interpret amplitudes and probabilities for one-qubit states",
+            "Explain why superposition does not mean reading all answers at once"
+          ],
+          "type": "conceptual",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Predict then simulate outcomes for three prepared states; compare predicted vs observed frequencies."
+        },
+        {
+          "id": "les-02-02",
+          "title": "Single- and Two-Qubit Gates",
+          "objectives": [
+            "Identify the role of X, H, Z, and CNOT gates",
+            "Compose simple gate sequences to achieve a target state"
+          ],
+          "type": "guided-practice",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Construct three circuits that transform |0> into requested states using minimal gates."
+        },
+        {
+          "id": "les-02-03",
+          "title": "Circuit Thinking and Execution Model",
+          "objectives": [
+            "Trace circuit flow from initialization to measurement",
+            "Estimate circuit depth and discuss why it matters"
+          ],
+          "type": "hands-on",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Rewrite a long circuit into an equivalent shorter one using gate identities."
+        }
+      ],
+      "quiz": {
+        "questionCount": 6,
+        "types": [
+          "multiple-choice",
+          "ordering"
+        ],
+        "codingChallenge": true
+      }
+    },
+    {
+      "id": "mod-03",
+      "title": "Entanglement and Interference in Practice",
+      "description": "Understand the two effects that power quantum algorithms and how they appear in circuits.",
+      "duration": "1 hour",
+      "lessons": [
+        {
+          "id": "les-03-01",
+          "title": "Entanglement as Correlation Beyond Classical",
+          "objectives": [
+            "Create and verify Bell states using simple circuits",
+            "Explain why entanglement is not faster-than-light communication"
+          ],
+          "type": "guided-practice",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Prepare two Bell states and compare their measurement correlation tables."
+        },
+        {
+          "id": "les-03-02",
+          "title": "Interference: Amplifying Right Answers",
+          "objectives": [
+            "Explain constructive and destructive interference with wave analogies",
+            "Relate phase changes to output probabilities"
+          ],
+          "type": "conceptual",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Modify phase gates in a toy circuit and observe how the output distribution shifts."
+        },
+        {
+          "id": "les-03-03",
+          "title": "Mini Algorithm Walkthrough (Deutsch-Jozsa or Grover Intuition)",
+          "objectives": [
+            "Describe algorithm steps using circuit-level language",
+            "Identify where superposition, interference, and measurement each contribute"
+          ],
+          "type": "hands-on",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Run a simplified algorithm circuit and explain each stage in one sentence."
+        }
+      ],
+      "quiz": {
+        "questionCount": 5,
+        "types": [
+          "multiple-choice",
+          "short-answer"
+        ],
+        "codingChallenge": true
+      }
+    },
+    {
+      "id": "mod-04",
+      "title": "Noise Basics and NISQ Reality",
+      "description": "Learn what limits current hardware and how developers reason about noisy outputs.",
+      "duration": "1 hour",
+      "lessons": [
+        {
+          "id": "les-04-01",
+          "title": "Where Noise Comes From",
+          "objectives": [
+            "Define decoherence, gate error, and readout error in beginner terms",
+            "Relate noise sources to circuit depth and qubit count"
+          ],
+          "type": "conceptual",
+          "duration": "20 min",
+          "hasCodeExample": false,
+          "hasDiagram": true,
+          "exercise": "Match observed failure patterns to likely noise sources."
+        },
+        {
+          "id": "les-04-02",
+          "title": "Sampling, Shots, and Statistical Confidence",
+          "objectives": [
+            "Choose a reasonable shot count for a target confidence level",
+            "Interpret histograms with uncertainty awareness"
+          ],
+          "type": "guided-practice",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Run the same circuit with 128, 1024, and 8192 shots; compare estimate stability."
+        },
+        {
+          "id": "les-04-03",
+          "title": "Error Mitigation Intuition (No Heavy Formalism)",
+          "objectives": [
+            "Explain the difference between error correction and error mitigation",
+            "Apply a simple measurement-mitigation workflow conceptually"
+          ],
+          "type": "hands-on",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Apply a basic mitigation routine in simulation and compare pre/post result quality."
+        }
+      ],
+      "quiz": {
+        "questionCount": 4,
+        "types": [
+          "multiple-choice",
+          "scenario"
+        ],
+        "codingChallenge": false
+      }
+    },
+    {
+      "id": "mod-05",
+      "title": "Variational Methods Intuition",
+      "description": "Build intuition for hybrid quantum-classical optimization, a core practical paradigm in modern tooling.",
+      "duration": "1 hour",
+      "lessons": [
+        {
+          "id": "les-05-01",
+          "title": "Why Variational Algorithms Matter",
+          "objectives": [
+            "Describe the optimizer plus parameterized-circuit loop",
+            "Explain why NISQ-era workflows often use variational methods"
+          ],
+          "type": "conceptual",
+          "duration": "20 min",
+          "hasCodeExample": false,
+          "hasDiagram": true,
+          "exercise": "Draw the hybrid loop and label where classical vs quantum work happens."
+        },
+        {
+          "id": "les-05-02",
+          "title": "Parameterized Circuits and Cost Functions",
+          "objectives": [
+            "Define ansatz, parameters, and objective in plain language",
+            "Connect expectation values to optimization targets"
+          ],
+          "type": "guided-practice",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Tune 1-2 parameters manually to lower a toy cost function before using an optimizer."
+        },
+        {
+          "id": "les-05-03",
+          "title": "Toy VQE/QAOA-Style Workflow",
+          "objectives": [
+            "Execute a small end-to-end variational loop in simulation",
+            "Diagnose convergence issues at a beginner level"
+          ],
+          "type": "hands-on",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Run a tiny variational experiment and record how hyperparameters affect convergence."
+        }
+      ],
+      "quiz": {
+        "questionCount": 5,
+        "types": [
+          "multiple-choice",
+          "code-completion"
+        ],
+        "codingChallenge": true
+      }
+    },
+    {
+      "id": "mod-06",
+      "title": "Framework Bridge I: Qiskit (Python, Circuit Model)",
+      "description": "Map shared quantum concepts into Qiskit workflows using short, repeatable implementation drills.",
+      "duration": "1 hour",
+      "lessons": [
+        {
+          "id": "les-06-01",
+          "title": "Qiskit Mental Model and Setup",
+          "objectives": [
+            "Navigate QuantumCircuit, transpilation basics, and simulator execution flow",
+            "Run and interpret first circuits in Aer or runtime-compatible workflows"
+          ],
+          "type": "hands-on",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Build and run a one-qubit experiment, then annotate each API call with its concept counterpart."
+        },
+        {
+          "id": "les-06-02",
+          "title": "From Concept to Qiskit Circuit",
+          "objectives": [
+            "Implement superposition, entanglement, and measurement patterns in code",
+            "Use histograms and counts to validate expectations"
+          ],
+          "type": "guided-practice",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Implement three canonical circuits: superposition, Bell pair, and simple interference demo."
+        },
+        {
+          "id": "les-06-03",
+          "title": "Qiskit Mini-Lab: Noisy vs Ideal",
+          "objectives": [
+            "Compare ideal simulation with noisy simulation outputs",
+            "Apply basic mitigation-aware interpretation"
+          ],
+          "type": "hands-on",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Run the same circuit under ideal and noisy backends; produce a short findings report."
+        }
+      ],
+      "quiz": {
+        "questionCount": 5,
+        "types": [
+          "multiple-choice",
+          "coding-challenge"
+        ],
+        "codingChallenge": true
+      }
+    },
+    {
+      "id": "mod-07",
+      "title": "Framework Bridge II: Q# (Operations, Functors, Simulators)",
+      "description": "Translate the same core patterns into Q# constructs so learners build transfer-ready fluency.",
+      "duration": "1 hour",
+      "lessons": [
+        {
+          "id": "les-07-01",
+          "title": "Q# Syntax and Program Structure",
+          "objectives": [
+            "Read and write basic Q# operations with qubit allocation and measurement",
+            "Distinguish operations, functions, and entry points"
+          ],
+          "type": "hands-on",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": false,
+          "exercise": "Write a basic Q# program that prepares and measures a qubit in different bases."
+        },
+        {
+          "id": "les-07-02",
+          "title": "Functors and Reusable Quantum Logic",
+          "objectives": [
+            "Explain Adjoint and Controlled functors conceptually",
+            "Apply functors to reusable operations in small examples"
+          ],
+          "type": "guided-practice",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Refactor a hand-written inverse into an Adjoint-enabled operation and verify equivalence."
+        },
+        {
+          "id": "les-07-03",
+          "title": "Q# Simulator Workflow and Diagnostics",
+          "objectives": [
+            "Run quantum programs on local simulators and inspect outcomes",
+            "Debug common beginner issues in qubit lifecycle and measurement"
+          ],
+          "type": "hands-on",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": false,
+          "exercise": "Execute a Bell-state program in Q#, gather statistics, and explain discrepancies if any."
+        }
+      ],
+      "quiz": {
+        "questionCount": 5,
+        "types": [
+          "multiple-choice",
+          "code-completion"
+        ],
+        "codingChallenge": true
+      }
+    },
+    {
+      "id": "mod-08",
+      "title": "Framework Bridge III: PennyLane (Hybrid and Differentiable Circuits)",
+      "description": "Apply familiar patterns in PennyLane's hybrid workflow and consolidate readiness across all three frameworks.",
+      "duration": "1 hour",
+      "lessons": [
+        {
+          "id": "les-08-01",
+          "title": "PennyLane Core Objects and Device Model",
+          "objectives": [
+            "Explain devices, QNodes, and interfaces at a high level",
+            "Build and execute first QNode circuits in Python"
+          ],
+          "type": "hands-on",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Implement a one-qubit QNode and return expectation values for multiple observables."
+        },
+        {
+          "id": "les-08-02",
+          "title": "Differentiable Circuits and Training Loop",
+          "objectives": [
+            "Connect circuit parameters to gradients and optimization updates",
+            "Run a minimal hybrid training loop"
+          ],
+          "type": "guided-practice",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Train a small variational circuit and plot loss across iterations."
+        },
+        {
+          "id": "les-08-03",
+          "title": "Cross-Framework Capstone: Same Concept, Three Tools",
+          "objectives": [
+            "Implement one common circuit pattern in Qiskit, Q#, and PennyLane",
+            "Compare APIs, strengths, and next-step project fit"
+          ],
+          "type": "project",
+          "duration": "20 min",
+          "hasCodeExample": true,
+          "hasDiagram": true,
+          "exercise": "Build a Bell-state plus measurement workflow in all three frameworks and produce a comparison table."
+        }
+      ],
+      "quiz": {
+        "questionCount": 6,
+        "types": [
+          "multiple-choice",
+          "scenario",
+          "coding-challenge"
+        ],
+        "codingChallenge": true
+      }
+    }
+  ],
+  "reviewed": true,
+  "reviewNotes": {
+    "reviewedAt": "2026-06-01",
+    "reviewer": "content-reviewer",
+    "alignmentScore": "95%",
+    "changes": [
+      "Added Module 00 bridge foundations for math, notation, and environment setup",
+      "Reduced pacing to short beginner-friendly lessons (~20 minutes each)",
+      "Added explicit exercise ladder and framework bridge pedagogy metadata",
+      "Tightened framework module descriptions to emphasize concept transfer"
+    ]
+  },
+  "outcomes": [
+    "Explain and apply core quantum concepts: qubits, superposition, measurement, gates, circuits, entanglement, and interference",
+    "Reason about noise in NISQ settings and interpret probabilistic outcomes responsibly",
+    "Understand and execute beginner-level variational workflows",
+    "Implement equivalent beginner circuits in Qiskit, Q#, and PennyLane",
+    "Choose an initial framework for a portfolio-ready next project"
+  ]
+}

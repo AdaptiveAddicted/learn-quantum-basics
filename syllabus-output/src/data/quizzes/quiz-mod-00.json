@@ -1,0 +1,92 @@
+{
+  "moduleId": "mod-00",
+  "quizTitle": "Check: Bridge Foundations - Math, Notation, and Setup",
+  "questions": [
+    {
+      "id": "q-00-01",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "question": "You see a state vector [0.6, 0.8]. If these are amplitudes, what is the probability of measuring the second basis state?",
+      "options": [
+        { "id": "a", "text": "0.8", "correct": false, "feedback": "Amplitude is not probability directly." },
+        { "id": "b", "text": "0.64", "correct": true, "feedback": "Correct. Probability is amplitude squared: 0.8^2 = 0.64." },
+        { "id": "c", "text": "1.4", "correct": false, "feedback": "Probabilities cannot exceed 1." },
+        { "id": "d", "text": "0.36", "correct": false, "feedback": "0.36 is the probability of the first basis state." }
+      ],
+      "answerKey": "b",
+      "explanation": "In beginner quantum calculations, probabilities come from squaring amplitudes. This bridge concept supports later measurement reasoning.",
+      "relatedLesson": "les-00-01"
+    },
+    {
+      "id": "q-00-02",
+      "type": "true-false",
+      "difficulty": "easy",
+      "question": "True or false: The ket |0> is one basis state label used to describe a qubit.",
+      "answer": true,
+      "answerKey": true,
+      "feedbackCorrect": "Yes. |0> and |1> are the standard computational basis labels.",
+      "feedbackIncorrect": "|0> is a valid basis ket. It is not a probability value by itself.",
+      "explanation": "This notation appears in all three frameworks, even if syntax differs.",
+      "relatedLesson": "les-00-02"
+    },
+    {
+      "id": "q-00-03",
+      "type": "ordering",
+      "difficulty": "medium",
+      "question": "Put these environment setup steps in the best beginner order.",
+      "items": [
+        { "id": "s1", "text": "Verify Python and .NET installation", "correctPosition": 1 },
+        { "id": "s2", "text": "Install framework packages (Qiskit and PennyLane in Python)", "correctPosition": 2 },
+        { "id": "s3", "text": "Create or open a Q# project", "correctPosition": 3 },
+        { "id": "s4", "text": "Run one hello-quantum example in each framework", "correctPosition": 4 }
+      ],
+      "answerKey": ["s1", "s2", "s3", "s4"],
+      "explanation": "Verifying toolchains first prevents confusing package/runtime errors later.",
+      "relatedLesson": "les-00-03"
+    },
+    {
+      "id": "q-00-04",
+      "type": "code-completion",
+      "difficulty": "medium",
+      "question": "Complete this Qiskit setup snippet to create and simulate a 1-qubit circuit.",
+      "codeTemplate": "from qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\n\nqc = QuantumCircuit(___1___, ___2___)\nqc.h(0)\nqc.measure(0, 0)\nresult = AerSimulator().run(qc, shots=256).result()\ncounts = result.get_counts()",
+      "blanks": [
+        { "id": "___1___", "answer": "1", "hint": "Number of qubits" },
+        { "id": "___2___", "answer": "1", "hint": "Number of classical bits" }
+      ],
+      "answerKey": { "___1___": "1", "___2___": "1" },
+      "explanation": "Even bridge setup questions reinforce the circuit shape used in later modules.",
+      "relatedLesson": "les-00-03"
+    },
+    {
+      "id": "q-00-05",
+      "type": "scenario",
+      "difficulty": "medium",
+      "question": "A learner can run Qiskit examples but Q# fails with command-not-found errors. What is the best next action?",
+      "options": [
+        { "id": "a", "text": "Skip Q# and continue only with Python", "correct": false, "feedback": "You can continue temporarily, but this does not solve the bridge goal." },
+        { "id": "b", "text": "Reinstall everything from scratch immediately", "correct": false, "feedback": "Too costly as a first troubleshooting step." },
+        { "id": "c", "text": "Verify .NET SDK installation and PATH, then rerun a minimal Q# sample", "correct": true, "feedback": "Correct. Validate toolchain prerequisites before deeper debugging." },
+        { "id": "d", "text": "Increase simulator shots", "correct": false, "feedback": "Shots are unrelated to missing CLI tools." }
+      ],
+      "answerKey": "c",
+      "explanation": "Good setup practice is systematic: verify runtime prerequisites first.",
+      "relatedLesson": "les-00-03"
+    },
+    {
+      "id": "q-00-06",
+      "type": "multiple-choice",
+      "difficulty": "hard",
+      "question": "Which statement best bridges math intuition to quantum coding?",
+      "options": [
+        { "id": "a", "text": "Vectors are optional once you write code", "correct": false, "feedback": "Code APIs still encode vector-state transformations." },
+        { "id": "b", "text": "Complex amplitudes guide probabilities after measurement", "correct": true, "feedback": "Correct. This idea links notation, gates, and outcomes." },
+        { "id": "c", "text": "Measurement returns all amplitudes exactly", "correct": false, "feedback": "Measurement samples outcomes, not full state amplitudes directly." },
+        { "id": "d", "text": "Only Qiskit uses ket notation", "correct": false, "feedback": "Conceptual notation is framework-independent." }
+      ],
+      "answerKey": "b",
+      "explanation": "This synthesis item checks if learners can connect representation, operations, and measured results.",
+      "relatedLesson": "les-00-01"
+    }
+  ]
+}

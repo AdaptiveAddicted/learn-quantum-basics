@@ -1,0 +1,102 @@
+{
+  "moduleId": "mod-07",
+  "moduleTitle": "Framework Bridge II: Q# (Operations, Functors, Simulators)",
+  "lessons": [
+    {
+      "lessonId": "les-07-01",
+      "title": "Q# Syntax and Program Structure",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Read and write basic Q# operations with qubit allocation and measurement",
+        "Distinguish operations, functions, and entry points"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "Q# is designed to express quantum operations clearly. The syntax looks new, but core circuit ideas are familiar."},
+        {"heading": "Analogy", "body": "If Python notebooks are sketchpads, Q# is a dedicated workshop with strong structure for reusable quantum logic."},
+        {"heading": "Core Explanation", "body": "Cover namespace, operation declarations, use q = Qubit(), measurement, and reset discipline."},
+        {"heading": "Safety Habit", "body": "Always return qubits to |0> before release to avoid runtime issues."}
+      ],
+      "codeExamples": [
+        {
+          "title": "First Q# Operation",
+          "language": "qsharp",
+          "code": "namespace BridgeQSharp {\n    open Microsoft.Quantum.Intrinsic;\n    open Microsoft.Quantum.Measurement;\n\n    operation MeasureInZ() : Result {\n        use q = Qubit();\n        H(q);\n        let r = M(q);\n        if (r == One) { X(q); }\n        Reset(q);\n        return r;\n    }\n\n    @EntryPoint()\n    operation Main() : Unit {\n        let r = MeasureInZ();\n        Message($\"Result: {r}\");\n    }\n}"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Mark which lines allocate, transform, measure, and reset qubits."},
+        {"step": 2, "prompt": "Guided practice: Run code and log 10 results from repeated executions."},
+        {"step": 3, "prompt": "Variation: Measure after X without H and explain expected output."}
+      ],
+      "takeaways": [
+        "Q# uses operation-first structure",
+        "Qubit lifecycle discipline is essential",
+        "The same quantum concepts transfer directly from earlier modules"
+      ]
+    },
+    {
+      "lessonId": "les-07-02",
+      "title": "Functors and Reusable Quantum Logic",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Explain Adjoint and Controlled functors conceptually",
+        "Apply functors to reusable operations in small examples"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "Functors are one of the most valuable Q# features because they improve reuse and correctness."},
+        {"heading": "Analogy", "body": "Adjoint is a rewind button. Controlled is an if-switch that conditionally applies your operation."},
+        {"heading": "Core Explanation", "body": "Show operation declarations with is Adj + Ctl and how automatic generation avoids hand-coded inverses."},
+        {"heading": "Engineering Benefit", "body": "Functor-aware design reduces duplication and makes circuits easier to reason about."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Adjoint and Controlled Example",
+          "language": "qsharp",
+          "code": "namespace FunctorDemo {\n    open Microsoft.Quantum.Intrinsic;\n\n    operation Twist(q : Qubit) : Unit is Adj + Ctl {\n        H(q);\n        T(q);\n    }\n\n    @EntryPoint()\n    operation Main() : Unit {\n        use (control, target) = (Qubit(), Qubit());\n        H(control);\n        Controlled Twist([control], target);\n        Adjoint Twist(target);\n        Reset(control);\n        Reset(target);\n    }\n}"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Explain Adjoint in one sentence."},
+        {"step": 2, "prompt": "Guided practice: Refactor a basic operation to include functor support."},
+        {"step": 3, "prompt": "Variation: Add a control qubit and describe when operation fires."}
+      ],
+      "takeaways": [
+        "Functors provide reusable transformation patterns",
+        "Adjoint supports clean inverse workflows",
+        "Controlled logic maps directly to conditional quantum behavior"
+      ]
+    },
+    {
+      "lessonId": "les-07-03",
+      "title": "Q# Simulator Workflow and Diagnostics",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Run quantum programs on local simulators and inspect outcomes",
+        "Debug common beginner issues in qubit lifecycle and measurement"
+      ],
+      "contentSections": [
+        {"heading": "Hook", "body": "Debugging is where confidence grows. Simulator workflows let you inspect behavior before hardware execution."},
+        {"heading": "Analogy", "body": "Use simulators like flight training before real aircraft. You can safely iterate and inspect mistakes."},
+        {"heading": "Core Explanation", "body": "Run repeated simulations, gather measurement frequencies, and check common issues: missing reset, wrong basis, or misplaced control."},
+        {"heading": "Diagnostic Routine", "body": "Change one variable at a time and record expected versus observed effects."}
+      ],
+      "codeExamples": [
+        {
+          "title": "Bell Pair in Q#",
+          "language": "qsharp",
+          "code": "namespace BellQSharp {\n    open Microsoft.Quantum.Intrinsic;\n    open Microsoft.Quantum.Measurement;\n\n    operation BellOnce() : (Result, Result) {\n        use (q0, q1) = (Qubit(), Qubit());\n        H(q0);\n        CNOT(q0, q1);\n        let r0 = M(q0);\n        let r1 = M(q1);\n        if (r0 == One) { X(q0); }\n        if (r1 == One) { X(q1); }\n        Reset(q0);\n        Reset(q1);\n        return (r0, r1);\n    }\n}"
+        }
+      ],
+      "exercises": [
+        {"step": 1, "prompt": "Quick check: Predict dominant Bell outcome pairs."},
+        {"step": 2, "prompt": "Guided practice: Execute many trials and tally correlations."},
+        {"step": 3, "prompt": "Variation: Remove H and describe changed behavior."}
+      ],
+      "takeaways": [
+        "Simulator-first development accelerates learning",
+        "Systematic diagnostics reduce trial-and-error frustration",
+        "Q# workflows still reflect universal quantum circuit concepts"
+      ]
+    }
+  ]
+}

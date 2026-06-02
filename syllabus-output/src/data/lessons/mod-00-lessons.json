@@ -1,0 +1,163 @@
+{
+  "moduleId": "mod-00",
+  "moduleTitle": "Bridge Foundations: Math, Notation, and Tooling Setup",
+  "lessons": [
+    {
+      "lessonId": "les-00-01",
+      "title": "Math Bridge for Quantum Intuition",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Refresh vectors, inner products, and complex numbers at a practical level",
+        "Connect these ideas to probability amplitudes without heavy formalism"
+      ],
+      "contentSections": [
+        {
+          "heading": "Hook",
+          "body": "Quantum computing looks advanced, but the math start point is familiar. If you can read vectors and multiply matrices, you already have the foundation."
+        },
+        {
+          "heading": "Analogy",
+          "body": "Think of a state vector like a recipe card with weighted ingredients. The weights are amplitudes, and when measured, squared magnitudes tell you the chance each ingredient appears in the final dish."
+        },
+        {
+          "heading": "Core Explanation",
+          "body": "We review column vectors, inner products, and normalization. Then we map a 2D normalized complex vector to a one-qubit state. Emphasize that amplitudes can be negative or complex, but probabilities are always non-negative and sum to 1."
+        },
+        {
+          "heading": "Incremental Exercise Setup",
+          "body": "Learners compute normalization for three candidate vectors, identify which are valid states, and explain why invalid ones fail."
+        }
+      ],
+      "codeExamples": [],
+      "exercises": [
+        {
+          "step": 1,
+          "prompt": "Quick check: Which of three vectors has total probability 1 after squaring magnitudes?"
+        },
+        {
+          "step": 2,
+          "prompt": "Guided practice: Normalize vector [2, 2i] and write resulting amplitudes."
+        },
+        {
+          "step": 3,
+          "prompt": "Variation: Create your own two-element complex vector, normalize it, and verify probability sum equals 1."
+        }
+      ],
+      "takeaways": [
+        "Normalization is the gatekeeper for valid quantum states",
+        "Amplitudes are not probabilities, squared magnitudes are",
+        "Complex numbers appear in amplitudes even when measurements are real probabilities"
+      ]
+    },
+    {
+      "lessonId": "les-00-02",
+      "title": "Quantum Notation Without the Overwhelm",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Read and write |0>, |1>, and simple tensor-product expressions",
+        "Use a Lego-block analogy to explain state composition"
+      ],
+      "contentSections": [
+        {
+          "heading": "Hook",
+          "body": "Quantum notation looks intimidating at first glance, but it is a compact language for ideas you already know."
+        },
+        {
+          "heading": "Analogy",
+          "body": "Treat kets like labeled Lego bricks. One brick is one qubit state. Snapping bricks together is a tensor product that builds multi-qubit states."
+        },
+        {
+          "heading": "Core Explanation",
+          "body": "Interpret |0> and |1> as basis vectors. Read |00>, |01>, |10>, |11> as combined basis labels. Practice translating between plain language, ket form, and vector form."
+        },
+        {
+          "heading": "Common Pitfall",
+          "body": "Do not confuse adding states with combining systems. Superposition uses +. Multi-qubit composition uses tensor product notation."
+        }
+      ],
+      "codeExamples": [],
+      "exercises": [
+        {
+          "step": 1,
+          "prompt": "Quick check: Convert phrases like first qubit 1 second qubit 0 into ket notation."
+        },
+        {
+          "step": 2,
+          "prompt": "Guided practice: Write vector forms for |0>, |1>, and |01>."
+        },
+        {
+          "step": 3,
+          "prompt": "Variation: Explain to a partner why |0> + |1> is different from |01>."
+        }
+      ],
+      "takeaways": [
+        "Ket notation is a compact label system",
+        "Tensor products build larger systems",
+        "Superposition and composition are different operations"
+      ]
+    },
+    {
+      "lessonId": "les-00-03",
+      "title": "Environment Setup for Qiskit, Q#, and PennyLane",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Set up Python and .NET tooling required for all three frameworks",
+        "Run a hello-quantum snippet in each environment"
+      ],
+      "contentSections": [
+        {
+          "heading": "Hook",
+          "body": "A smooth setup prevents most beginner frustration. We use a checklist approach so every learner ends this lesson with working tools."
+        },
+        {
+          "heading": "Analogy",
+          "body": "Think of setup like preparing three kitchens that cook the same dish. The ingredients differ slightly, but the cooking goal is identical."
+        },
+        {
+          "heading": "Core Explanation",
+          "body": "Install Python and create a virtual environment for Qiskit and PennyLane. Install .NET SDK for Q#. Verify each toolchain with a minimal run command and record outputs."
+        },
+        {
+          "heading": "Verification",
+          "body": "Use one known-good command per framework and compare observed output with expected success markers."
+        }
+      ],
+      "codeExamples": [
+        {
+          "title": "Qiskit Hello Circuit",
+          "language": "python",
+          "code": "from qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\n\nqc = QuantumCircuit(1, 1)\nqc.h(0)\nqc.measure(0, 0)\n\nsim = AerSimulator()\nresult = sim.run(qc, shots=256).result()\nprint(result.get_counts())  # Expected keys around '0' and '1'"
+        },
+        {
+          "title": "Q# Hello Program",
+          "language": "qsharp",
+          "code": "namespace HelloQuantum {\n    open Microsoft.Quantum.Intrinsic;\n    open Microsoft.Quantum.Measurement;\n\n    @EntryPoint()\n    operation Main() : Unit {\n        use q = Qubit();\n        H(q);\n        let r = M(q);\n        Message($\"Measured: {r}\");\n        if (r == One) { X(q); }\n        Reset(q);\n    }\n}"
+        },
+        {
+          "title": "PennyLane Hello Node",
+          "language": "python",
+          "code": "import pennylane as qml\n\ndev = qml.device('default.qubit', wires=1, shots=256)\n\n@qml.qnode(dev)\ndef circuit():\n    qml.Hadamard(wires=0)\n    return qml.sample(qml.PauliZ(0))\n\nsamples = circuit()\nprint(samples[:10])  # Expected mix of 1 and -1"
+        }
+      ],
+      "exercises": [
+        {
+          "step": 1,
+          "prompt": "Quick check: Confirm version commands for python, pip, and dotnet succeed."
+        },
+        {
+          "step": 2,
+          "prompt": "Guided practice: Run each hello example and capture one screenshot or terminal log line."
+        },
+        {
+          "step": 3,
+          "prompt": "Variation: Change shot count to 1024 and note how distributions stabilize."
+        }
+      ],
+      "takeaways": [
+        "All three frameworks can run on a beginner laptop setup",
+        "A simple verification checklist removes setup uncertainty",
+        "You are now tool-ready for concept-to-code lessons"
+      ]
+    }
+  ]
+}

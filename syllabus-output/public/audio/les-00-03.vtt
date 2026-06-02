@@ -1,0 +1,88 @@
+1
+00:00:00,100 --> 00:00:04,412
+Environment Setup for Qiskit, Q-sharp, and PennyLane.
+
+2
+00:00:04,362 --> 00:00:08,100
+A smooth setup prevents most beginner frustration.
+
+3
+00:00:08,100 --> 00:00:13,300
+We use a checklist approach so every learner ends this lesson with working tools.
+
+4
+00:00:13,300 --> 00:00:17,675
+Think of setup like preparing three kitchens that cook the same dish.
+
+5
+00:00:17,675 --> 00:00:22,087
+The ingredients differ slightly, but the cooking goal is identical.
+
+6
+00:00:22,087 --> 00:00:24,200
+Core Explanation.
+
+7
+00:00:24,200 --> 00:00:29,237
+Install Python and create a virtual environment for Qiskit and PennyLane.
+
+8
+00:00:29,237 --> 00:00:32,650
+Install .NET SDK for Q-sharp.
+
+9
+00:00:32,650 --> 00:00:37,600
+Verify each toolchain with a minimal run command and record outputs.
+
+10
+00:00:37,600 --> 00:00:39,525
+Verification.
+
+11
+00:00:39,525 --> 00:00:45,912
+Use one known-good command per framework and compare observed output with expected success markers.
+
+12
+00:00:45,912 --> 00:00:49,500
+Here's a code example: Qiskit Hello Circuit.
+
+13
+00:00:49,500 --> 00:00:53,500
+Here's a code example: Q# Hello Program.
+
+14
+00:00:53,500 --> 00:00:57,087
+Here's a code example: PennyLane Hello Node.
+
+15
+00:00:57,087 --> 00:00:59,012
+Let's practice.
+
+16
+00:00:59,012 --> 00:01:05,587
+Step 1: Quick check: Confirm version commands for python, pip, and dotnet succeed.
+
+17
+00:01:05,587 --> 00:01:12,712
+Step 2: Guided practice: Run each hello example and capture one screenshot or terminal log line.
+
+18
+00:01:12,712 --> 00:01:19,687
+Step 3: Variation: Change shot count to 1024 and note how distributions stabilize.
+
+19
+00:01:19,687 --> 00:01:22,487
+Let's recap the key takeaways.
+
+20
+00:01:22,487 --> 00:01:27,325
+1. All three frameworks can run on a beginner laptop setup 2.
+
+21
+00:01:27,325 --> 00:01:31,762
+A simple verification checklist removes setup uncertainty 3.
+
+22
+00:01:31,762 --> 00:01:35,425
+You are now tool-ready for concept-to-code lessons
+

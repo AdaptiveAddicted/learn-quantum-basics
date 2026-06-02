@@ -1,0 +1,92 @@
+{
+  "moduleId": "mod-03",
+  "quizTitle": "Check: Entanglement and Interference in Practice",
+  "questions": [
+    {
+      "id": "q-03-01",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "question": "What is a Bell state mainly used to demonstrate for beginners?",
+      "options": [
+        { "id": "a", "text": "Classical sorting", "correct": false, "feedback": "Not related to Bell-state learning goals." },
+        { "id": "b", "text": "Strong quantum correlations between qubits", "correct": true, "feedback": "Correct. Bell states are canonical entanglement examples." },
+        { "id": "c", "text": "Faster-than-light messaging", "correct": false, "feedback": "Entanglement does not allow superluminal communication." },
+        { "id": "d", "text": "Guaranteed 50/50 results on every measurement", "correct": false, "feedback": "Correlations matter, not always a fixed single-qubit split." }
+      ],
+      "answerKey": "b",
+      "explanation": "Bell states are a practical anchor for understanding non-classical correlation.",
+      "relatedLesson": "les-03-01"
+    },
+    {
+      "id": "q-03-02",
+      "type": "true-false",
+      "difficulty": "easy",
+      "question": "True or false: Interference can increase the probability of desired outcomes while decreasing undesired ones.",
+      "answer": true,
+      "answerKey": true,
+      "feedbackCorrect": "Correct. Constructive/destructive interference is central to many algorithms.",
+      "feedbackIncorrect": "Interference is exactly about redistributing probability mass through phase interactions.",
+      "explanation": "This concept links phase operations to algorithmic benefit.",
+      "relatedLesson": "les-03-02"
+    },
+    {
+      "id": "q-03-03",
+      "type": "ordering",
+      "difficulty": "medium",
+      "question": "Order a Bell-state preparation workflow.",
+      "items": [
+        { "id": "s1", "text": "Initialize two qubits in |00>", "correctPosition": 1 },
+        { "id": "s2", "text": "Apply H to the first qubit", "correctPosition": 2 },
+        { "id": "s3", "text": "Apply CNOT with first as control", "correctPosition": 3 },
+        { "id": "s4", "text": "Measure both qubits and inspect correlations", "correctPosition": 4 }
+      ],
+      "answerKey": ["s1", "s2", "s3", "s4"],
+      "explanation": "This process appears repeatedly in framework bridge modules.",
+      "relatedLesson": "les-03-01"
+    },
+    {
+      "id": "q-03-04",
+      "type": "code-completion",
+      "difficulty": "medium",
+      "question": "Complete the missing operation to add an interference-sensitive phase shift.",
+      "codeTemplate": "from qiskit import QuantumCircuit\nqc = QuantumCircuit(1, 1)\nqc.h(0)\nqc.___1___(0)\nqc.h(0)\nqc.measure(0, 0)",
+      "blanks": [
+        { "id": "___1___", "answer": "z", "hint": "A phase-flip gate often used in toy interference examples" }
+      ],
+      "answerKey": { "___1___": "z" },
+      "explanation": "Phase operations can change interference patterns after subsequent gates.",
+      "relatedLesson": "les-03-02"
+    },
+    {
+      "id": "q-03-05",
+      "type": "scenario",
+      "difficulty": "medium",
+      "question": "Your measured Bell-state counts include small 01 and 10 outcomes on noisy hardware. What is the best beginner interpretation?",
+      "options": [
+        { "id": "a", "text": "Entanglement is impossible", "correct": false, "feedback": "Noise can introduce imperfect outcomes without invalidating the concept." },
+        { "id": "b", "text": "Some noise is expected; compare ideal vs noisy and focus on dominant correlated outcomes", "correct": true, "feedback": "Correct. Interpret trends, not perfection, on NISQ devices." },
+        { "id": "c", "text": "Increase circuit width to fix it", "correct": false, "feedback": "Adding qubits usually increases complexity/noise." },
+        { "id": "d", "text": "Remove all measurements", "correct": false, "feedback": "Then you lose observable evidence." }
+      ],
+      "answerKey": "b",
+      "explanation": "This reinforces practical reasoning under realistic hardware conditions.",
+      "relatedLesson": "les-03-03"
+    },
+    {
+      "id": "q-03-06",
+      "type": "coding-challenge",
+      "difficulty": "hard",
+      "question": "Implement a function that runs a two-qubit Bell circuit and computes a simple correlation score (P(00)+P(11) minus P(01)+P(10)).",
+      "starterCode": "from qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\n\ndef bell_correlation(shots=1024):\n    # return float correlation score\n    pass",
+      "solutionCode": "from qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\n\ndef bell_correlation(shots=1024):\n    qc = QuantumCircuit(2, 2)\n    qc.h(0)\n    qc.cx(0, 1)\n    qc.measure([0, 1], [0, 1])\n    counts = AerSimulator().run(qc, shots=shots).result().get_counts()\n    p00 = counts.get('00', 0) / shots\n    p11 = counts.get('11', 0) / shots\n    p01 = counts.get('01', 0) / shots\n    p10 = counts.get('10', 0) / shots\n    return (p00 + p11) - (p01 + p10)",
+      "hints": [
+        "Hint 1: Reuse Bell preparation (H then CNOT).",
+        "Hint 2: Convert counts to probabilities by dividing by shots.",
+        "Hint 3: Build the score from matching vs mismatching bitstrings."
+      ],
+      "answerKey": "See solutionCode",
+      "explanation": "This challenge turns conceptual entanglement evidence into a quantitative metric.",
+      "relatedLesson": "les-03-01"
+    }
+  ]
+}

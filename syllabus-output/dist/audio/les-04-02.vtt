@@ -1,0 +1,72 @@
+1
+00:00:00,100 --> 00:00:03,975
+Sampling, Shots, and Statistical Confidence.
+
+2
+00:00:03,925 --> 00:00:10,087
+Quantum outputs are sampled distributions, so statistical thinking is part of daily workflow.
+
+3
+00:00:10,087 --> 00:00:13,962
+Estimating a coin bias from 10 flips is shaky.
+
+4
+00:00:13,962 --> 00:00:17,412
+Estimating from 1000 flips is steadier.
+
+5
+00:00:17,412 --> 00:00:20,362
+Quantum shot counts work similarly.
+
+6
+00:00:20,362 --> 00:00:22,475
+Core Explanation.
+
+7
+00:00:22,475 --> 00:00:26,250
+Show how low shot counts create noisy estimates.
+
+8
+00:00:26,250 --> 00:00:30,462
+Discuss tradeoffs: runtime cost versus confidence.
+
+9
+00:00:30,462 --> 00:00:36,700
+Start with moderate shots for exploration, then increase shots when validating conclusions.
+
+10
+00:00:36,700 --> 00:00:40,300
+Here's a code example: Shot Count Stability.
+
+11
+00:00:40,300 --> 00:00:42,225
+Let's practice.
+
+12
+00:00:42,225 --> 00:00:47,900
+Step 1: Quick check: Guess which run will look most balanced before executing.
+
+13
+00:00:47,900 --> 00:00:54,000
+Step 2: Guided practice: Run three shot counts and compare spread from 50/50.
+
+14
+00:00:54,000 --> 00:01:00,987
+Step 3: Variation: Repeat the 128-shot run five times and discuss variance.
+
+15
+00:01:00,987 --> 00:01:03,787
+Let's recap the key takeaways.
+
+16
+00:01:03,787 --> 00:01:08,237
+1. More shots usually improve estimate stability 2.
+
+17
+00:01:08,237 --> 00:01:11,275
+Single runs can be misleading 3.
+
+18
+00:01:11,275 --> 00:01:14,662
+Confidence-aware interpretation is essential
+

@@ -1,0 +1,93 @@
+{
+  "moduleId": "mod-05",
+  "quizTitle": "Check: Variational Methods Intuition",
+  "questions": [
+    {
+      "id": "q-05-01",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "question": "In a variational workflow, what does the classical optimizer do?",
+      "options": [
+        { "id": "a", "text": "Measures qubits directly", "correct": false, "feedback": "Measurement is done by the quantum execution step." },
+        { "id": "b", "text": "Updates circuit parameters to improve the objective", "correct": true, "feedback": "Correct. It proposes better parameter values iteration by iteration." },
+        { "id": "c", "text": "Eliminates all noise", "correct": false, "feedback": "Optimizers do not remove hardware noise by themselves." },
+        { "id": "d", "text": "Compiles .NET code", "correct": false, "feedback": "Not related to variational loop purpose." }
+      ],
+      "answerKey": "b",
+      "explanation": "This is the core hybrid-loop role split.",
+      "relatedLesson": "les-05-01"
+    },
+    {
+      "id": "q-05-02",
+      "type": "true-false",
+      "difficulty": "easy",
+      "question": "True or false: An ansatz is a parameterized circuit template used in variational algorithms.",
+      "answer": true,
+      "answerKey": true,
+      "feedbackCorrect": "Correct. The ansatz defines the learnable circuit structure.",
+      "feedbackIncorrect": "Ansatz usually refers to the parameterized trial-state form.",
+      "explanation": "This term appears in VQE and QAOA-style discussions.",
+      "relatedLesson": "les-05-02"
+    },
+    {
+      "id": "q-05-03",
+      "type": "code-completion",
+      "difficulty": "medium",
+      "question": "Complete the parameter update loop skeleton.",
+      "codeTemplate": "theta = 0.1\nfor step in range(50):\n    loss = evaluate_cost(___1___)\n    grad = estimate_gradient(___1___)\n    theta = theta - 0.05 * ___2___",
+      "blanks": [
+        { "id": "___1___", "answer": "theta", "hint": "Current parameter" },
+        { "id": "___2___", "answer": "grad", "hint": "Direction information for update" }
+      ],
+      "answerKey": { "___1___": "theta", "___2___": "grad" },
+      "explanation": "Even simplified loops reinforce hybrid optimization thinking.",
+      "relatedLesson": "les-05-03"
+    },
+    {
+      "id": "q-05-04",
+      "type": "ordering",
+      "difficulty": "medium",
+      "question": "Order the high-level VQE-style loop.",
+      "items": [
+        { "id": "s1", "text": "Initialize parameters", "correctPosition": 1 },
+        { "id": "s2", "text": "Run parameterized circuit and estimate objective", "correctPosition": 2 },
+        { "id": "s3", "text": "Update parameters with optimizer", "correctPosition": 3 },
+        { "id": "s4", "text": "Repeat until convergence criterion", "correctPosition": 4 }
+      ],
+      "answerKey": ["s1", "s2", "s3", "s4"],
+      "explanation": "Process fluency helps with later framework-specific code.",
+      "relatedLesson": "les-05-01"
+    },
+    {
+      "id": "q-05-05",
+      "type": "scenario",
+      "difficulty": "medium",
+      "question": "Your loss plateaus early in a toy variational run. What is the best first adjustment?",
+      "options": [
+        { "id": "a", "text": "Change one hyperparameter at a time (learning rate or initialization) and rerun", "correct": true, "feedback": "Correct. Controlled experimentation is the clearest first step." },
+        { "id": "b", "text": "Delete all measurements", "correct": false, "feedback": "You need measured values to evaluate loss." },
+        { "id": "c", "text": "Assume the algorithm is impossible", "correct": false, "feedback": "Too strong without diagnostic attempts." },
+        { "id": "d", "text": "Always increase circuit depth immediately", "correct": false, "feedback": "More depth can worsen optimization/noise issues." }
+      ],
+      "answerKey": "a",
+      "explanation": "Beginner debugging should emphasize controlled changes and observation.",
+      "relatedLesson": "les-05-03"
+    },
+    {
+      "id": "q-05-06",
+      "type": "coding-challenge",
+      "difficulty": "hard",
+      "question": "Write a small function that runs a toy 1-parameter optimization loop using provided evaluate(theta) and gradient(theta) callbacks.",
+      "starterCode": "def optimize_theta(theta0, steps, lr, evaluate, gradient):\n    # return (best_theta, history)\n    pass",
+      "solutionCode": "def optimize_theta(theta0, steps, lr, evaluate, gradient):\n    theta = theta0\n    history = []\n    best_theta = theta\n    best_loss = evaluate(theta)\n    for _ in range(steps):\n        g = gradient(theta)\n        theta = theta - lr * g\n        loss = evaluate(theta)\n        history.append(loss)\n        if loss < best_loss:\n            best_loss = loss\n            best_theta = theta\n    return best_theta, history",
+      "hints": [
+        "Hint 1: Track theta and a list of loss values.",
+        "Hint 2: Update theta with gradient descent.",
+        "Hint 3: Keep best-so-far parameter when loss improves."
+      ],
+      "answerKey": "See solutionCode",
+      "explanation": "This coding item reinforces hybrid-loop mechanics without heavy framework overhead.",
+      "relatedLesson": "les-05-03"
+    }
+  ]
+}

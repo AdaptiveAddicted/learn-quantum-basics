@@ -1,0 +1,72 @@
+1
+00:00:00,100 --> 00:00:03,700
+Entanglement as Correlation Beyond Classical.
+
+2
+00:00:03,650 --> 00:00:07,675
+Entanglement is the first idea that feels truly quantum.
+
+3
+00:00:07,675 --> 00:00:11,387
+It also drives many incorrect popular claims.
+
+4
+00:00:11,387 --> 00:00:16,300
+Imagine two sealed envelopes prepared together with linked instructions.
+
+5
+00:00:16,300 --> 00:00:22,462
+Reading one reveals information about the pair structure, not a new message sent at measurement time.
+
+6
+00:00:22,462 --> 00:00:24,575
+Core Explanation.
+
+7
+00:00:24,575 --> 00:00:29,937
+Construct Bell states with H + C-NOT and inspect correlated outputs.
+
+8
+00:00:29,937 --> 00:00:37,475
+Clarify no-signaling: correlations appear when results are compared, not as controllable instant communication.
+
+9
+00:00:37,475 --> 00:00:42,687
+Use repeated shots and correlation tables to verify expected patterns.
+
+10
+00:00:42,687 --> 00:00:46,662
+Here's a code example: Bell State Correlation Table.
+
+11
+00:00:46,662 --> 00:00:48,587
+Let's practice.
+
+12
+00:00:48,587 --> 00:00:54,000
+Step 1: Quick check: Predict which bitstrings dominate for a Bell pair.
+
+13
+00:00:54,000 --> 00:00:59,525
+Step 2: Guided practice: Build two Bell-state variants and compare counts.
+
+14
+00:00:59,525 --> 00:01:05,937
+Step 3: Variation: Explain in plain language why this does not send messages instantly.
+
+15
+00:01:05,937 --> 00:01:08,737
+Let's recap the key takeaways.
+
+16
+00:01:08,737 --> 00:01:13,750
+1. Entanglement creates strong non-classical correlations 2.
+
+17
+00:01:13,750 --> 00:01:16,850
+Correlation is not communication 3.
+
+18
+00:01:16,850 --> 00:01:20,812
+Bell circuits are a reusable pattern across frameworks
+

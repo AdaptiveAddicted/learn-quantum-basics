@@ -1,0 +1,92 @@
+{
+  "moduleId": "mod-07",
+  "quizTitle": "Check: Framework Bridge II - Q#",
+  "questions": [
+    {
+      "id": "q-07-01",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "question": "In Q#, what is an operation primarily used for?",
+      "options": [
+        { "id": "a", "text": "Defining quantum actions that can act on qubits", "correct": true, "feedback": "Correct. Operations are the main quantum-action units in Q#." },
+        { "id": "b", "text": "Storing JSON settings only", "correct": false, "feedback": "Not their role." },
+        { "id": "c", "text": "Rendering Bloch spheres automatically", "correct": false, "feedback": "Visualization is external to this language construct." },
+        { "id": "d", "text": "Creating PennyLane devices", "correct": false, "feedback": "That belongs to a different framework." }
+      ],
+      "answerKey": "a",
+      "explanation": "Basic Q# structure recognition is key to transfer-ready fluency.",
+      "relatedLesson": "les-07-01"
+    },
+    {
+      "id": "q-07-02",
+      "type": "true-false",
+      "difficulty": "easy",
+      "question": "True or false: Q# functors such as Adjoint and Controlled support reusable quantum logic patterns.",
+      "answer": true,
+      "answerKey": true,
+      "feedbackCorrect": "Correct. Functors help express invertible and controlled variants cleanly.",
+      "feedbackIncorrect": "Functors are central for composable Q# operation design.",
+      "explanation": "This links language features to maintainable quantum code.",
+      "relatedLesson": "les-07-02"
+    },
+    {
+      "id": "q-07-03",
+      "type": "code-completion",
+      "difficulty": "medium",
+      "question": "Complete this Q# operation skeleton.",
+      "codeTemplate": "operation BellDemo() : Result[] {\n    use qs = Qubit[2];\n    H(qs[0]);\n    CNOT(qs[0], qs[1]);\n    let r0 = M(qs[0]);\n    let r1 = M(qs[1]);\n    ___1___ qs;\n    return [r0, r1];\n}",
+      "blanks": [
+        { "id": "___1___", "answer": "ResetAll", "hint": "Common cleanup call for allocated qubits" }
+      ],
+      "answerKey": { "___1___": "ResetAll" },
+      "explanation": "Practical qubit lifecycle discipline prevents common beginner mistakes.",
+      "relatedLesson": "les-07-03"
+    },
+    {
+      "id": "q-07-04",
+      "type": "ordering",
+      "difficulty": "medium",
+      "question": "Order these Q# development steps.",
+      "items": [
+        { "id": "s1", "text": "Define operation signature and qubit allocation", "correctPosition": 1 },
+        { "id": "s2", "text": "Apply gates and measurements", "correctPosition": 2 },
+        { "id": "s3", "text": "Reset/release qubits correctly", "correctPosition": 3 },
+        { "id": "s4", "text": "Run on simulator and inspect outputs", "correctPosition": 4 }
+      ],
+      "answerKey": ["s1", "s2", "s3", "s4"],
+      "explanation": "This process mirrors safe lifecycle handling in Q# exercises.",
+      "relatedLesson": "les-07-03"
+    },
+    {
+      "id": "q-07-05",
+      "type": "scenario",
+      "difficulty": "medium",
+      "question": "A Q# program fails intermittently because qubits are not reset before release. What is the best fix?",
+      "options": [
+        { "id": "a", "text": "Ignore cleanup in simulation", "correct": false, "feedback": "Bad habit and can break correctness checks." },
+        { "id": "b", "text": "Ensure measured/reset state (for example using Reset or ResetAll) before release", "correct": true, "feedback": "Correct. Proper qubit cleanup is required practice." },
+        { "id": "c", "text": "Increase shot count only", "correct": false, "feedback": "Shot count does not solve lifecycle violations." },
+        { "id": "d", "text": "Switch to PennyLane", "correct": false, "feedback": "Framework switching avoids, rather than fixes, the issue." }
+      ],
+      "answerKey": "b",
+      "explanation": "Scenario checks practical debugging in Q#.",
+      "relatedLesson": "les-07-03"
+    },
+    {
+      "id": "q-07-06",
+      "type": "coding-challenge",
+      "difficulty": "hard",
+      "question": "Write a Q# operation that prepares a Bell state, returns two measurement results, and resets qubits safely.",
+      "starterCode": "operation MeasureBellPair() : Result[] {\n    // TODO\n}",
+      "solutionCode": "operation MeasureBellPair() : Result[] {\n    use qs = Qubit[2];\n    H(qs[0]);\n    CNOT(qs[0], qs[1]);\n    let r0 = M(qs[0]);\n    let r1 = M(qs[1]);\n    ResetAll(qs);\n    return [r0, r1];\n}",
+      "hints": [
+        "Hint 1: Allocate two qubits with use.",
+        "Hint 2: Use H then CNOT for Bell-state prep.",
+        "Hint 3: Measure both and call ResetAll before returning."
+      ],
+      "answerKey": "See solutionCode",
+      "explanation": "This challenge validates end-to-end Q# fluency at beginner project level.",
+      "relatedLesson": "les-07-01"
+    }
+  ]
+}

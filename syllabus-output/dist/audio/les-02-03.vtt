@@ -1,0 +1,76 @@
+1
+00:00:00,100 --> 00:00:03,075
+Circuit Thinking and Execution Model.
+
+2
+00:00:03,025 --> 00:00:08,225
+Good quantum developers think in execution flow, not isolated gates.
+
+3
+00:00:08,225 --> 00:00:11,737
+This helps with correctness and noise-aware design.
+
+4
+00:00:11,737 --> 00:00:14,562
+A circuit is like a cooking timeline.
+
+5
+00:00:14,562 --> 00:00:21,425
+Some steps can happen in parallel, others must wait, and long recipes increase chance of mistakes.
+
+6
+00:00:21,425 --> 00:00:23,537
+Core Explanation.
+
+7
+00:00:23,537 --> 00:00:27,587
+Trace initialization, gate layers, and measurement.
+
+8
+00:00:27,587 --> 00:00:32,087
+Introduce circuit depth as a practical proxy for noise exposure.
+
+9
+00:00:32,087 --> 00:00:35,325
+Equivalent circuits can have different depth.
+
+10
+00:00:35,325 --> 00:00:38,237
+Prefer shallower forms when possible.
+
+11
+00:00:38,237 --> 00:00:41,750
+Here's a code example: Compare Circuit Depth.
+
+12
+00:00:41,750 --> 00:00:43,675
+Let's practice.
+
+13
+00:00:43,675 --> 00:00:49,312
+Step 1: Quick check: Trace one circuit line by line in plain language.
+
+14
+00:00:49,312 --> 00:00:54,062
+Step 2: Guided practice: Estimate depth before calling depth().
+
+15
+00:00:54,062 --> 00:01:00,200
+Step 3: Variation: Rewrite one circuit to preserve behavior with fewer layers.
+
+16
+00:01:00,200 --> 00:01:03,000
+Let's recap the key takeaways.
+
+17
+00:01:03,000 --> 00:01:06,925
+1. Circuit flow thinking improves debugging 2.
+
+18
+00:01:06,925 --> 00:01:10,150
+Depth is a practical quality metric 3.
+
+19
+00:01:10,150 --> 00:01:14,537
+Equivalent behavior can often be achieved with shorter circuits
+

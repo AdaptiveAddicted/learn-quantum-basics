@@ -1,0 +1,72 @@
+1
+00:00:00,100 --> 00:00:02,712
+Single- and Two-Qubit Gates.
+
+2
+00:00:02,662 --> 00:00:05,675
+Gates are the verbs of quantum programming.
+
+3
+00:00:05,675 --> 00:00:10,612
+Once you know a few core verbs, you can express many useful circuits.
+
+4
+00:00:10,612 --> 00:00:14,337
+Think of gates as camera filters applied in sequence.
+
+5
+00:00:14,337 --> 00:00:19,512
+Order matters, and combining filters can create surprising final results.
+
+6
+00:00:19,512 --> 00:00:21,625
+Core Explanation.
+
+7
+00:00:21,625 --> 00:00:28,550
+Cover bit-flip (X), phase-flip (Z), Hadamard (H), and entangling control with C-NOT.
+
+8
+00:00:28,550 --> 00:00:31,775
+Demonstrate simple composition patterns.
+
+9
+00:00:31,775 --> 00:00:36,462
+Write target behavior first, then choose minimal gates to reach it.
+
+10
+00:00:36,462 --> 00:00:40,137
+Here's a code example: Minimal Gate Recipes.
+
+11
+00:00:40,137 --> 00:00:42,062
+Let's practice.
+
+12
+00:00:42,062 --> 00:00:48,437
+Step 1: Quick check: Identify which gate creates equal superposition from ket-zero.
+
+13
+00:00:48,437 --> 00:00:54,112
+Step 2: Guided practice: Build three target circuits from recipe descriptions.
+
+14
+00:00:54,112 --> 00:01:00,462
+Step 3: Variation: Reorder gates in one circuit and explain output differences.
+
+15
+00:01:00,462 --> 00:01:03,262
+Let's recap the key takeaways.
+
+16
+00:01:03,262 --> 00:01:07,925
+1. A small set of gates explains many beginner circuits 2.
+
+17
+00:01:07,925 --> 00:01:10,987
+Order of operations is critical 3.
+
+18
+00:01:10,987 --> 00:01:15,012
+C-NOT introduces non-classical two-qubit behavior
+

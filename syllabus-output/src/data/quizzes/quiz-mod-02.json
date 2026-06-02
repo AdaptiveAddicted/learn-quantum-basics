@@ -1,0 +1,108 @@
+{
+  "moduleId": "mod-02",
+  "quizTitle": "Check: Superposition, Gates, and Circuits",
+  "questions": [
+    {
+      "id": "q-02-01",
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "question": "Applying an H gate to |0> ideally prepares which state intuition?",
+      "options": [
+        { "id": "a", "text": "Always |1>", "correct": false, "feedback": "That would be an X-gate effect from |0>." },
+        { "id": "b", "text": "An equal superposition of |0> and |1>", "correct": true, "feedback": "Correct. H on |0> yields equal outcome probabilities on measurement." },
+        { "id": "c", "text": "A classical random bit without amplitudes", "correct": false, "feedback": "Quantum state still has amplitudes and phase structure." },
+        { "id": "d", "text": "No state change", "correct": false, "feedback": "H changes |0> to a superposition." }
+      ],
+      "answerKey": "b",
+      "explanation": "Foundational gate behavior anchors circuit intuition.",
+      "relatedLesson": "les-02-01"
+    },
+    {
+      "id": "q-02-02",
+      "type": "true-false",
+      "difficulty": "easy",
+      "question": "True or false: CNOT requires two qubits, a control and a target.",
+      "answer": true,
+      "answerKey": true,
+      "feedbackCorrect": "Correct. CNOT is a two-qubit gate.",
+      "feedbackIncorrect": "CNOT acts on a pair of qubits by definition.",
+      "explanation": "Understanding gate arity helps avoid common coding errors.",
+      "relatedLesson": "les-02-02"
+    },
+    {
+      "id": "q-02-03",
+      "type": "ordering",
+      "difficulty": "medium",
+      "question": "Order these circuit-construction steps.",
+      "items": [
+        { "id": "s1", "text": "Initialize circuit with qubits and classical bits", "correctPosition": 1 },
+        { "id": "s2", "text": "Apply state-preparation and logic gates", "correctPosition": 2 },
+        { "id": "s3", "text": "Add measurement operations", "correctPosition": 3 },
+        { "id": "s4", "text": "Run backend and inspect counts", "correctPosition": 4 }
+      ],
+      "answerKey": ["s1", "s2", "s3", "s4"],
+      "explanation": "The same execution flow appears in Qiskit, Q#, and PennyLane with different syntax.",
+      "relatedLesson": "les-02-03"
+    },
+    {
+      "id": "q-02-04",
+      "type": "code-completion",
+      "difficulty": "medium",
+      "question": "Fill in the missing gate calls to create a Bell pair in Qiskit.",
+      "codeTemplate": "from qiskit import QuantumCircuit\nqc = QuantumCircuit(2, 2)\nqc.___1___(0)\nqc.___2___(0, 1)\nqc.measure([0, 1], [0, 1])",
+      "blanks": [
+        { "id": "___1___", "answer": "h", "hint": "Creates superposition on control qubit" },
+        { "id": "___2___", "answer": "cx", "hint": "Entangles control and target" }
+      ],
+      "answerKey": { "___1___": "h", "___2___": "cx" },
+      "explanation": "This checks direct mapping from concept to code.",
+      "relatedLesson": "les-02-02"
+    },
+    {
+      "id": "q-02-05",
+      "type": "scenario",
+      "difficulty": "medium",
+      "question": "You expected near 50/50 counts after H on |0>, but got 70/30 with only 20 shots. What is the best interpretation?",
+      "options": [
+        { "id": "a", "text": "The H gate is wrong", "correct": false, "feedback": "Not enough evidence from such low shot count." },
+        { "id": "b", "text": "Small-sample randomness can explain this; rerun with more shots", "correct": true, "feedback": "Correct. Increase shots before diagnosing deeper issues." },
+        { "id": "c", "text": "Quantum theory failed", "correct": false, "feedback": "This is not a reasonable inference." },
+        { "id": "d", "text": "CNOT is required for superposition", "correct": false, "feedback": "Single-qubit H already creates superposition." }
+      ],
+      "answerKey": "b",
+      "explanation": "Beginner experiments should account for sampling variability.",
+      "relatedLesson": "les-02-01"
+    },
+    {
+      "id": "q-02-06",
+      "type": "multiple-choice",
+      "difficulty": "hard",
+      "question": "Why can two different circuits produce the same measured distribution?",
+      "options": [
+        { "id": "a", "text": "Measurement ignores all prior gates", "correct": false, "feedback": "Prior gates determine the state before measurement." },
+        { "id": "b", "text": "Different gate sequences can be functionally equivalent", "correct": true, "feedback": "Correct. Gate identities can preserve output behavior." },
+        { "id": "c", "text": "All circuits output 50/50", "correct": false, "feedback": "Output depends on the prepared state and operations." },
+        { "id": "d", "text": "Depth never affects behavior", "correct": false, "feedback": "Depth can affect noise exposure and practical outcomes." }
+      ],
+      "answerKey": "b",
+      "explanation": "This item evaluates circuit-level abstraction rather than memorizing single patterns.",
+      "relatedLesson": "les-02-03"
+    },
+    {
+      "id": "q-02-07",
+      "type": "coding-challenge",
+      "difficulty": "hard",
+      "question": "Write a function that builds a two-qubit circuit which prepares a Bell state and returns measurement counts for a chosen shot count.",
+      "starterCode": "from qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\n\ndef bell_counts(shots=1024):\n    # TODO: build circuit, run simulator, return counts dict\n    pass",
+      "solutionCode": "from qiskit import QuantumCircuit\nfrom qiskit_aer import AerSimulator\n\ndef bell_counts(shots=1024):\n    qc = QuantumCircuit(2, 2)\n    qc.h(0)\n    qc.cx(0, 1)\n    qc.measure([0, 1], [0, 1])\n    result = AerSimulator().run(qc, shots=shots).result()\n    return result.get_counts()",
+      "hints": [
+        "Hint 1: Start from a 2-qubit, 2-classical-bit circuit.",
+        "Hint 2: Use H on qubit 0, then CNOT from 0 to 1.",
+        "Hint 3: Measure both qubits and return get_counts()."
+      ],
+      "answerKey": "See solutionCode",
+      "explanation": "This challenge consolidates superposition, entanglement, and execution flow in one practical task.",
+      "relatedLesson": "les-02-02"
+    }
+  ]
+}
