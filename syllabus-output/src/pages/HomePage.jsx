@@ -41,14 +41,14 @@ function HomePage() {
           const nextModuleLesson = module.lessons.find((lesson) => !progress.completedLessons[lesson.id]);
           const fallbackLesson = module.lessons[0]?.id;
           const lessonTarget = nextModuleLesson?.id || fallbackLesson;
-          const progress = moduleProgress[module.id] || { percent: 0, done: 0, total: module.lessons.length };
-          const complete = progress.percent === 100;
+          const moduleState = moduleProgress[module.id] || { percent: 0, done: 0, total: module.lessons.length };
+          const complete = moduleState.percent === 100;
           return (
             <article key={module.id} className="glass panel">
               <h3 style={{ marginTop: 0 }}>{module.title}</h3>
               <p>{module.description}</p>
               <p style={{ color: 'var(--text-muted)' }}>
-                {progress.done}/{progress.total} complete ({progress.percent}%)
+                {moduleState.done}/{moduleState.total} complete ({moduleState.percent}%)
               </p>
               <span className="status-chip" style={{ background: complete ? 'rgba(21,128,61,0.14)' : 'rgba(29,78,216,0.12)', color: complete ? 'var(--success)' : 'var(--primary)' }}>
                 {complete ? 'Completed' : 'Active module'}
